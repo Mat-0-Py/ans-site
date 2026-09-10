@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14181E">
+    <meta name="color-scheme" content="dark">
+
+    <title>{% if page.title %}{{ page.title }}{% else %}Ans — Scientific Calculator{% endif %}</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ans">
+    <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+    <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+    <meta property="og:image" content="{{ site.url }}{{ page.og_image | default: '/assets/images/social-card.png' }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ page.og_image_alt | default: 'Ans — a scientific calculator for iPhone, iPad and Mac.' | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    {% comment %}
+      Safari's native, dismissible Smart App Banner. Keep this contextual:
+      the home page, the calculator's own page, and the worked examples,
+      which exist to show that calculator being used. Safari decides whether
+      the visitor's platform displays it; the banner is primarily an
+      iPhone/iPad conversion aid.
+
+      Two exclusions are deliberate and should not be re-added casually:
+
+      - The 36 science tools and the 138 converters are free, and each one
+        carries the "Free · No ads · No tracking · No account" promise in
+        its footer. A banner with an icon, a price and an install button is
+        what a visitor reads as an app ad, whatever we call it, and most of
+        that traffic arrives from a search and sees one page. Keeping the
+        promise intact is worth more than the conversions.
+
+      - The graph page carries its own banner from 10 September 2026, the
+        day Ans Graph went on sale. Until then this tag could only offer the
+        calculator to someone reading about Graph, which is why the page was
+        excluded; now it has an id of its own, site.graph_appstore_id, and
+        the branch below serves that instead. One tag, one id, the right one
+        for the page it is on.
+
+      Do not add app-argument until the app has a verified deep-link route.
+    {% endcomment %}
+    {% if page.url == '/' or page.body_class contains 'calculator-page' or page.body_class contains 'examples-page' %}
+    <meta name="apple-itunes-app" content="app-id={{ site.appstore_id }}">
+    {% elsif page.body_class contains 'graph-page' %}
+    <meta name="apple-itunes-app" content="app-id={{ site.graph_appstore_id }}">
+    {% endif %}
+
+    {% comment %}
+      Breadcrumbs for the two catalogue families. Google still renders these
+      in the result itself, so a hub page's name appears above the title —
+      worth having on every page that sits under a hub, not just Science.
+    {% endcomment %}
+    {% if page.body_class contains 'science-page' %}
+      {% assign crumb_name = 'Science' %}
+      {% assign crumb_url = '/science/' %}
+    {% elsif page.body_class contains 'convert-page' %}
+      {% assign crumb_name = 'Convert' %}
+      {% assign crumb_url = '/convert/' %}
+    {% elsif page.body_class contains 'examples-page' %}
+      {% assign crumb_name = 'Examples' %}
+      {% assign crumb_url = '/examples/' %}
+    {% endif %}
+    {% if crumb_name %}
+    <script type="application/ld+json" data-schema="family-breadcrumbs">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "{{ crumb_name }}", "item": "{{ site.url }}{{ crumb_url }}" }
+        {% unless page.url == crumb_url %},
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | split: ' — ' | first | jsonify }}, "item": "{{ site.url }}{{ page.url | replace: 'index.html', '' }}" }
+        {% endunless %}
+      ]
+    }
+    </script>
+    {% endif %}
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/style.css">
+  </head>
+  <body class="{{ page.body_class | default: 'prose-page' }}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Ans home">
+          <img src="/assets/images/ans-logo-on-dark.svg" width="480" height="360" alt="Ans">
+        </a>
+        <nav class="site-nav family-nav" aria-label="Ans family">
+          <a href="/calculator/"{% if page.body_class contains 'calculator-page' %} class="is-active" aria-current="page"{% endif %}>Calculator</a>
+          <a href="/graph/"{% if page.body_class contains 'graph-page' %} class="is-active" aria-current="page"{% endif %}>Graph</a>
+          <a href="/examples/"{% if page.body_class contains 'examples-page' %} class="is-active" aria-current="page"{% endif %}>Examples</a>
+          <a href="/stopwatch/"{% if page.url == '/stopwatch/' %} class="is-active" aria-current="page"{% endif %}>Stopwatch</a>
+          <a href="/clock/"{% if page.url == '/clock/' %} class="is-active" aria-current="page"{% endif %}>World clock</a>
+          <a href="/science/"{% if page.body_class contains 'science-page' %} class="is-active" aria-current="page"{% endif %}>Science</a>
+          <a href="/convert/"{% if page.body_class contains 'convert-page' %} class="is-active" aria-current="page"{% endif %}>Convert</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/images/ans-logo-on-dark.svg" width="480" height="360" alt="Ans">
+          <p>A calculator you can own.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/calculator/">Calculator</a>
+          <a href="/graph/">Graph</a>
+          <a href="/examples/">Examples</a>
+          <a href="/stopwatch/">Stopwatch</a>
+          <a href="/clock/">World clock</a>
+          <a href="/science/">Science</a>
+          <a href="/convert/">Convert</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/support">Support</a>
+          <a href="/releases">Release notes</a>
+          <a href="mailto:support@anscalc.com">Email</a>
+        </nav>
+        <p class="footer-meta">© 2026 Mat. Ans is independently made in the UK.</p>
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "85c9fa5e809643439b41464c91e9df8d"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
