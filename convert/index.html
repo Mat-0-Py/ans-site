@@ -1,437 +1,74 @@
 ---
 layout: default
-title: Ans — Calculator and Graphing Calculator for iPhone, iPad & Mac
-description: Two instruments from Ans. A scientific calculator with exact fractions, and a graphing calculator with numerical integration. Paid once, fully offline, no ads or tracking.
-body_class: family-page
-permalink: /
+title: Free Unit Converters — Metric, Imperial and US Units — Ans
+description: Free unit converters with exact definitions. Convert metric, imperial, US customary and scientific units, with a conversion table on every page.
+body_class: tool-page convert-page convert-hub-page
+permalink: /convert/
+og_image: /assets/images/convert-social-card.png
+og_image_alt: Ans Convert — free unit converters with exact definitions and named unit systems.
 ---
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Ans",
-  "url": "https://anscalc.com/",
-  "description": "Ans makes calculating instruments for iPhone, iPad and Mac: a scientific calculator and a graphing calculator. Paid once, fully offline, with no ads, accounts or tracking.",
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "MobileApplication", "name": "Ans: Scientific Calculator", "url": "https://anscalc.com/calculator/", "applicationCategory": "UtilitiesApplication" } },
-    { "@type": "Offer", "itemOffered": { "@type": "MobileApplication", "name": "Ans Graph: Graphing Calculator", "url": "https://anscalc.com/graph/", "applicationCategory": "EducationalApplication" } }
-  ]
-}
-</script>
-
-<style>
-  /* One brand, two instruments.
-     The page is built round a single idea: both products are the same
-     wordmark with a different device beneath it — the calculator's equals
-     bars, Graph's wave. Every colour decision follows from that. The
-     wordmark is always Instrument White; only the device and the one accent
-     per product change. */
-  .family-page {
-    --calc-accent: #e8833a;
-    --graph-accent: #b18aca;
-  }
-
-  .family-hero {
-    padding-block: clamp(52px, 7vw, 88px) clamp(30px, 4vw, 44px);
-    text-align: center;
-  }
-
-  .family-hero h1 {
-    max-width: 17ch;
-    margin-inline: auto;
-    margin-bottom: 18px;
-    font-size: clamp(2.5rem, 5.6vw, 4.4rem);
-  }
-
-  .family-hero h1 em {
-    font-style: normal;
-    color: var(--calc-accent);
-  }
-
-  .family-hero h1 i {
-    font-style: normal;
-    color: var(--graph-accent);
-  }
-
-  .family-hero p {
-    max-width: 58ch;
-    margin-inline: auto;
-    color: var(--muted);
-    font-size: clamp(1.05rem, 1.7vw, 1.24rem);
-  }
-
-  /* The split. A hairline between two equal halves rather than two floating
-     cards — the point is that these are one thing divided, not two products
-     that happen to share a page. */
-  .family-split {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .family-half {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto auto auto 1fr auto;
-    gap: 16px;
-    padding: clamp(30px, 4vw, 58px) clamp(24px, 3.4vw, 52px);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .family-half + .family-half {
-    border-left: 1px solid var(--line);
-  }
-
-  /* A wash of the product's own colour, strongest at the top edge where the
-     mark sits, so each half is unmistakably one product's territory without
-     a border box around it. */
-  .family-half::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: var(--accent);
-  }
-
-  .family-half::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(120% 62% at 50% 0%, var(--glow), transparent 70%);
-    pointer-events: none;
-  }
-
-  .family-half > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .family-calc { --accent: var(--calc-accent); --glow: rgba(232, 131, 58, 0.10); }
-  .family-graph { --accent: var(--graph-accent); --glow: rgba(177, 138, 202, 0.12); }
-
-  .family-mark {
-    width: clamp(124px, 13vw, 164px);
-    color: var(--white);
-    text-align: center;
-  }
-
-  .family-mark svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .family-mark span {
-    display: block;
-    margin-top: -8px;
-    color: var(--white);
-    font-size: 0.78rem;
-    font-weight: 690;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-  }
-
-  .family-half h2 {
-    margin: 0;
-    max-width: 18ch;
-    font-size: clamp(1.55rem, 2.7vw, 2.25rem);
-  }
-
-  .family-half > p {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .family-points {
-    display: grid;
-    gap: 9px;
-    margin: 2px 0 0;
-    padding: 0;
-    list-style: none;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-
-  .family-points li {
-    display: grid;
-    grid-template-columns: 15px minmax(0, 1fr);
-    gap: 10px;
-    align-items: start;
-  }
-
-  .family-points svg {
-    width: 15px;
-    height: 15px;
-    margin-top: 4px;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .family-cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 16px;
-    align-self: end;
-    margin-top: 6px;
-  }
-
-  .family-cta a {
-    color: var(--accent);
-    font-weight: 730;
-    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-
-  .family-cta small {
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 0.74rem;
-  }
-
-  /* The handover. The two apps are joined by one specific behaviour, so it
-     gets drawn rather than described: a value leaving a graph and landing on
-     a calculator's input line. */
-  .family-bridge {
-    padding-block: clamp(52px, 7vw, 96px);
-  }
-
-  .family-bridge-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: clamp(34px, 5vw, 78px);
-    align-items: center;
-  }
-
-  .family-bridge h2 {
-    max-width: 16ch;
-    margin-bottom: 16px;
-  }
-
-  .family-bridge p {
-    max-width: 54ch;
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .handover {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: clamp(10px, 1.6vw, 20px);
-    align-items: center;
-    padding: clamp(18px, 2.6vw, 30px);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    background: var(--body-raised);
-  }
-
-  .handover-panel {
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    background: var(--lcd);
-    color: var(--lcd-text);
-    font-family: var(--mono);
-  }
-
-  .handover-panel span {
-    display: block;
-    font-size: 0.66rem;
-    opacity: 0.72;
-  }
-
-  .handover-panel strong {
-    display: block;
-    margin-top: 5px;
-    font-size: clamp(0.92rem, 1.55vw, 1.2rem);
-    letter-spacing: -0.02em;
-  }
-
-  .handover-arrow {
-    display: grid;
-    justify-items: center;
-    gap: 5px;
-    color: var(--graph-accent);
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .handover-arrow svg {
-    width: clamp(30px, 4vw, 46px);
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  @media (max-width: 860px) {
-    .family-bridge-inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 760px) {
-    .family-split {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .family-half + .family-half {
-      border-left: 0;
-    }
-  }
-</style>
-
-<section class="family-hero section-shell" aria-labelledby="family-title">
-  <p class="eyebrow">Two instruments, one idea</p>
-  <h1 id="family-title">A <em>calculator</em> and a <i>graphing calculator</i> you own.</h1>
-  <p>
-    For iPhone, iPad and Mac. Each is paid for once and works entirely
-    offline — no subscriptions, ads, accounts or tracking — and a result can
-    be sent from one to the other.
-  </p>
-</section>
-
-<section class="family-split" aria-label="The Ans apps">
-  <article class="family-half family-calc">
-    <div class="family-mark" aria-hidden="true">
-      <svg viewBox="0 0 480 360" role="img">
-        <path fill="currentColor" fill-rule="evenodd" d="M117.966 70.739 L103.171 135.773 L132.867 135.773 Z M98.807 42 L137.231 42 L180.126 200.913 L148.727 200.913 L138.934 161.637 L96.891 161.637 L87.311 200.913 L55.912 200.913 Z M295.455 123.532 L295.455 200.913 L264.481 200.913 L264.481 128.322 Q264.481 115.336 260.809 109.748 Q257.137 104.16 248.834 104.16 Q240.426 104.16 235.583 111.717 Q230.74 119.275 230.74 132.686 L230.74 200.913 L199.766 200.913 L199.766 81.702 L230.74 81.702 L230.74 99.583 Q234.039 89.685 242.022 84.256 Q250.005 78.828 261.288 78.828 Q278.212 78.828 286.833 90.057 Q295.455 101.286 295.455 123.532 Z M415.999 85.427 L415.999 112.675 Q407.377 107.141 398.064 104.32 Q388.75 101.499 379.384 101.499 Q368.953 101.499 363.631 104.533 Q358.309 107.566 358.309 113.527 Q358.309 122.042 381.087 127.364 L382.258 127.683 L391.199 129.812 Q408.229 133.857 416.159 142.851 Q424.088 151.845 424.088 167.172 Q424.088 185.586 412.007 194.793 Q399.927 204 375.659 204 Q364.908 204 353.626 202.137 Q342.343 200.275 330.741 196.549 L330.741 169.301 Q341.066 175.155 351.763 178.242 Q362.46 181.329 372.465 181.329 Q383.429 181.329 389.07 178.135 Q394.711 174.942 394.711 168.875 Q394.711 162.915 390.72 159.721 Q386.728 156.528 371.72 152.909 L363.099 150.993 Q345.217 146.949 337.021 138.327 Q328.825 129.706 328.825 115.23 Q328.825 97.987 341.279 88.407 Q353.732 78.828 376.297 78.828 Q386.409 78.828 396.467 80.478 Q406.526 82.127 415.999 85.427 Z" />
-        <rect x="174" y="250" width="132" height="17" rx="2" fill="#e8833a" />
-        <rect x="174" y="291" width="132" height="17" rx="2" fill="#e8833a" />
-      </svg>
-      <span>Calculator</span>
+<div class="convert-hub">
+  <section class="convert-hub-hero" aria-labelledby="convert-title">
+    <div><p class="eyebrow">Unit converters</p><h1 id="convert-title">Exact conversions, with the definition in view.</h1><p>Metric, imperial, US customary and scientific units, converted through one stated base unit. Every page says whether its values are exact definitions or conventions.</p></div>
+    <div class="convert-hub-lcd" aria-label="Converter catalogue summary"><span>Ans Convert</span><strong>138</strong><small>free converters</small></div>
+  </section>
+  <nav class="convert-jump" aria-label="Converter groups"><a href="#everyday">Everyday</a><a href="#engineering">Engineering</a><a href="#digital">Digital &amp; electrical</a><a href="#science">Science &amp; materials</a></nav>
+  <section class="convert-category" id="everyday" aria-labelledby="everyday-title">
+    <div class="convert-category-head"><div><p class="eyebrow">Converter catalogue</p><h2 id="everyday-title">Everyday</h2></div><p>Pick the quantity; the units and the common pairs are on the page.</p></div>
+    <div class="convert-grid">
+      <a class="convert-card" href="/convert/length/"><span>33 units</span><strong>Length &amp; distance</strong><small>cm, in, mm, ft, m and more.</small></a>
+      <a class="convert-card" href="/convert/mass/"><span>25 units</span><strong>Mass &amp; weight</strong><small>lb, kg, st, g, oz and more.</small></a>
+      <a class="convert-card" href="/convert/temperature/"><span>5 units</span><strong>Temperature</strong><small>°F, °C, K, °R, °Ré.</small></a>
+      <a class="convert-card" href="/convert/volume/"><span>34 units</span><strong>Volume &amp; capacity</strong><small>mL, fl oz (US), L, gal (imp), cup (US) and more.</small></a>
+      <a class="convert-card" href="/convert/area/"><span>15 units</span><strong>Area</strong><small>ft², m², ac, ha, mm² and more.</small></a>
+      <a class="convert-card" href="/convert/speed/"><span>12 units</span><strong>Speed</strong><small>mph, km/h, kn, m/s, ft/s and more.</small></a>
+      <a class="convert-card" href="/convert/time/"><span>16 units</span><strong>Time</strong><small>min, h, d, yr, s and more.</small></a>
+      <a class="convert-card" href="/convert/fuel-economy/"><span>7 units</span><strong>Fuel economy</strong><small>mpg (UK), L/100 km, mpg (US), km/L, mi/L and more.</small></a>
     </div>
-
-    <h2>The calculator you used at school, done properly.</h2>
-    <p>
-      A dedicated instrument that opens instantly and treats your mathematics
-      with respect — real keys, a two-line display you can edit, and an answer
-      you can carry forward.
-    </p>
-
-    <ul class="family-points">
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.4" /></svg>Fractions stay exact until you ask for a decimal</li>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.4" /></svg>Six named variables and 15 CODATA physics constants</li>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.4" /></svg>Home Screen widgets, and a one-minute guided tour</li>
-    </ul>
-
-    <p class="family-cta">
-      <a href="/calculator/">See Ans — the scientific calculator →</a>
-      <small>iPhone · iPad · Mac</small>
-    </p>
-  </article>
-
-  <article class="family-half family-graph">
-    <div class="family-mark" aria-hidden="true">
-      <svg viewBox="0 0 480 360" role="img">
-        <path fill="currentColor" fill-rule="evenodd" d="M117.966 70.739 L103.171 135.773 L132.867 135.773 Z M98.807 42 L137.231 42 L180.126 200.913 L148.727 200.913 L138.934 161.637 L96.891 161.637 L87.311 200.913 L55.912 200.913 Z M295.455 123.532 L295.455 200.913 L264.481 200.913 L264.481 128.322 Q264.481 115.336 260.809 109.748 Q257.137 104.16 248.834 104.16 Q240.426 104.16 235.583 111.717 Q230.74 119.275 230.74 132.686 L230.74 200.913 L199.766 200.913 L199.766 81.702 L230.74 81.702 L230.74 99.583 Q234.039 89.685 242.022 84.256 Q250.005 78.828 261.288 78.828 Q278.212 78.828 286.833 90.057 Q295.455 101.286 295.455 123.532 Z M415.999 85.427 L415.999 112.675 Q407.377 107.141 398.064 104.32 Q388.75 101.499 379.384 101.499 Q368.953 101.499 363.631 104.533 Q358.309 107.566 358.309 113.527 Q358.309 122.042 381.087 127.364 L382.258 127.683 L391.199 129.812 Q408.229 133.857 416.159 142.851 Q424.088 151.845 424.088 167.172 Q424.088 185.586 412.007 194.793 Q399.927 204 375.659 204 Q364.908 204 353.626 202.137 Q342.343 200.275 330.741 196.549 L330.741 169.301 Q341.066 175.155 351.763 178.242 Q362.46 181.329 372.465 181.329 Q383.429 181.329 389.07 178.135 Q394.711 174.942 394.711 168.875 Q394.711 162.915 390.72 159.721 Q386.728 156.528 371.72 152.909 L363.099 150.993 Q345.217 146.949 337.021 138.327 Q328.825 129.706 328.825 115.23 Q328.825 97.987 341.279 88.407 Q353.732 78.828 376.297 78.828 Q386.409 78.828 396.467 80.478 Q406.526 82.127 415.999 85.427 Z" />
-        <path d="M174 279 C185 268.266225 196 258.5 207 258.5 C218 258.5 229 268.266225 240 279 C251 289.733775 262 299.5 273 299.5 C284 299.5 295 289.733775 306 279" fill="none" stroke="#b18aca" stroke-linecap="round" stroke-width="17" />
-      </svg>
-      <span>Graph</span>
+  </section>
+  <section class="convert-category" id="engineering" aria-labelledby="engineering-title">
+    <div class="convert-category-head"><div><p class="eyebrow">Converter catalogue</p><h2 id="engineering-title">Engineering</h2></div><p>Pick the quantity; the units and the common pairs are on the page.</p></div>
+    <div class="convert-grid">
+      <a class="convert-card" href="/convert/pressure/"><span>17 units</span><strong>Pressure</strong><small>psi, bar, kPa, atm, Pa and more.</small></a>
+      <a class="convert-card" href="/convert/energy/"><span>17 units</span><strong>Energy</strong><small>kcal, kJ, J, cal, kW·h and more.</small></a>
+      <a class="convert-card" href="/convert/power/"><span>13 units</span><strong>Power</strong><small>hp, kW, PS, W, BTU/h and more.</small></a>
+      <a class="convert-card" href="/convert/force/"><span>10 units</span><strong>Force</strong><small>N, kN, dyn, kgf, lbf and more.</small></a>
+      <a class="convert-card" href="/convert/torque/"><span>7 units</span><strong>Torque</strong><small>N·m, N·cm, kN·m, lbf·ft, lbf·in and more.</small></a>
+      <a class="convert-card" href="/convert/flow/"><span>8 units</span><strong>Volumetric flow</strong><small>m³/s, L/s, L/min, m³/h, gal (US)/min and more.</small></a>
+      <a class="convert-card" href="/convert/mass-flow/"><span>5 units</span><strong>Mass flow</strong><small>kg/s, g/s, kg/h, t/h, lb/h.</small></a>
+      <a class="convert-card" href="/convert/acceleration/"><span>5 units</span><strong>Acceleration</strong><small>m/s², g₀, ft/s², Gal, km/h/s.</small></a>
+      <a class="convert-card" href="/convert/frequency/"><span>7 units</span><strong>Frequency</strong><small>Hz, kHz, MHz, GHz, THz and more.</small></a>
+      <a class="convert-card" href="/convert/angular-velocity/"><span>4 units</span><strong>Angular velocity</strong><small>rad/s, °/s, rpm, rps.</small></a>
     </div>
-
-    <h2>See the area under the curve.</h2>
-    <p>
-      Numerical integration where it belongs: the region shaded on the graph
-      and the value beside it. Move either bound and both respond together.
-    </p>
-
-    <ul class="family-points">
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.4" /></svg>Roots, intersections, extrema and the gradient at a point</li>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.4" /></svg>Four curves at once, told apart without relying on colour</li>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.2 12 13 4.4" /></svg>A value table you can step through and export</li>
-    </ul>
-
-    <p class="family-cta">
-      <a href="/graph/">See Ans Graph — the graphing calculator →</a>
-      <small>{% if site.graph_appstore_url %}iPhone · iPad · Mac{% else %}Coming soon{% endif %}</small>
-    </p>
-  </article>
-</section>
-
-<section class="section-shell family-bridge" aria-labelledby="bridge-title">
-  <div class="family-bridge-inner">
-    <div>
-      <p class="eyebrow">They work together</p>
-      <h2 id="bridge-title">Send a result across.</h2>
-      <p>
-        Find an integral or a root in Ans Graph and send it to the calculator,
-        where it arrives on the input line ready to carry on with. Nothing is
-        worked out on arrival and nothing changes until you press a key — the
-        value simply sits there, as though you had typed it.
-      </p>
-      <p class="family-cta">
-        <a href="/examples/">See both used on one problem — worked examples →</a>
-        <small>Free · every sum shown</small>
-      </p>
+  </section>
+  <section class="convert-category" id="digital" aria-labelledby="digital-title">
+    <div class="convert-category-head"><div><p class="eyebrow">Converter catalogue</p><h2 id="digital-title">Digital &amp; electrical</h2></div><p>Pick the quantity; the units and the common pairs are on the page.</p></div>
+    <div class="convert-grid">
+      <a class="convert-card" href="/convert/data/"><span>19 units</span><strong>Digital storage</strong><small>MB, GB, TB, B, bit and more.</small></a>
+      <a class="convert-card" href="/convert/data-rate/"><span>7 units</span><strong>Data transfer rate</strong><small>Mbit/s, MB/s, bit/s, kbit/s, Gbit/s and more.</small></a>
+      <a class="convert-card" href="/convert/charge/"><span>4 units</span><strong>Electric charge</strong><small>C, mC, A·h, mA·h.</small></a>
     </div>
-
-    <div class="handover" aria-label="A result moving from Ans Graph to Ans Calculator: the integral of one over one plus x squared, from zero to one, arrives as 0.7853981634 and multiplied by four gives pi">
-      <div class="handover-panel">
-        <span>∫₀¹ 1/(1+x²) dx</span>
-        <strong>≈ 0.7853981634</strong>
-      </div>
-      <div class="handover-arrow" aria-hidden="true">
-        <svg viewBox="0 0 46 16"><path d="M2 8h38M33 2l7 6-7 6" /></svg>
-        Send
-      </div>
-      <div class="handover-panel">
-        <span>Ans × 4 =</span>
-        <strong>3.141592654</strong>
-      </div>
+  </section>
+  <section class="convert-category" id="science" aria-labelledby="science-title">
+    <div class="convert-category-head"><div><p class="eyebrow">Converter catalogue</p><h2 id="science-title">Science &amp; materials</h2></div><p>Pick the quantity; the units and the common pairs are on the page.</p></div>
+    <div class="convert-grid">
+      <a class="convert-card" href="/convert/angle/"><span>10 units</span><strong>Angle</strong><small>°, rad, mrad, gon, ′ and more.</small></a>
+      <a class="convert-card" href="/convert/density/"><span>10 units</span><strong>Density</strong><small>kg/m³, g/cm³, g/mL, kg/L, g/L and more.</small></a>
+      <a class="convert-card" href="/convert/illuminance/"><span>3 units</span><strong>Illuminance</strong><small>lx, fc, ph.</small></a>
+      <a class="convert-card" href="/convert/radioactivity/"><span>7 units</span><strong>Radioactivity</strong><small>Bq, kBq, MBq, GBq, Ci and more.</small></a>
+      <a class="convert-card" href="/convert/dose/"><span>5 units</span><strong>Radiation dose</strong><small>Sv, mSv, µSv, rem, mrem.</small></a>
+      <a class="convert-card" href="/convert/magnetic-field/"><span>5 units</span><strong>Magnetic flux density</strong><small>T, mT, µT, G, kG.</small></a>
+      <a class="convert-card" href="/convert/viscosity/"><span>4 units</span><strong>Dynamic viscosity</strong><small>Pa·s, P, cP, lbf·s/ft².</small></a>
+      <a class="convert-card" href="/convert/kinematic-viscosity/"><span>3 units</span><strong>Kinematic viscosity</strong><small>m²/s, St, cSt.</small></a>
+      <a class="convert-card" href="/convert/amount-of-substance/"><span>4 units</span><strong>Amount of substance</strong><small>mol, mmol, µmol, kmol.</small></a>
+      <a class="convert-card" href="/convert/concentration/"><span>4 units</span><strong>Amount concentration</strong><small>mol/m³, mol/L, mmol/L, µmol/L.</small></a>
+      <a class="convert-card" href="/convert/specific-energy/"><span>6 units</span><strong>Specific energy</strong><small>J/kg, kJ/kg, cal/g, kcal/kg, BTU/lb and more.</small></a>
+      <a class="convert-card" href="/convert/thermal-conductivity/"><span>2 units</span><strong>Thermal conductivity</strong><small>W/(m·K), BTU/(h·ft·°F).</small></a>
+      <a class="convert-card" href="/convert/ev-efficiency/"><span>4 units</span><strong>EV efficiency</strong><small>Wh/km, Wh/mi, kWh/100 km, mi/kWh.</small></a>
     </div>
-  </div>
-</section>
-
-<section class="tools-strip" aria-labelledby="tools-title">
-  <div class="section-shell">
-    <div class="tools-heading">
-      <p class="eyebrow">Also from Ans</p>
-      <h2 id="tools-title">Free tools, ready in your browser.</h2>
-      <p>
-        A stopwatch, world clock, 36 focused science calculators and 138 unit
-        converters — all free, with no ads, tracking or account.
-      </p>
-    </div>
-    <div class="tools-grid">
-      <a class="tool-card" href="/stopwatch/">
-        <span class="tool-card-lcd" aria-hidden="true">
-          <span class="tool-card-ind">Stopwatch</span>
-          <span class="tool-card-main">00:00.000</span>
-        </span>
-        <strong>Stopwatch &amp; timer</strong>
-        <span>Millisecond precision that survives background tabs and a closed lid.</span>
-      </a>
-      <a class="tool-card" href="/clock/">
-        <span class="tool-card-lcd" aria-hidden="true">
-          <span class="tool-card-ind">GMT / UTC</span>
-          <span class="tool-card-main" id="tool-card-clock">--:--:--</span>
-        </span>
-        <strong>World clock</strong>
-        <span>Exact GMT/UTC with stated accuracy; UK time labelled correctly by season.</span>
-      </a>
-      <a class="tool-card tool-card-science" href="/science/">
-        <span class="tool-card-lcd" aria-hidden="true">
-          <span class="tool-card-ind">Science</span>
-          <span class="tool-card-main">36 tools</span>
-        </span>
-        <strong>Science calculators</strong>
-        <span>Each one states its equation, its assumptions and when to stop trusting it.</span>
-      </a>
-      <a class="tool-card" href="/convert/">
-        <span class="tool-card-lcd" aria-hidden="true">
-          <span class="tool-card-ind">Convert</span>
-          <span class="tool-card-main">138 pairs</span>
-        </span>
-        <strong>Unit converters</strong>
-        <span>Exact factors, sensible rounding and the working shown.</span>
-      </a>
-    </div>
-  </div>
-</section>
+  </section>
+  <section class="convert-honesty" aria-labelledby="honesty-title"><p class="eyebrow">Same name, different unit</p><h2 id="honesty-title">A pint is not a pint.</h2><p>US and imperial volumes are named separately; decimal and binary data prefixes stay distinct; force is not mass; energy is not torque; and reciprocal economy units are never treated as ordinary multipliers.</p></section>
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Works offline once loaded</li></ul>
+  <div class="tool-crosslink"><a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a><a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a><p>From the maker of <a href="/calculator/">Ans — a scientific calculator you can own</a> and <a class="is-graph-link" href="/graph/">Ans Graph</a>. Same idea: a proper instrument, nothing in the way.</p></div>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ans Unit Converters","url":"https://anscalc.com/convert/","description":"Free unit converters with exact definitions, named systems and static conversion tables.","isPartOf":{"@type":"WebSite","name":"Ans","url":"https://anscalc.com/"}}</script>
