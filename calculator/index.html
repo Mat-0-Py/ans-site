@@ -340,13 +340,13 @@ permalink: /calculator/
 <!-- Ans Graph.
      Placed after the price and before the free browser tools, so the
      homepage finishes selling Ans before it mentions a second purchase, and
-     so the two "also from Ans" ideas sit together. Swap the "Coming soon"
-     line for the App Store link at release, in the same change that adds
-     Graph to the family navigation. -->
+     so the two "also from Ans" ideas sit together. The "coming soon" wording
+     is switched by site.graph_appstore_url in _config.yml; the Graph entry in
+     the family navigation is already live. -->
 <section class="mac-band section-block" id="graph" aria-labelledby="graph-promo-title">
   <div class="section-shell mac-band-inner">
     <div class="mac-band-copy">
-      <p class="eyebrow">Also from Ans — coming soon</p>
+      <p class="eyebrow">{% if site.graph_appstore_url %}Also from Ans{% else %}Also from Ans — coming soon{% endif %}</p>
       <h2 id="graph-promo-title">Ans Graph.<br>See the area under the curve.</h2>
       <p>
         A graphing calculator with the same promises. Plot up to four

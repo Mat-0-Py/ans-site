@@ -13,6 +13,16 @@ appstore_url: "https://apps.apple.com/app/id6790899698"
 # Safari's Smart App Banner requires the bare numeric ID; keep these in sync.
 appstore_id: "6790899698"
 
+# Ans Graph's App Store listing. THIS IS THE LAUNCH SWITCH: while it is empty
+# every place the site would link to Ans Graph says "coming soon" instead —
+# /graph/, the Ans Graph section on /calculator/, and the family card on the
+# homepage. Paste the geo-neutral URL here on release day and all three become
+# the real link in one edit. Nothing else needs changing.
+graph_appstore_url: "https://apps.apple.com/app/id6800265847"
+# Graph's numeric id, for the Smart App Banner on its own page. Keep in sync
+# with the URL above, exactly as appstore_id tracks appstore_url.
+graph_appstore_id: "6800265847"
+
 # Flip to true the moment the macOS build is approved and on sale. Until
 # then the site says Ans is coming to Mac rather than offering it — the Mac
 # app is a universal purchase on the same listing, so no second link.

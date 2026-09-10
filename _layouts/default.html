@@ -37,17 +37,19 @@
         that traffic arrives from a search and sees one page. Keeping the
         promise intact is worth more than the conversions.
 
-      - The graph page. This tag can only carry one app id and it is the
-        calculator's, while that page is about Ans Graph and says on the
-        same screen that Graph is not on the App Store yet. A banner there
-        offers a different, purchasable app to someone who came to read
-        about this one. Add 'graph-page' back when Graph has its own id,
-        together with a site.graph_appstore_id to point it at.
+      - The graph page carries its own banner from 10 September 2026, the
+        day Ans Graph went on sale. Until then this tag could only offer the
+        calculator to someone reading about Graph, which is why the page was
+        excluded; now it has an id of its own, site.graph_appstore_id, and
+        the branch below serves that instead. One tag, one id, the right one
+        for the page it is on.
 
       Do not add app-argument until the app has a verified deep-link route.
     {% endcomment %}
     {% if page.url == '/' or page.body_class contains 'calculator-page' or page.body_class contains 'examples-page' %}
     <meta name="apple-itunes-app" content="app-id={{ site.appstore_id }}">
+    {% elsif page.body_class contains 'graph-page' %}
+    <meta name="apple-itunes-app" content="app-id={{ site.graph_appstore_id }}">
     {% endif %}
 
     {% comment %}

@@ -66,6 +66,12 @@ SITE_VARS = {
     "appstore_url": config_value("appstore_url"),
     "appstore_id": config_value("appstore_id"),
     "mac_available": config_value("mac_available", False),
+    # Ans Graph's launch switch. A variable missing from this table reads as
+    # empty, so the preview would silently show the pre-launch wording however
+    # _config.yml was set — the failure is invisible, which is why it belongs
+    # here in the same change that adds the switch to the pages.
+    "graph_appstore_url": config_value("graph_appstore_url"),
+    "graph_appstore_id": config_value("graph_appstore_id"),
 }
 
 SITE_IF = re.compile(
@@ -258,17 +264,23 @@ for src, dest, url in PAGES:
         r"    {% endcomment %}\n"
         r"    {% if page\.url == '/' or page\.body_class contains 'calculator-page' or page\.body_class contains 'examples-page' %}\n"
         r"(    <meta name=\"apple-itunes-app\" content=\"app-id={{ site\.appstore_id }}\">)\n"
+        r"    {% elsif page\.body_class contains 'graph-page' %}\n"
+        r"(    <meta name=\"apple-itunes-app\" content=\"app-id={{ site\.graph_appstore_id }}\">)\n"
         r"    {% endif %}\n",
         re.S)
     smart_banner_match = smart_banner_pattern.search(doc)
     if not smart_banner_match:
         sys.exit("Smart App Banner template missing from layout")
-    show_smart_banner = (
-        url == "/"
-        or "calculator-page" in body_class
-        or "examples-page" in body_class
-    )
-    replacement = smart_banner_match.group(1) + "\n" if show_smart_banner else ""
+    # Two branches now: the calculator's id on the pages that sell it, and
+    # Graph's own on its own page. The graph branch resolves to nothing while
+    # site.graph_appstore_id is empty, so a half-configured site emits no
+    # banner rather than "app-id=".
+    if url == "/" or "calculator-page" in body_class or "examples-page" in body_class:
+        replacement = smart_banner_match.group(1) + "\n"
+    elif "graph-page" in body_class and SITE_VARS.get("graph_appstore_id"):
+        replacement = smart_banner_match.group(2) + "\n"
+    else:
+        replacement = ""
     doc = smart_banner_pattern.sub(replacement, doc)
 
     # Breadcrumbs: the layout now serves both catalogue families through a
