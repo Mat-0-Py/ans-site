@@ -1,0 +1,201 @@
+---
+layout: default
+title: "Inverse-Square Law Worked Example: Intensity — Ans"
+description: "An inverse-square law worked example: calculate intensity from a 1,200 W point source at 3 m, then find the distance where intensity falls to 2 W/m²."
+body_class: tool-page examples-page
+permalink: /examples/inverse-square-law/
+og_image: /assets/images/social-card.png
+og_image_alt: Inverse-square law worked example — intensity falling as energy spreads over a sphere.
+---
+<article class="example-article">
+  <p class="eyebrow">Worked example · Physics</p>
+  <h1>Inverse-square law: intensity from a point source</h1>
+  <p class="example-standfirst">
+    A small source radiates <b>1,200 W</b> equally in every direction. What is
+    the intensity 3 m away, and how far away has it fallen to 2 W m<sup>−2</sup>?
+    The square is not an arbitrary rule: it comes from the area of the sphere
+    over which the same power is spread.
+  </p>
+
+  <ul class="example-tags">
+    <li>GCSE to A-level</li>
+    <li class="is-calc">Ans calculator</li>
+    <li class="is-graph">Ans Graph</li>
+    <li>Inverse proportion</li>
+    <li>≈ 7 minutes</li>
+  </ul>
+
+  <section class="example-rung example-rung-paper" id="why-square" aria-labelledby="square-title">
+    <span class="example-rung-label">Step 1 — on paper</span>
+    <h2 id="square-title">Why doubling distance quarters the intensity</h2>
+
+    <p>
+      At distance r, radiation from an ideal point source is spread over a
+      sphere of area 4πr<sup>2</sup>. Intensity is power per unit area:
+    </p>
+
+    <div class="formula" aria-label="Intensity equals power divided by 4 pi r squared">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mi>P</mi><mrow><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>
+    </div>
+    <ul class="formula-legend">
+      <li><b>I</b> intensity in W m<sup>−2</sup> · <b>P</b> total radiated power in W · <b>r</b> distance from the point source in m</li>
+    </ul>
+
+    <p>
+      Double r and the sphere's area becomes 2<sup>2</sup> = 4 times larger.
+      The same power is divided among four times the area, so the intensity is
+      one quarter. Triple the distance and intensity becomes one ninth. It is
+      <b>1/r<sup>2</sup></b>, not 1/r.
+    </p>
+
+    <table class="example-table">
+      <caption>Relative intensity from the same ideal point source.</caption>
+      <thead><tr><th scope="col">Distance</th><th scope="col">Sphere area factor</th><th scope="col">Intensity factor</th></tr></thead>
+      <tbody>
+        <tr><td>r</td><td>1</td><td>1</td></tr>
+        <tr><td>2r</td><td>4</td><td>1/4</td></tr>
+        <tr><td>3r</td><td>9</td><td>1/9</td></tr>
+        <tr><td>10r</td><td>100</td><td>1/100</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="at-three-metres" aria-labelledby="three-title">
+    <span class="example-rung-label">Step 2 — on the calculator</span>
+    <h2 id="three-title">Intensity 3 m from a 1,200 W source</h2>
+
+    <p>
+      Substitute P = 1200 W and r = 3 m. Keep the entire sphere area in the
+      denominator; the brackets make that visible:
+    </p>
+
+    <ul class="example-keys" aria-label="1200, divide, open bracket, 4, multiply, pi, multiply, 3, squared, close bracket, equals">
+      <li><kbd class="is-number">1200</kbd></li><li><kbd class="is-number">÷</kbd></li><li><kbd>(</kbd></li>
+      <li><kbd class="is-number">4</kbd></li><li><kbd class="is-number">×</kbd></li><li><kbd>π</kbd></li>
+      <li><kbd class="is-number">×</kbd></li><li><kbd class="is-number">3</kbd></li><li><kbd>x²</kbd></li><li><kbd>)</kbd></li>
+      <li><kbd class="is-number">=</kbd></li>
+    </ul>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads 1200 divided by, open bracket, 4 times pi times 3 squared, close bracket, result 10.61032954">
+      <span>1200÷(4×π×3²)</span>
+      <strong>10.61032954</strong>
+      <em>W m⁻² — 10.6 W m⁻² to three significant figures</em>
+    </div>
+
+    <figure class="example-figure example-figure-phone">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-calc-inverse-square.png"
+             width="276" height="600" loading="lazy" decoding="async"
+             alt="Ans on iPhone showing 1200 divided by, open bracket, 4 times pi times 3 squared, close bracket, and the result 10.61032954.">
+      </div>
+      <figcaption>The expression remains above the result, so the squared distance and the whole 4πr² denominator can be checked before trusting the digits.</figcaption>
+    </figure>
+
+    <p>
+      At 1 m the intensity would be 95.493 W m<sup>−2</sup>. At 3 m, one ninth
+      of that is 10.610 W m<sup>−2</sup>, providing a quick independent check.
+    </p>
+
+    <p class="example-note">
+      <b>Do not square the power.</b> The square belongs to distance because
+      the receiving sphere grows in two dimensions. The source still emits
+      1,200 joules each second; only the area over which those joules are spread
+      changes.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="solve-distance" aria-labelledby="distance-title">
+    <span class="example-rung-label">Step 3 — turn the formula round</span>
+    <h2 id="distance-title">Where does the intensity fall to 2 W m<sup>−2</sup>?</h2>
+
+    <p>
+      Rearrange before substituting. Multiply by r<sup>2</sup>, divide by I,
+      then take the positive square root because distance is positive:
+    </p>
+
+    <div class="formula" aria-label="r equals the square root of P divided by 4 pi I, equals the square root of 1200 divided by 8 pi, equals 6.909882989 metres">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><msqrt><mfrac><mi>P</mi><mrow><mn>4</mn><mi>π</mi><mi>I</mi></mrow></mfrac></msqrt><mo>=</mo><msqrt><mfrac><mn>1200</mn><mrow><mn>8</mn><mi>π</mi></mrow></mfrac></msqrt><mo>=</mo><mn>6.909882989</mn><mtext>&#160;m</mtext></mrow></math>
+    </div>
+
+    <p>
+      The threshold is reached at about <strong>6.91 m</strong>. Beyond that,
+      the idealised intensity is below 2 W m<sup>−2</sup>; closer than that, it
+      is above. Substitution closes the loop:
+      1200÷(4π×6.909882989<sup>2</sup>) ≈ 2.
+    </p>
+
+    <table class="example-table">
+      <caption>Intensity from the 1,200 W ideal source.</caption>
+      <thead><tr><th scope="col">Distance</th><th scope="col">Intensity</th><th scope="col">Compared with 1 m</th></tr></thead>
+      <tbody>
+        <tr><td>1 m</td><td>95.493 W m<sup>−2</sup></td><td>1</td></tr>
+        <tr><td>2 m</td><td>23.873 W m<sup>−2</sup></td><td>1/4</td></tr>
+        <tr><td>3 m</td><td>10.610 W m<sup>−2</sup></td><td>1/9</td></tr>
+        <tr><td>6 m</td><td>2.653 W m<sup>−2</sup></td><td>1/36</td></tr>
+        <tr><td>6.910 m</td><td>2.000 W m<sup>−2</sup></td><td>about 1/47.75</td></tr>
+        <tr><td>10 m</td><td>0.95493 W m<sup>−2</sup></td><td>1/100</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="example-rung example-rung-graph" id="on-the-graph" aria-labelledby="graph-title">
+    <span class="example-rung-label">Step 4 — on the graph</span>
+    <h2 id="graph-title">Find the threshold as an intersection</h2>
+
+    <p>
+      Plot the intensity against positive distance and add the 2 W m<sup>−2</sup>
+      threshold. The function rises without bound as x approaches zero, so
+      start the window at 1 m rather than asking the graph to include the
+      point-source singularity. Then keep the ceiling low: y from 0 to 12 still
+      shows the 10.6 W m<sup>−2</sup> reading at 3 m, and leaves the 2 W
+      m<sup>−2</sup> crossing clear of the axis. A window tall enough for the
+      95 W m<sup>−2</sup> at 1 m would squash that crossing into the bottom
+      edge. Use x from 1 to 10, then choose <b>Intersection</b>.
+    </p>
+
+    <p class="example-entry-line"><b>f₁(x) =</b> 1200/(4*pi*x^2) &nbsp;&nbsp; <b>f₂(x) =</b> 2</p>
+
+    <figure class="example-figure">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-inverse-square-intersection.png"
+             width="2200" height="1440" loading="lazy" decoding="async"
+             alt="Ans Graph showing an inverse-square intensity curve falling with distance and crossing the horizontal 2 watts per square metre line near 6.91 metres.">
+      </div>
+      <figcaption><b>Intersection</b> — the curve meets 2 W m<sup>−2</sup> at about <b>6.91 m</b>, agreeing with the rearranged square-root formula.</figcaption>
+    </figure>
+
+    <p>
+      The plot makes the sensitivity visible. Close to the source, a small move
+      changes intensity sharply; farther away the same move matters much less.
+      The curve never reaches zero, although at a large enough distance other
+      sources and background effects will dominate the ideal model.
+    </p>
+  </section>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>When the inverse-square model is valid</h2>
+    <ul>
+      <li>The source is small compared with the distance, so it can be treated as a point.</li>
+      <li>It radiates equally in every direction. A reflector, lens, loudspeaker enclosure or antenna pattern can concentrate power instead.</li>
+      <li>The medium does not absorb or scatter energy, and there are no reflections or obstacles.</li>
+      <li>The quoted 1,200 W is the power carried by the radiation of interest, not necessarily the device's electrical input power.</li>
+      <li>The receiver is small and faces the incoming radiation normally; orientation changes the intercepted power.</li>
+      <li>Near an extended source or in the electromagnetic near field, geometry can differ and the simple 1/r² law need not apply.</li>
+    </ul>
+  </section>
+
+  <div class="example-next">
+    <p><strong>Next:</strong> <a href="/examples/photon-energy-from-wavelength/">photon energy from wavelength</a> for another radiation calculation, or <a href="/examples/projectile-motion/">projectile motion</a> for a model whose assumptions change the answer visibly.</p>
+    <p class="science-related">Related free tools: <a href="/science/energy-work-power/">energy, work and power calculator</a> &middot; <a href="/science/gaussian-beam-divergence/">Gaussian beam divergence</a> &middot; <a href="/science/wave-speed/">wave speed calculator</a></p>
+  </div>
+
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Every sum shown in full</li></ul>
+
+  <div class="tool-crosslink">
+    <a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a>
+    <a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a>
+    <p>Worked on <a href="/calculator/">Ans — a scientific calculator you can own</a> and <a class="is-graph-link" href="/graph/">Ans Graph</a>. One checks the π-and-square arithmetic; the other shows the whole inverse-square relationship. Paid for once.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Inverse-square law: intensity from a point source","description":"An inverse-square law worked example calculating intensity from a 1,200 W point source at 3 m and finding the distance where intensity falls to 2 W per square metre.","url":"https://anscalc.com/examples/inverse-square-law/","educationalLevel":"GCSE to A-level","learningResourceType":"Worked example","teaches":["Inverse-square law","Intensity","Surface area of a sphere","Rearranging formulae","Inverse proportionality","Graph intersections"],"inLanguage":"en-GB","isPartOf":{"@type":"CollectionPage","name":"Ans Worked Examples","url":"https://anscalc.com/examples/"},"publisher":{"@type":"Organization","name":"Ans","url":"https://anscalc.com"}}</script>

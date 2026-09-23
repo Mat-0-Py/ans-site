@@ -1,0 +1,179 @@
+---
+layout: default
+title: "Solving 3^x = 20 with Logarithms — Worked Example — Ans"
+description: "How to solve an exponential equation with logarithms, using 3^x = 20 and a growth problem, with the calculator keystrokes and graph intersection shown."
+body_class: tool-page examples-page
+permalink: /examples/solving-exponential-equations-logarithms/
+og_image: /assets/images/social-card.png
+og_image_alt: Solving 3 to the power x equals 20 with logarithms and a graph intersection.
+---
+<article class="example-article">
+  <p class="eyebrow">Worked example · Mathematics</p>
+  <h1>Solving exponential equations with logarithms: 3<sup>x</sup> = 20</h1>
+  <p class="example-standfirst">
+    Powers are easy to undo when the answer is exact: 3<sup>2</sup> = 9 and
+    3<sup>3</sup> = 27. But what power of 3 gives 20? It lies somewhere between
+    2 and 3, and no amount of tidy factorising will name it. A logarithm brings
+    the unknown exponent down where ordinary division can reach it.
+  </p>
+
+  <ul class="example-tags">
+    <li>GCSE to A-level</li>
+    <li class="is-calc">Ans calculator</li>
+    <li class="is-graph">Ans Graph</li>
+    <li>Logarithms</li>
+    <li>≈ 7 minutes</li>
+  </ul>
+
+  <section class="example-rung example-rung-paper" id="on-paper" aria-labelledby="paper-title">
+    <span class="example-rung-label">Step 1 — on paper</span>
+    <h2 id="paper-title">When both sides can be written with the same base</h2>
+
+    <p>
+      Start with 3<sup>x</sup> = 81. Since 81 = 3<sup>4</sup>, equal powers
+      with the same positive base have equal exponents, so x = 4. The same idea
+      solves 2<sup>x</sup> = 1/8 because 1/8 = 2<sup>−3</sup>, giving x = −3.
+    </p>
+
+    <div class="formula" aria-label="3 to the x equals 81 equals 3 to the fourth, therefore x equals 4">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>3</mn><mi>x</mi></msup><mo>=</mo><mn>81</mn><mo>=</mo><msup><mn>3</mn><mn>4</mn></msup><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>
+    </div>
+
+    <p>
+      Twenty is not an integer power of 3. We can still bracket the answer:
+      9 &lt; 20 &lt; 27, so <strong>2 &lt; x &lt; 3</strong>. That estimate is the
+      check the decimal answer must pass.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="with-logarithms" aria-labelledby="logs-title">
+    <span class="example-rung-label">Step 2 — on the calculator</span>
+    <h2 id="logs-title">Take a logarithm of both sides</h2>
+
+    <p>
+      Logarithms turn powers into multiplication. Taking the natural logarithm
+      of both sides does not change the equality, then the power rule moves x
+      in front of the logarithm:
+    </p>
+
+    <div class="formula" aria-label="Natural log of 3 to the x equals natural log of 20, so x natural log 3 equals natural log 20, so x equals natural log 20 divided by natural log 3">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mtr><mtd><mi>ln</mi><mo stretchy="false">(</mo><msup><mn>3</mn><mi>x</mi></msup><mo stretchy="false">)</mo></mtd><mtd><mo>=</mo></mtd><mtd><mi>ln</mi><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd><mi>x</mi><mi>ln</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mtd><mtd><mo>=</mo></mtd><mtd><mi>ln</mi><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd><mi>x</mi></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mrow><mi>ln</mi><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo></mrow><mrow><mi>ln</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac></mtd></mtr></mtable></math>
+    </div>
+
+    <ul class="example-keys" aria-label="Natural log 20, close bracket, divide, natural log 3, close bracket, equals">
+      <li><kbd>ln</kbd></li><li><kbd class="is-number">20</kbd></li><li><kbd>)</kbd></li>
+      <li><kbd class="is-number">÷</kbd></li>
+      <li><kbd>ln</kbd></li><li><kbd class="is-number">3</kbd></li><li><kbd>)</kbd></li>
+      <li><kbd class="is-number">=</kbd></li>
+    </ul>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads natural log 20 divided by natural log 3, result 2.726833028">
+      <span>ln(20)÷ln(3)</span>
+      <strong>2.726833028</strong>
+      <em>The power of 3 that produces 20</em>
+    </div>
+
+    <figure class="example-figure example-figure-phone">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-calc-exponential-equation.png"
+             width="276" height="600" loading="lazy" decoding="async"
+             alt="Ans on iPhone showing natural log 20 divided by natural log 3 and the result 2.726833028.">
+      </div>
+      <figcaption>The entire numerator and denominator remain visible. Substituting the unrounded result back into 3<sup>x</sup> returns 20.</figcaption>
+    </figure>
+
+    <p class="example-note">
+      <b>Common log works too.</b> log(20)÷log(3) gives the same result. The base
+      cancels through the change-of-base formula; mixing bases between the top
+      and bottom is the mistake. Use ln for both or log for both.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-graph" id="on-the-graph" aria-labelledby="graph-title">
+    <span class="example-rung-label">Step 3 — solve it by looking</span>
+    <h2 id="graph-title">The answer is where 3<sup>x</sup> meets 20</h2>
+
+    <p>
+      Plot the two sides of the equation as separate functions. Their crossing
+      is the x-value that makes them equal. Set the window to x from 0 to 4
+      and y from 0 to 30, then choose <b>Intersection</b>:
+    </p>
+
+    <p class="example-entry-line"><b>f₁(x) =</b> 3^x &nbsp;&nbsp; <b>f₂(x) =</b> 20</p>
+
+    <figure class="example-figure">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-exponential-intersection.png"
+             width="2200" height="1440" loading="lazy" decoding="async"
+             alt="Ans Graph showing the rising curve 3 to the power x crossing the horizontal line y equals 20 near x equals 2.73.">
+      </div>
+      <figcaption><b>Intersection</b> — 3<sup>x</sup> reaches 20 at about <b>x = 2.73</b>, agreeing with ln(20)÷ln(3).</figcaption>
+    </figure>
+
+    <p>
+      The curve also explains why there is only one real answer. For base 3,
+      3<sup>x</sup> is positive and strictly increasing: every positive target
+      height is crossed once. A target at zero or below would never be met.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="growth-problem" aria-labelledby="growth-title">
+    <span class="example-rung-label">Step 4 — make it a real question</span>
+    <h2 id="growth-title">When does a growing culture quadruple?</h2>
+
+    <p>
+      A model starts with 500 cells and grows by 18% each hour. Under the model,
+      after t hours there are 500×1.18<sup>t</sup> cells. To find when the count
+      reaches 2,000:
+    </p>
+
+    <div class="formula" aria-label="500 times 1.18 to the t equals 2000, so t equals natural log 4 divided by natural log 1.18, which is 8.375670267 hours">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>500</mn><mo>×</mo><msup><mn>1.18</mn><mi>t</mi></msup><mo>=</mo><mn>2000</mn><mo>⇒</mo><mi>t</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><mrow><mi>ln</mi><mo stretchy="false">(</mo><mn>1.18</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mn>8.375670267</mn><mtext>&#160;h</mtext></mrow></math>
+    </div>
+
+    <p>
+      The model reaches 2,000 after about <strong>8 hours 23 minutes</strong>.
+      The hourly checkpoints bracket it: after 8 hours the model gives
+      1,879 cells, and after 9 hours 2,218. If growth is only applied in whole
+      hourly steps, the first recorded count at or above 2,000 is therefore the
+      9-hour reading; the fractional answer assumes growth acts continuously
+      between those readings.
+    </p>
+
+    <table class="example-table">
+      <caption>Checks for the two equations.</caption>
+      <thead><tr><th scope="col">Question</th><th scope="col">Logarithm result</th><th scope="col">Substitution check</th></tr></thead>
+      <tbody>
+        <tr><td>3<sup>x</sup> = 20</td><td>x = 2.726833028</td><td>3<sup>2.726833028</sup> ≈ 20</td></tr>
+        <tr><td>500×1.18<sup>t</sup> = 2000</td><td>t = 8.375670267 h</td><td>500×1.18<sup>8.375670267</sup> ≈ 2000</td></tr>
+        <tr><td>One hour earlier</td><td>t = 8</td><td>1,879.43 cells</td></tr>
+        <tr><td>One hour later</td><td>t = 9</td><td>2,217.73 cells</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>What the growth model assumes</h2>
+    <ul>
+      <li>The 18% fractional growth rate stays constant, with no shortage of nutrients, space or oxygen.</li>
+      <li>The population is treated as a continuous quantity even though cells are discrete.</li>
+      <li>The same exponential law is extended between hourly observations; a process updated only at whole hours gives a different operational answer.</li>
+      <li>The starting count and rate are treated as exact. Real biological measurements would limit the useful precision of the time.</li>
+    </ul>
+  </section>
+
+  <div class="example-next">
+    <p><strong>Next:</strong> <a href="/examples/compound-interest/">compound interest</a> for the same mathematics attached to money, <a href="/examples/carbon-dating/">carbon dating</a> for a decreasing exponential turned backwards with logarithms, or <a href="/examples/ph-from-hydrogen-ion-concentration/">calculating pH</a> for a logarithm used as a measurement scale.</p>
+    <p class="science-related">Related free tools: <a href="/science/half-life/">half-life calculator</a></p>
+  </div>
+
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Every sum shown in full</li></ul>
+
+  <div class="tool-crosslink">
+    <a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a>
+    <a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a>
+    <p>Worked on <a href="/calculator/">Ans — a scientific calculator you can own</a> and <a class="is-graph-link" href="/graph/">Ans Graph</a>. The logarithm gives the digits; the intersection shows why they are the answer. Both are paid for once.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Solving exponential equations with logarithms: 3^x = 20","description":"A worked example solving 3^x = 20 with logarithms and a graph intersection, then applying the method to an 18% growth model.","url":"https://anscalc.com/examples/solving-exponential-equations-logarithms/","educationalLevel":"GCSE to A-level","learningResourceType":"Worked example","teaches":["Solving exponential equations","Natural logarithms","Change of base","Exponential graphs","Exponential growth"],"inLanguage":"en-GB","isPartOf":{"@type":"CollectionPage","name":"Ans Worked Examples","url":"https://anscalc.com/examples/"},"publisher":{"@type":"Organization","name":"Ans","url":"https://anscalc.com"}}</script>

@@ -1,0 +1,295 @@
+---
+layout: default
+title: pH from Hydrogen-Ion Concentration — Worked Example — Ans
+description: "Calculate pH from hydrogen-ion concentration with log base 10, reverse pH 5.70 to find the concentration, and see how dilution and precision affect the answer."
+body_class: tool-page examples-page
+permalink: /examples/ph-from-hydrogen-ion-concentration/
+og_image: /assets/images/social-card.png
+og_image_alt: Calculating pH from hydrogen-ion concentration — the logarithm, the inverse and the curve connecting them.
+---
+<article class="example-article">
+  <p class="eyebrow">Worked example · Chemistry</p>
+  <h1>How to calculate pH from hydrogen-ion concentration — and reverse it</h1>
+  <p class="example-standfirst">
+    A solution has a hydrogen-ion concentration of
+    <b>3.2 × 10<sup>−5</sup> mol dm<sup>−3</sup></b>. What is its pH? We will
+    begin with powers of ten, type the logarithm exactly as it stands, then run
+    the calculation backwards from <b>pH 5.70</b>. A graph will show why those
+    two questions are the same intersection seen from opposite directions.
+  </p>
+
+  <ul class="example-tags">
+    <li>GCSE to A-level</li>
+    <li class="is-calc">Ans calculator</li>
+    <li class="is-graph">Ans Graph</li>
+    <li>≈ 8 minutes</li>
+  </ul>
+
+  <section class="example-rung example-rung-paper" id="the-sum" aria-labelledby="the-sum-title">
+    <span class="example-rung-label">Step 1 — on paper</span>
+    <h2 id="the-sum-title">pH is a count of powers of ten</h2>
+
+    <p>
+      Start with concentrations that are exact powers of ten. If
+      [H<sup>+</sup>] is 1 × 10<sup>−2</sup> mol dm<sup>−3</sup>, its pH is 2.
+      At 1 × 10<sup>−3</sup> it is 3, and at 1 × 10<sup>−4</sup> it is 4.
+      The exponent is negative because these concentrations are smaller than
+      one; the minus sign in the pH definition turns that exponent into a
+      positive number:
+    </p>
+
+    <div class="formula" aria-label="p H equals minus log base ten of the hydrogen-ion concentration">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">pH</mi><mo>=</mo><mo>−</mo><msub><mi>log</mi><mn>10</mn></msub><mo stretchy="false">(</mo><mo>[</mo><msup><mi mathvariant="normal">H</mi><mo>+</mo></msup><mo>]</mo><mo stretchy="false">)</mo></mrow></math>
+    </div>
+    <ul class="formula-legend">
+      <li><b>[H<sup>+</sup>]</b> is the numerical hydrogen-ion concentration in mol dm<sup>−3</sup> · <b>log<sub>10</sub></b> asks for the power to which 10 must be raised</li>
+    </ul>
+
+    <p>
+      Our concentration is not a single power of ten. Split it into its two
+      factors and the logarithm becomes ordinary arithmetic:
+    </p>
+
+    <div class="formula" aria-label="Minus log base ten of 3.2 times 10 to the minus 5 equals 4.494850022">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">pH</mi><mo>=</mo><mo>−</mo><msub><mi>log</mi><mn>10</mn></msub><mo stretchy="false">(</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mn>4.494850022</mn></mrow></math>
+    </div>
+
+    <p>
+      log<sub>10</sub>(3.2) is about 0.50515, so the logarithm of the whole
+      concentration is 0.50515 − 5 = −4.49485. Negating it gives a pH just
+      below 4.5. That direction is worth checking before touching a calculator:
+      3.2 × 10<sup>−5</sup> lies between 10<sup>−4</sup> and
+      10<sup>−5</sup>, so its pH must lie between 4 and 5.
+    </p>
+
+    <p class="example-note">
+      <b>More hydrogen ions means a lower pH.</b> The scale runs backwards
+      because of the minus sign. Multiplying [H<sup>+</sup>] by ten lowers pH
+      by exactly one in this model; dividing it by ten raises pH by one.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="on-the-calculator" aria-labelledby="calc-title">
+    <span class="example-rung-label">Step 2 — on the calculator</span>
+    <h2 id="calc-title">Enter the concentration in standard form</h2>
+
+    <p>
+      Press <b>AC</b> first. This is the one sum on the page that starts with
+      an operator, and a minus pressed while an answer is still showing means
+      <em>subtract from Ans</em>: the same keys on an uncleared line give
+      Ans−log(3.2×10<sup>−5</sup>). Then keep the leading minus outside the
+      logarithm and use the <b>×10^</b> key for the concentration. The <b>log</b> key opens its own
+      bracket, so close that bracket after the exponent:
+    </p>
+
+    <ul class="example-keys" aria-label="AC, negative, log base ten, 3 point 2, times ten to the power of, negative 5, close bracket, equals">
+      <li><kbd>AC</kbd></li>
+      <li><kbd class="is-number">−</kbd></li>
+      <li><kbd>log</kbd></li>
+      <li><kbd class="is-number">3.2</kbd></li>
+      <li><kbd class="is-number">×10^</kbd></li>
+      <li><kbd class="is-number">−</kbd></li>
+      <li><kbd class="is-number">5</kbd></li>
+      <li><kbd>)</kbd></li>
+      <li><kbd class="is-number">=</kbd></li>
+    </ul>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads negative log of 3.2 times 10 to the negative 5, result 4.494850022">
+      <span>−log(3.2×10<sup>−5</sup>)</span>
+      <strong>4.494850022</strong>
+      <em>The full calculator result; the measurement does not justify all ten digits</em>
+    </div>
+
+    <figure class="example-figure example-figure-phone">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-calc-ph.png"
+             width="276" height="600" loading="lazy" decoding="async"
+             alt="Ans on iPhone showing negative log of 3.2 times 10 to the negative 5 on the input line and 4.494850022 as the result.">
+      </div>
+      <figcaption>The whole concentration stays inside the logarithm, and the expression remains above the answer for checking.</figcaption>
+    </figure>
+
+    <h3>How many digits should the answer keep?</h3>
+
+    <p>
+      The concentration <b>3.2 × 10<sup>−5</sup></b> has two significant
+      figures. For a logarithm, those become two digits <em>after the decimal
+      point</em> in the pH, so the honest result is <strong>pH 4.49</strong>.
+      If the measured concentration had been given to three significant
+      figures, <b>3.20 × 10<sup>−5</sup></b>, the corresponding report would be
+      <strong>pH 4.495</strong>. The calculator's 4.494850022 is useful for
+      carrying into another calculation, not a claim that the sample was
+      measured to ten significant figures.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="reverse-the-sum" aria-labelledby="reverse-title">
+    <span class="example-rung-label">Step 3 — run it backwards</span>
+    <h2 id="reverse-title">How to find hydrogen-ion concentration from pH</h2>
+
+    <p>
+      Suppose instead that a meter reports <b>pH 5.70</b>. The inverse of a
+      base-ten logarithm is a power of ten, so rearranging the definition gives:
+    </p>
+
+    <div class="formula" aria-label="Hydrogen-ion concentration equals 10 to the power negative p H">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><msup><mi mathvariant="normal">H</mi><mo>+</mo></msup><mo>]</mo><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mi mathvariant="normal">pH</mi></mrow></msup></mrow></math>
+    </div>
+
+    <p>
+      <b>10^</b> is the SHIFT function of the <b>log</b> key. Pressing SHIFT
+      then log inserts the power and its opening bracket as one construct:
+    </p>
+
+    <ul class="example-keys" aria-label="Shift, log for 10 to the power of, negative, 5 point 7 0, close bracket, equals">
+      <li><kbd class="is-shift">SHIFT</kbd></li>
+      <li><kbd>log</kbd></li>
+      <li><kbd class="is-number">−</kbd></li>
+      <li><kbd class="is-number">5.70</kbd></li>
+      <li><kbd>)</kbd></li>
+      <li><kbd class="is-number">=</kbd></li>
+    </ul>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads 10 to the power of, open bracket, negative 5.70, close bracket, result 1.995262315 times 10 to the negative 6">
+      <span>10^(−5.70)</span>
+      <strong>1.995262315×10⁻⁶</strong>
+      <em>2.0 × 10⁻⁶ mol dm⁻³ to the precision carried by pH 5.70</em>
+    </div>
+
+    <p>
+      Two decimal places in the pH correspond to two significant figures in
+      the concentration, so the reported answer is
+      <strong>2.0 × 10<sup>−6</sup> mol dm<sup>−3</sup></strong>. Writing
+      1.995262315 × 10<sup>−6</sup> as the final measurement would again turn
+      calculator digits into precision the experiment never supplied.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-graph" id="on-the-graph" aria-labelledby="graph-title">
+    <span class="example-rung-label">Step 4 — on the graph</span>
+    <h2 id="graph-title">The reverse calculation as an intersection</h2>
+
+    <p>
+      Plot pH against positive hydrogen-ion concentration, then add a horizontal
+      line at the measured pH. In Ans Graph enter these two expressions:
+    </p>
+
+    <p class="example-entry-line"><b>f₁(x) =</b> -log(x) &nbsp;&nbsp; <b>f₂(x) =</b> 5.70</p>
+
+    <p>
+      Use a window around x = 1E−7 to 5E−6 and y = 5 to 7, then choose
+      <b>Intersection</b>. The crossing gives the concentration on the x-axis
+      and the pH on the y-axis: x ≈ 1.995 × 10<sup>−6</sup>, y = 5.70.
+    </p>
+
+    <figure class="example-figure">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-ph-intersection.png"
+             width="2200" height="1440" loading="lazy" decoding="async"
+             alt="Ans Graph showing the decreasing curve y equals negative log of x crossing the horizontal line y equals 5.70 at a hydrogen-ion concentration of about 1.995 times 10 to the negative 6.">
+      </div>
+      <figcaption><b>Intersection</b> turns pH 5.70 back into [H<sup>+</sup>] ≈ <b>1.995 × 10<sup>−6</sup> mol dm<sup>−3</sup></b>, the same result as 10<sup>−5.70</sup>.</figcaption>
+    </figure>
+
+    <p>
+      The curve falls steeply because equal steps in pH are ratios, not equal
+      subtractions in concentration. Moving from pH 5 to pH 6 does not remove
+      1 mol dm<sup>−3</sup>, or any other fixed amount: it divides
+      [H<sup>+</sup>] by ten. That is the feature a straight-line sketch hides
+      and the logarithmic curve makes visible.
+    </p>
+
+    <p class="example-note">
+      <b>x = 0 is outside the formula.</b> log(0) is undefined, and a negative
+      concentration has no physical meaning. Start the graph window at a small
+      positive value rather than asking the curve to include zero.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="dilution" aria-labelledby="dilution-title">
+    <span class="example-rung-label">Step 5 — change the solution</span>
+    <h2 id="dilution-title">What a tenfold dilution does to pH</h2>
+
+    <p>
+      Take <b>25.0 cm³</b> of the original solution and dilute it to
+      <b>250.0 cm³</b>. The final volume is ten times larger, so the idealised
+      hydrogen-ion concentration is ten times smaller:
+    </p>
+
+    <div class="formula" aria-label="Final concentration equals initial concentration times initial volume over final volume, giving 3.2 times 10 to the negative 6 moles per cubic decimetre">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>=</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext>&#160;mol&#160;</mtext><msup><mi mathvariant="normal">dm</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>
+    </div>
+
+    <p>
+      <b>AC</b> first again — Step 3's answer is still on the display, and the
+      leading minus would subtract from it. That mistake is hard to spot here,
+      because it gives 5.494852017: right to six figures and wrong after them.
+    </p>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads negative log of 3.2 times 10 to the negative 6, result 5.494850022">
+      <span>−log(3.2×10<sup>−6</sup>)</span>
+      <strong>5.494850022</strong>
+      <em>pH 5.49 — exactly one pH unit above the original idealised result</em>
+    </div>
+
+    <p>
+      A tenfold dilution raises the pH by one because it subtracts one from the
+      concentration's exponent. More generally, diluting by a factor
+      <b>D</b> raises the idealised pH by log<sub>10</sub>(D): a twofold
+      dilution changes it by only about 0.301, not by half a pH unit.
+    </p>
+
+    <p class="example-note">
+      <b>This shortcut has a boundary.</b> Keep diluting an acid and eventually
+      the water's own hydrogen ions are no longer negligible. The simple
+      “divide concentration, add to pH” model cannot be extended through that
+      region as though the solvent contributed nothing.
+    </p>
+  </section>
+
+  <section class="example-rung" id="check" aria-labelledby="check-title">
+    <span class="example-rung-label">Check your own numbers</span>
+    <h2 id="check-title">Concentration and pH in both directions</h2>
+
+    <table class="example-table">
+      <caption>Calculator values are shown before the measurement is rounded honestly.</caption>
+      <thead>
+        <tr><th scope="col">Given</th><th scope="col">Calculation</th><th scope="col">Report</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>[H<sup>+</sup>] = 1.0 × 10<sup>−2</sup> mol dm<sup>−3</sup></td><td>−log(1.0 × 10<sup>−2</sup>) = 2</td><td>pH 2.00</td></tr>
+        <tr><td>[H<sup>+</sup>] = 1.0 × 10<sup>−4</sup> mol dm<sup>−3</sup></td><td>−log(1.0 × 10<sup>−4</sup>) = 4</td><td>pH 4.00</td></tr>
+        <tr><td>[H<sup>+</sup>] = 3.2 × 10<sup>−5</sup> mol dm<sup>−3</sup></td><td>−log(3.2 × 10<sup>−5</sup>) = 4.494850022</td><td>pH 4.49</td></tr>
+        <tr><td>[H<sup>+</sup>] = 3.2 × 10<sup>−6</sup> mol dm<sup>−3</sup></td><td>−log(3.2 × 10<sup>−6</sup>) = 5.494850022</td><td>pH 5.49</td></tr>
+        <tr><td>pH 5.70</td><td>10<sup>−5.70</sup> = 1.995262315 × 10<sup>−6</sup></td><td>2.0 × 10<sup>−6</sup> mol dm<sup>−3</sup></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>What this pH model leaves out</h2>
+    <ul>
+      <li>The school formula treats concentration as hydrogen-ion activity. Strictly, pH is −log<sub>10</sub> of a dimensionless activity; concentration is a good approximation only where interactions between ions are small.</li>
+      <li>A stated acid concentration is not automatically [H<sup>+</sup>]. Strong acids may be treated as fully dissociated in simple dilute problems; weak acids require an equilibrium calculation using their acid dissociation constant.</li>
+      <li>Water also supplies H<sup>+</sup> and OH<sup>−</sup>. Its contribution can be ignored for the concentrations on this page, but not after repeated dilution towards neutrality.</li>
+      <li>Neutral does not mean exactly pH 7 at every temperature. The ionic product of water changes with temperature, so the neutral pH changes with it.</li>
+      <li>A real pH measurement depends on calibration, electrode condition, temperature compensation and sample composition. Extra digits on a display do not remove those uncertainties.</li>
+      <li>The familiar 0–14 scale is a useful range for dilute aqueous solutions, not an absolute boundary. Concentrated and non-ideal solutions can lie outside it.</li>
+    </ul>
+  </section>
+
+  <div class="example-next">
+    <p><strong>Next:</strong> <a href="/examples/carbon-dating/">carbon dating</a>, where a logarithm turns another exponential relationship backwards, or <a href="/examples/exact-values/">exact values and rounding</a>, where the digits a calculator holds are separated from the precision a result has earned.</p>
+    <p class="science-related">Related free tools: <a href="/science/moles-calculator/">moles and concentration calculator</a> &middot; <a href="/convert/concentration/">amount concentration converter</a> &middot; <a href="/science/">all science calculators</a></p>
+  </div>
+
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Every sum shown in full</li></ul>
+
+  <div class="tool-crosslink">
+    <a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a>
+    <a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a>
+    <p>Worked on <a href="/calculator/">Ans — a scientific calculator you can own</a>, where log and 10^ share one key, and <a class="is-graph-link" href="/graph/">Ans Graph</a>, where the inverse calculation becomes an intersection. Paid for once, with no subscription.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"How to calculate pH from hydrogen-ion concentration — and reverse it","description":"A worked example of calculating pH from hydrogen-ion concentration with a base-ten logarithm, reversing pH 5.70 to find the concentration, and explaining dilution, significant figures and the limits of the simple concentration model.","url":"https://anscalc.com/examples/ph-from-hydrogen-ion-concentration/","educationalLevel":"GCSE to A-level","learningResourceType":"Worked example","teaches":["Calculating pH from hydrogen-ion concentration","Finding hydrogen-ion concentration from pH","Base-ten logarithms and inverse powers","Dilution and pH","Significant figures in logarithms"],"inLanguage":"en-GB","isPartOf":{"@type":"CollectionPage","name":"Ans Worked Examples","url":"https://anscalc.com/examples/"},"publisher":{"@type":"Organization","name":"Ans","url":"https://anscalc.com"}}</script>

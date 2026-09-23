@@ -2365,6 +2365,16 @@ a.button-secondary:hover {
   border: 1px solid var(--line);
 }
 
+/* The standard-form example is deliberately calculator-only: a graph would
+   add decoration rather than understanding. Its genuine phone capture needs
+   the whole face visible in the landscape card instead of the plot crop used
+   by every other entry. */
+.example-entry img.is-phone-card {
+  object-fit: contain;
+  object-position: 50% 50%;
+  background: var(--body);
+}
+
 .example-entry-kicker {
   display: block;
   margin-bottom: 8px;

@@ -4,7 +4,7 @@
 Run this before publishing and after any edit to the figures. If a page says
 something this script does not, one of the two is wrong.
 """
-from math import acos, asin, atan, cos, degrees, exp, factorial, log, pi, radians, sin, sqrt, tan
+from math import acos, asin, atan, cos, degrees, erf, exp, factorial, log, log10, pi, radians, sin, sqrt, tan
 
 FAILURES = []
 
@@ -365,6 +365,90 @@ check("root 2", sqrt(2), 1.414213562, 1e-9)
 check("69! (the engine prints 1.711224524E98)", factorial(69), 1.711224524e98, 1e90)
 check("70! is past the 1e100 ceiling", factorial(70), 1.197857167e100, 1e92)
 check("  and 69! is not", 1.0 if factorial(69) < 1e100 else 0.0, 1.0, 1e-12)
+
+print("\n--- 13. Standard form ------------------------------------------------")
+check("(6e4)(3e2), normalised", (6e4) * (3e2), 1.8e7, 1e-6)
+magnification = 7.20e-2 / 2.40e-6
+check("microscope magnification", magnification, 30000.0, 1e-9)
+check("  coefficient after normalising", magnification / 1e4, 3.00, 1e-12)
+field_count = 1.00e-3 / 2.40e-6
+check("bacteria across 1.00 mm", field_count, 416.6666667, 1e-7)
+check("  rounded estimate", round(field_count), 417.0, 1e-9)
+check("  reverse scale check in micrometres", 2.40 * field_count, 1000.0, 1e-9)
+
+print("\n--- 14. pH from hydrogen-ion concentration ---------------------------")
+h_concentration = 3.2e-5
+pH = -log10(h_concentration)
+check("pH of 3.2e-5 mol dm^-3", pH, 4.494850022, 1e-9)
+check("  pH reported to two decimal places", round(pH, 2), 4.49, 1e-12)
+reverse_h = 10 ** -5.70
+check("[H+] from pH 5.70", reverse_h, 1.995262315e-6, 1e-15)
+check("  reported to two significant figures", reverse_h, 2.0e-6, 5e-8)
+diluted_pH = -log10(3.2e-6)
+check("pH after tenfold dilution", diluted_pH, 5.494850022, 1e-9)
+check("  tenfold dilution adds one", diluted_pH - pH, 1.0, 1e-12)
+check("twofold dilution adds log10(2)", log10(2), 0.301, 5e-4)
+
+print("\n--- 15. Photon energy from wavelength --------------------------------")
+PLANCK = 6.62607015e-34
+LIGHT = 299792458.0
+CHARGE = 1.602176634e-19
+WAVELENGTH = 532e-9
+frequency = LIGHT / WAVELENGTH
+photon_j = PLANCK * frequency
+photon_ev = photon_j / CHARGE
+check("532 nm in metres", WAVELENGTH, 5.32e-7, 1e-18)
+check("frequency of 532 nm light", frequency, 5.635196579e14, 5e4)
+check("photon energy in joules", photon_j, 3.733920784e-19, 5e-29)
+check("photon energy in electronvolts", photon_ev, 2.330530046, 5e-10)
+hc_ev_nm = PLANCK * LIGHT / CHARGE * 1e9
+check("hc/e in eV nm", hc_ev_nm, 1239.841984, 5e-7)
+reverse_nm = PLANCK * LIGHT / (3.00 * CHARGE) * 1e9
+check("wavelength of a 3.00 eV photon", reverse_nm, 413.2806614, 5e-8)
+check("  reported to three significant figures", round(reverse_nm), 413.0, 1e-12)
+check("energy at 400 nm", hc_ev_nm / 400, 3.100, 5e-4)
+check("energy at 700 nm", hc_ev_nm / 700, 1.771, 5e-4)
+check("reverse check returns 532 nm", PLANCK * LIGHT / (photon_ev * CHARGE) * 1e9, 532.0, 1e-9)
+
+print("\n--- 16. Exponential equations ----------------------------------------")
+exponential_x = log(20) / log(3)
+check("solution of 3^x = 20", exponential_x, 2.726833028, 1e-9)
+check("  substitution into 3^x", 3 ** exponential_x, 20.0, 1e-10)
+growth_t = log(4) / log(1.18)
+check("time for 500 growing at 18% to reach 2000", growth_t, 8.375670267, 1e-9)
+check("  substitution into growth model", 500 * 1.18 ** growth_t, 2000.0, 1e-9)
+check("population after 8 hours", 500 * 1.18 ** 8, 1879.43, 0.005)
+check("population after 9 hours", 500 * 1.18 ** 9, 2217.73, 0.005)
+check("fractional hour as minutes", (growth_t % 1) * 60, 23.0, 0.5)
+
+print("\n--- 17. Normal distribution probability ------------------------------")
+MU, SIGMA = 70.0, 8.0
+normal_pdf = lambda x: exp(-0.5 * ((x - MU) / SIGMA) ** 2) / (SIGMA * sqrt(2 * pi))
+check("z score at 62", (62 - MU) / SIGMA, -1.0, 1e-12)
+check("z score at 78", (78 - MU) / SIGMA, 1.0, 1e-12)
+check("z score at 86", (86 - MU) / SIGMA, 2.0, 1e-12)
+check("normal density at the mean", normal_pdf(MU), 0.04986778505, 1e-11)
+one_sigma = erf(1 / sqrt(2))
+two_sigma = erf(2 / sqrt(2))
+three_sigma = erf(3 / sqrt(2))
+check("area from z=-1 to z=1", one_sigma, 0.6826894921, 1e-10)
+check("  each half of that area", one_sigma / 2, 0.3413447461, 1e-10)
+check("area from z=-2 to z=2", two_sigma, 0.9544997361, 1e-10)
+check("area from z=-3 to z=3", three_sigma, 0.9973002039, 1e-10)
+check("upper tail above z=2", (1 - two_sigma) / 2, 0.02275013195, 1e-11)
+check("  as a percentage", 100 * (1 - two_sigma) / 2, 2.275, 5e-4)
+
+print("\n--- 18. Inverse-square law -------------------------------------------")
+SOURCE_POWER = 1200.0
+intensity = lambda distance: SOURCE_POWER / (4 * pi * distance ** 2)
+check("intensity at 1 m", intensity(1), 95.493, 5e-4)
+check("intensity at 2 m", intensity(2), 23.873, 5e-4)
+check("intensity at 3 m", intensity(3), 10.61032954, 1e-8)
+check("intensity at 6 m", intensity(6), 2.653, 5e-4)
+check("intensity at 10 m", intensity(10), 0.95493, 5e-6)
+threshold_distance = sqrt(SOURCE_POWER / (4 * pi * 2))
+check("distance where intensity is 2 W/m^2", threshold_distance, 6.909882989, 1e-9)
+check("  substitution at the threshold", intensity(threshold_distance), 2.0, 1e-12)
 
 print()
 if FAILURES:

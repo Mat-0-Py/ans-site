@@ -1,0 +1,186 @@
+---
+layout: default
+title: "Normal Distribution Probability — Worked Example — Ans"
+description: "A normal distribution probability worked example: standardise scores, find P(62 < X < 78), read the area under the bell curve and calculate an upper tail."
+body_class: tool-page examples-page
+permalink: /examples/normal-distribution-probability/
+og_image: /assets/images/social-card.png
+og_image_alt: Normal distribution probability — z-scores and the area under a bell curve worked in full.
+---
+<article class="example-article">
+  <p class="eyebrow">Worked example · Statistics</p>
+  <h1>Normal distribution probability: mean 70, standard deviation 8</h1>
+  <p class="example-standfirst">
+    Scores on a test are modelled by a normal distribution with mean 70 and
+    standard deviation 8. What proportion lie from 62 to 78, and what
+    proportion exceed 86? The arithmetic starts with a z-score, but the answer
+    is an <em>area</em>. That distinction is the difference between reading a
+    bell curve and merely finding its height.
+  </p>
+
+  <ul class="example-tags">
+    <li>A-level</li>
+    <li class="is-calc">Ans calculator</li>
+    <li class="is-graph">Ans Graph</li>
+    <li>Numerical integration</li>
+    <li>≈ 8 minutes</li>
+  </ul>
+
+  <section class="example-rung example-rung-paper" id="standardise" aria-labelledby="standardise-title">
+    <span class="example-rung-label">Step 1 — on paper</span>
+    <h2 id="standardise-title">Turn the raw scores into z-scores</h2>
+
+    <p>
+      A z-score measures distance from the mean in standard deviations. For a
+      value x from a distribution with mean μ and standard deviation σ:
+    </p>
+
+    <div class="formula" aria-label="z equals x minus mu divided by sigma">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></math>
+    </div>
+    <ul class="formula-legend">
+      <li><b>x</b> raw score · <b>μ</b> mean, 70 · <b>σ</b> standard deviation, 8 · <b>z</b> signed distance from the mean in standard deviations</li>
+    </ul>
+
+    <p>
+      The lower limit 62 is one standard deviation below 70, and the upper
+      limit 78 is one above:
+    </p>
+
+    <div class="formula" aria-label="For 62, z equals minus 1; for 78, z equals plus 1">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>z</mi><mn>62</mn></msub><mo>=</mo><mfrac><mrow><mn>62</mn><mo>−</mo><mn>70</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mo>−</mo><mn>1</mn><mspace width="2em"/><msub><mi>z</mi><mn>78</mn></msub><mo>=</mo><mfrac><mrow><mn>78</mn><mo>−</mo><mn>70</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>1</mn></mrow></math>
+    </div>
+
+    <p>
+      So the question is the familiar central band from z = −1 to z = 1.
+      A rough empirical-rule answer is about 68%. The full normal model gives
+      <strong>0.6826894921</strong>, or <strong>68.27%</strong>.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="curve-height" aria-labelledby="height-title">
+    <span class="example-rung-label">Step 2 — set the scale</span>
+    <h2 id="height-title">The bell curve's height is not the probability</h2>
+
+    <p>
+      The probability density for this model is
+      <b>f(x) = e<sup>−(x−70)²/(2×8²)</sup> ÷ (8√(2π))</b>. At the mean the
+      exponential part is e<sup>0</sup> = 1, so the maximum height is just:
+    </p>
+
+    <ul class="example-keys" aria-label="1, divide, open bracket, 8, multiply, square root, 2, multiply, pi, close square root bracket, close outer bracket, equals">
+      <li><kbd class="is-number">1</kbd></li><li><kbd class="is-number">÷</kbd></li><li><kbd>(</kbd></li>
+      <li><kbd class="is-number">8</kbd></li><li><kbd class="is-number">×</kbd></li>
+      <li><kbd>√</kbd></li><li><kbd class="is-number">2</kbd></li><li><kbd class="is-number">×</kbd></li><li><kbd>π</kbd></li><li><kbd>)</kbd></li><li><kbd>)</kbd></li>
+      <li><kbd class="is-number">=</kbd></li>
+    </ul>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads 1 divided by, open bracket, 8 times the square root of 2 times pi, close bracket, result 0.04986778505">
+      <span>1÷(8×√(2×π))</span>
+      <strong>0.04986778505</strong>
+      <em>The curve's peak density at x = 70 — not a 4.99% probability</em>
+    </div>
+
+    <figure class="example-figure example-figure-phone">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-calc-normal-density.png"
+             width="276" height="600" loading="lazy" decoding="async"
+             alt="Ans on iPhone showing 1 divided by, open bracket, 8 times the square root of 2 times pi, close bracket, and the result 0.04986778505.">
+      </div>
+      <figcaption>The density has units of probability per score unit. Only an area over an interval is a probability.</figcaption>
+    </figure>
+
+    <p class="example-note">
+      <b>A single exact score has probability zero in a continuous model.</b>
+      The curve height tells us how densely probability is packed nearby. It
+      takes width as well as height — the area under the curve — to produce a
+      non-zero probability.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-graph" id="integrate" aria-labelledby="integrate-title">
+    <span class="example-rung-label">Step 3 — on the graph</span>
+    <h2 id="integrate-title">Shade the probability from 62 to 78</h2>
+
+    <p>
+      Enter the density and set a window that shows the whole bell —
+      x from 40 to 100 and y from 0 to 0.055 is the one below. Then choose
+      <b>Integral</b> with lower bound 62 and upper bound 78:
+    </p>
+
+    <p class="example-entry-line"><b>f₁(x) =</b> e^(-0.5*((x-70)/8)^2)/(8*sqrt(2*pi))</p>
+
+    <figure class="example-figure">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-normal-one-sigma.png"
+             width="2200" height="1440" loading="lazy" decoding="async"
+             alt="Ans Graph showing a normal bell curve centred at 70, with the area from 62 to 78 shaded and the integral read as 0.6826894921.">
+      </div>
+      <figcaption><b>Integral 62 to 78</b> — the register reads <b>0.6826894921</b> with an estimated error below 10<sup>−10</sup>: the same ten digits as the exact value in Step 1, so about 68.27% of the modelled scores lie within one standard deviation of the mean.</figcaption>
+    </figure>
+
+    <p>
+      Symmetry provides a second check. Exactly half the distribution lies on
+      either side of 70, and the intervals 62–70 and 70–78 must have equal
+      area. Each side therefore contributes 0.3413447461.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="upper-tail" aria-labelledby="tail-title">
+    <span class="example-rung-label">Step 4 — a tail probability</span>
+    <h2 id="tail-title">What proportion scores above 86?</h2>
+
+    <p>
+      Standardise 86 first: (86−70)÷8 = 2, so the cutoff is two standard
+      deviations above the mean. The central area from z = −2 to z = 2 is
+      0.9544997361. The remaining probability is split equally between the two
+      tails:
+    </p>
+
+    <div class="formula" aria-label="Probability X greater than 86 equals one minus 0.9544997361 divided by 2 equals 0.02275013195">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&gt;</mo><mn>86</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mn>0.9544997361</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0.02275013195</mn></mrow></math>
+    </div>
+
+    <p>
+      The model predicts <strong>2.275%</strong> above 86. In 1,000 independent
+      scores that is an expected count of about 23, not a promise that every
+      group of 1,000 will contain exactly 23.
+    </p>
+
+    <table class="example-table">
+      <caption>Central coverage of a normal distribution.</caption>
+      <thead><tr><th scope="col">Raw interval</th><th scope="col">z interval</th><th scope="col">Modelled probability</th></tr></thead>
+      <tbody>
+        <tr><td>62 to 78</td><td>−1 to 1</td><td>0.6826894921 (68.27%)</td></tr>
+        <tr><td>54 to 86</td><td>−2 to 2</td><td>0.9544997361 (95.45%)</td></tr>
+        <tr><td>46 to 94</td><td>−3 to 3</td><td>0.9973002039 (99.73%)</td></tr>
+        <tr><td>above 86</td><td>above 2</td><td>0.02275013195 (2.275%)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>What the normal model assumes</h2>
+    <ul>
+      <li>The score distribution is adequately described by a symmetric normal curve. Real tests can be skewed, capped or multi-modal.</li>
+      <li>The mean 70 and standard deviation 8 are treated as known population parameters rather than estimates with uncertainty.</li>
+      <li>Scores are treated as continuous. If only integer scores are possible, a continuity correction may be required for a discrete probability.</li>
+      <li>The model can assign probability below or above physically possible score limits; that matters when the mean is near a boundary.</li>
+      <li>Expected proportions describe repeated samples, not a guaranteed count in one class or one sitting.</li>
+    </ul>
+  </section>
+
+  <div class="example-next">
+    <p><strong>Next:</strong> <a href="/examples/gradient-of-a-curve/">the gradient of a curve</a> for another distinction between a point value and an interval, or <a href="/examples/velocity-time-graph-area/">area under a velocity–time graph</a> for integration with physical units.</p>
+  </div>
+
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Every sum shown in full</li></ul>
+
+  <div class="tool-crosslink">
+    <a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a>
+    <a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a>
+    <p>Worked on <a href="/calculator/">Ans — a scientific calculator you can own</a> for the z-scores and density, and <a class="is-graph-link" href="/graph/">Ans Graph</a> for the probability area. Both are paid for once and work offline.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Normal distribution probability: mean 70, standard deviation 8","description":"A normal distribution probability worked example using z-scores and numerical integration to find the area from 62 to 78 and the upper tail above 86.","url":"https://anscalc.com/examples/normal-distribution-probability/","educationalLevel":"A-level","learningResourceType":"Worked example","teaches":["Normal distribution probability","Z-scores","Probability density","Area under a curve","Numerical integration","Tail probabilities"],"inLanguage":"en-GB","isPartOf":{"@type":"CollectionPage","name":"Ans Worked Examples","url":"https://anscalc.com/examples/"},"publisher":{"@type":"Organization","name":"Ans","url":"https://anscalc.com"}}</script>

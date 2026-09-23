@@ -250,9 +250,11 @@ check(stated("homepage strip (converters)", home.replace(/\s+/g, " "),
 check(stated("homepage strip (science)", home.replace(/\s+/g, " "),
   /(\d+) focused science calculators/) === scienceCount,
   "homepage strip science count matches the catalogue");
-check(stated("homepage converter card", home, /<span>(\d+) focused pages/) === dirs.length,
+check(stated("homepage converter card", home,
+  /<span class="tool-card-main">(\d+) pairs<\/span>/) === dirs.length,
   "homepage converter card count matches the catalogue");
-check(stated("homepage science card", home, /<span>(\d+) focused instruments/) === scienceCount,
+check(stated("homepage science card", home,
+  /<span class="tool-card-main">(\d+) tools<\/span>/) === scienceCount,
   "homepage science card count matches the catalogue");
 check(stated("convert hub", hub, /<strong>(\d+)<\/strong><small>free converters/) === dirs.length,
   "convert hub figure matches the catalogue");

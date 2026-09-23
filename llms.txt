@@ -17,6 +17,12 @@ https://anscalc.com/examples/saving-for-a-goal/ — How much to save each month 
 https://anscalc.com/examples/gradient-of-a-curve/ — The gradient of a curve found four ways: chords narrowing on 6, the algebra, the tangent tool, and the rule — then the gradient of a speed curve read as acceleration.
 https://anscalc.com/examples/percentage-change/ — Percentage change as multipliers, why a 20% rise then a 20% fall leaves 96%, reverse percentages for an original price, and repeated decline over five years.
 https://anscalc.com/examples/exact-values/ — Exact fractions and exact π on a calculator, why sin(π) is 0 where sin(3.141592654) is not, and the 10^100 ceiling where the answer becomes Math ERROR.
+https://anscalc.com/examples/standard-form-scientific-calculator/ — Standard form on a scientific calculator: use the dedicated ×10^ key for negative exponents, calculate 30,000× microscope magnification, and check millimetres against micrometres.
+https://anscalc.com/examples/ph-from-hydrogen-ion-concentration/ — Calculate pH from 3.2×10^-5 mol dm^-3 with a base-ten logarithm, reverse pH 5.70 into hydrogen-ion concentration, and see what a tenfold dilution changes.
+https://anscalc.com/examples/photon-energy-from-wavelength/ — Calculate the frequency and energy of a 532 nm photon in joules and electronvolts using exact physical constants, then reverse 3.00 eV to 413 nm.
+https://anscalc.com/examples/solving-exponential-equations-logarithms/ — Solve 3^x = 20 with logarithms and as a graph intersection, then apply the same change-of-base method to an 18% growth model.
+https://anscalc.com/examples/normal-distribution-probability/ — Standardise scores from a normal distribution with mean 70 and standard deviation 8, integrate the central 68.27% area, and find an upper-tail probability.
+https://anscalc.com/examples/inverse-square-law/ — Use the inverse-square law to calculate intensity 3 m from a 1,200 W point source and find the 6.91 m distance where it falls to 2 W/m².
 https://anscalc.com/stopwatch/ — A free online stopwatch with laps, timestamp-based timing and honest handling of device sleep.
 https://anscalc.com/clock/ — A free full-screen world clock that shows local time, UTC and a chosen time zone without an account.
 https://anscalc.com/science/ — Browse 36 free science and maths calculators for school, university, engineering, optics, chemistry and computing.

@@ -1,0 +1,243 @@
+---
+layout: default
+title: "Photon Energy from Wavelength: 532 nm Worked Example — Ans"
+description: "Calculate photon energy from a 532 nm wavelength in joules and electronvolts, then reverse 3.00 eV to wavelength with exact constants and a graph."
+body_class: tool-page examples-page
+permalink: /examples/photon-energy-from-wavelength/
+og_image: /assets/images/social-card.png
+og_image_alt: Photon energy from wavelength — a 532 nanometre laser worked in joules and electronvolts.
+---
+<article class="example-article">
+  <p class="eyebrow">Worked example · Physics</p>
+  <h1>Photon energy from wavelength: a 532 nm laser worked in full</h1>
+  <p class="example-standfirst">
+    A green laser has a vacuum wavelength of <b>532 nm</b>. What is the
+    frequency of its light, how much energy does one photon carry in joules,
+    and what is that in electronvolts? The awkward part is not the formula: it
+    is keeping nanometres, powers of ten and three physical constants under
+    control. We will do that visibly, then reverse the question for a 3.00 eV
+    photon.
+  </p>
+
+  <ul class="example-tags">
+    <li>A-level</li>
+    <li class="is-calc">Ans calculator</li>
+    <li class="is-graph">Ans Graph</li>
+    <li>Physics constants</li>
+    <li>≈ 8 minutes</li>
+  </ul>
+
+  <p class="example-note">
+    <b>Want only the result?</b> The free
+    <a href="/science/photon-energy/">photon energy calculator</a> does this
+    conversion directly. This worked example is for seeing where every number
+    comes from and learning how to enter the sum yourself.
+  </p>
+
+  <section class="example-rung example-rung-paper" id="on-paper" aria-labelledby="paper-title">
+    <span class="example-rung-label">Step 1 — on paper</span>
+    <h2 id="paper-title">Convert the wavelength before using the formula</h2>
+
+    <p>
+      Light in vacuum satisfies <b>c = fλ</b>, and one photon carries
+      <b>E = hf</b>. Combining them removes the frequency and gives the form
+      used when a wavelength is known:
+    </p>
+
+    <div class="formula" aria-label="Photon energy equals h f equals h c divided by lambda">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow></math>
+    </div>
+    <ul class="formula-legend">
+      <li><b>E</b> energy per photon · <b>h</b> Planck constant · <b>f</b> frequency · <b>c</b> speed of light in vacuum · <b>λ</b> vacuum wavelength</li>
+    </ul>
+
+    <p>
+      The constants use SI units, so the wavelength must be in metres. Nano
+      means 10<sup>−9</sup>:
+    </p>
+
+    <div class="formula" aria-label="532 nanometres equals 532 times ten to the minus 9 metres equals 5.32 times ten to the minus 7 metres">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>532</mn><mtext>&#160;nm</mtext><mo>=</mo><mn>532</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mtext>&#160;m</mtext><mo>=</mo><mn>5.32</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mtext>&#160;m</mtext></mrow></math>
+    </div>
+
+    <p>
+      First find the frequency. Using c = 299,792,458 m s<sup>−1</sup>:
+    </p>
+
+    <div class="example-readout" role="img" aria-label="299792458 divided by open bracket, 532 times ten to the minus 9, close bracket, equals 5.635196579 times ten to the 14 hertz">
+      <span>299792458÷(532×10⁻⁹)</span>
+      <strong>5.635196579×10¹⁴</strong>
+      <em>Hz — about 564 trillion wave cycles each second</em>
+    </div>
+
+    <p class="example-note">
+      <b>Do the scale check before the digits.</b> Dividing about 3×10<sup>8</sup>
+      by about 5×10<sup>−7</sup> must give something near 6×10<sup>14</sup>.
+      An answer around 10<sup>−15</sup> has almost certainly put the negative
+      exponent on the wrong side of the division.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="on-the-calculator" aria-labelledby="calc-title">
+    <span class="example-rung-label">Step 2 — constants and variables</span>
+    <h2 id="calc-title">Calculate the photon energy without retyping constants</h2>
+
+    <p>
+      Use the exact defined values <b>h = 6.62607015 × 10<sup>−34</sup> J s</b>
+      and <b>c = 299792458 m s<sup>−1</sup></b>. Ans includes both in its
+      offline physics-constants list. Touch and hold <b>VAR</b> to open the
+      Variable Explorer, choose a variable, then <b>Physics Constants</b>. For this example put h in A, c in B and the
+      elementary charge e in C. The variable labels remember what each letter
+      means.
+    </p>
+
+    <p>
+      With those three exact values stored, the bracketed part
+      (A×B÷(532×10<sup>−9</sup>)) gives the energy in joules. Dividing that
+      result by C converts it to electronvolts because one electronvolt is
+      exactly e joules:
+    </p>
+
+    <ul class="example-keys" aria-label="open bracket, VAR A, multiply, VAR B, divide, open bracket, 532, times ten to the power of, negative 9, close bracket, close bracket, divide, VAR C, equals">
+      <li><kbd>(</kbd></li>
+      <li><kbd class="is-var">VAR</kbd></li><li><kbd class="is-var">A</kbd></li>
+      <li><kbd class="is-number">×</kbd></li>
+      <li><kbd class="is-var">VAR</kbd></li><li><kbd class="is-var">B</kbd></li>
+      <li><kbd class="is-number">÷</kbd></li><li><kbd>(</kbd></li>
+      <li><kbd class="is-number">532</kbd></li><li><kbd class="is-number">×10^</kbd></li>
+      <li><kbd class="is-number">−</kbd></li><li><kbd class="is-number">9</kbd></li><li><kbd>)</kbd></li><li><kbd>)</kbd></li>
+      <li><kbd class="is-number">÷</kbd></li>
+      <li><kbd class="is-var">VAR</kbd></li><li><kbd class="is-var">C</kbd></li>
+      <li><kbd class="is-number">=</kbd></li>
+    </ul>
+
+    <div class="example-readout" role="img" aria-label="The calculator display reads open bracket, A times B divided by open bracket, 532 times ten to the negative 9, close bracket, close bracket, divided by C, result 2.330530046">
+      <span>(A×B÷(532×10<sup>−9</sup>))÷C</span>
+      <strong>2.330530046</strong>
+      <em>eV per photon; A = h, B = c and C = e</em>
+    </div>
+
+    <figure class="example-figure example-figure-phone">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-calc-photon-energy.png"
+             width="276" height="600" loading="lazy" decoding="async"
+             alt="Ans on iPhone showing open bracket A times B divided by open bracket 532 times ten to the minus 9 close bracket close bracket divided by C, with the result 2.330530046 electronvolts.">
+      </div>
+      <figcaption>Variables keep the exact constants behind a line short enough to inspect. The same stored h, c and e can be reused for another wavelength without re-entering them.</figcaption>
+    </figure>
+
+    <p>
+      Before the eV conversion, the energy is
+      <strong>3.733920784 × 10<sup>−19</sup> J</strong>. The wavelength is given
+      to three significant figures, so the measured answer should be reported
+      as <strong>3.73 × 10<sup>−19</sup> J</strong>, or
+      <strong>2.33 eV</strong>. The extra calculator digits are useful for the
+      next step but are not extra experimental knowledge.
+    </p>
+  </section>
+
+  <section class="example-rung example-rung-calc" id="reverse" aria-labelledby="reverse-title">
+    <span class="example-rung-label">Step 3 — reverse the question</span>
+    <h2 id="reverse-title">What wavelength belongs to a 3.00 eV photon?</h2>
+
+    <p>
+      Rearrange E = hc/λ, remembering that an energy stated in eV must be
+      multiplied by e before it can be used with h in joule seconds:
+    </p>
+
+    <div class="formula" aria-label="Lambda equals the fraction with numerator h times c and denominator E times e, which for 3 electronvolts is 4.132806614 times ten to the minus 7 metres, or 413.2806614 nanometres">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>E</mi><mi>e</mi></mrow></mfrac><mo>=</mo><mn>4.132806614</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mtext>&#160;m</mtext><mo>=</mo><mn>413.2806614</mn><mtext>&#160;nm</mtext></mrow></math>
+    </div>
+
+    <p>
+      The honest result is <strong>413 nm</strong>, because 3.00 eV has three
+      significant figures. It is shorter than 532 nm, which makes physical
+      sense: E is inversely proportional to λ, so a higher-energy photon must
+      have a shorter wavelength.
+    </p>
+
+    <table class="example-table">
+      <caption>Visible-light scale, calculated from E = 1239.841984/λ when λ is in nm and E is in eV.</caption>
+      <thead><tr><th scope="col">Wavelength</th><th scope="col">Photon energy</th><th scope="col">Scale check</th></tr></thead>
+      <tbody>
+        <tr><td>400 nm</td><td>3.100 eV</td><td>shorter, higher energy</td></tr>
+        <tr><td>413.281 nm</td><td>3.000 eV</td><td>the reversed example</td></tr>
+        <tr><td>532 nm</td><td>2.3305 eV</td><td>the green laser</td></tr>
+        <tr><td>700 nm</td><td>1.771 eV</td><td>longer, lower energy</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="example-rung example-rung-graph" id="on-the-graph" aria-labelledby="graph-title">
+    <span class="example-rung-label">Step 4 — on the graph</span>
+    <h2 id="graph-title">Read the 3 eV wavelength from the reciprocal curve</h2>
+
+    <p>
+      Combining the exact constants gives hc/e = 1239.841984 eV nm. If x is
+      wavelength in nanometres, plot photon energy and the 3 eV target, set
+      the window to x from 300 to 800 and y from 0 to 5, then choose
+      <b>Intersection</b>:
+    </p>
+
+    <p class="example-entry-line"><b>f₁(x) =</b> 1239.841984/x &nbsp;&nbsp; <b>f₂(x) =</b> 3</p>
+
+    <figure class="example-figure">
+      <div class="capture-frame">
+        <img src="/assets/images/examples/examples-photon-energy-intersection.png"
+             width="2200" height="1440" loading="lazy" decoding="async"
+             alt="Ans Graph showing photon energy in electronvolts falling as wavelength in nanometres rises, crossing the horizontal 3 electronvolt line near 413 nanometres.">
+      </div>
+      <figcaption><b>Intersection</b> — the 3.00 eV line meets the energy curve at about <b>413 nm</b>, the same answer as the rearranged formula.</figcaption>
+    </figure>
+
+    <p>
+      The graph adds something the single answer cannot: doubling wavelength
+      halves photon energy, but equal additions to wavelength do not subtract
+      equal energies. The curve is steepest at short wavelengths and flattens
+      as wavelength grows. That reciprocal shape is why a 10 nm change matters
+      more in the ultraviolet than in the infrared.
+    </p>
+  </section>
+
+  <section class="example-rung" id="check" aria-labelledby="check-title">
+    <span class="example-rung-label">Check your own numbers</span>
+    <h2 id="check-title">One photon, four linked quantities</h2>
+    <table class="example-table">
+      <caption>Values for a 532 nm photon before rounding to the measurement's three significant figures.</caption>
+      <thead><tr><th scope="col">Quantity</th><th scope="col">Calculation</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Wavelength in metres</td><td>532×10<sup>−9</sup></td><td>5.32×10<sup>−7</sup> m</td></tr>
+        <tr><td>Frequency</td><td>c/λ</td><td>5.635196579×10<sup>14</sup> Hz</td></tr>
+        <tr><td>Energy in joules</td><td>hf</td><td>3.733920784×10<sup>−19</sup> J</td></tr>
+        <tr><td>Energy in electronvolts</td><td>E/e</td><td>2.330530046 eV</td></tr>
+        <tr><td>Reverse check</td><td>hc/(Ee), with E left in Ans</td><td>532 nm</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>What this model assumes</h2>
+    <ul>
+      <li>The stated 532 nm is the wavelength in vacuum. Frequency does not change on entering a material, but wavelength does.</li>
+      <li>The calculation is for one photon. Beam power is energy per unit time and needs the photon arrival rate as well.</li>
+      <li>The light is treated as monochromatic. A real source has a finite spectral width rather than one infinitely precise wavelength.</li>
+      <li>Planck constant, the speed of light and elementary charge use their exact SI definitions; the three-significant-figure wavelength limits the answer.</li>
+      <li>Photon energy alone does not predict what a material will absorb, emit or transmit; that also depends on its allowed energy states.</li>
+    </ul>
+  </section>
+
+  <div class="example-next">
+    <p><strong>Next:</strong> <a href="/examples/standard-form-scientific-calculator/">standard form on a scientific calculator</a> for the ×10^ input behind this sum, or <a href="/examples/projectile-motion/">projectile motion</a> for another physical model taken from formula to graph.</p>
+    <p class="science-related">Related free tools: <a href="/science/photon-energy/">photon energy calculator</a> &middot; <a href="/science/wave-speed/">wave speed calculator</a> &middot; <a href="/science/de-broglie/">de Broglie wavelength calculator</a> &middot; <a href="/convert/energy/">energy converter</a></p>
+  </div>
+
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Every sum shown in full</li></ul>
+
+  <div class="tool-crosslink">
+    <a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a>
+    <a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a>
+    <p>Worked on <a href="/calculator/">Ans — a scientific calculator you can own</a>, with reusable variables and physics constants built in, and <a class="is-graph-link" href="/graph/">Ans Graph</a>, where the reciprocal relationship can be read and checked. Paid for once, with no subscription.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","LearningResource"],"headline":"Photon energy from wavelength: a 532 nm laser worked in full","description":"A worked example calculating the frequency and photon energy of 532 nm light in joules and electronvolts, then reversing 3.00 eV to a wavelength using exact physical constants.","url":"https://anscalc.com/examples/photon-energy-from-wavelength/","educationalLevel":"A-level","learningResourceType":"Worked example","teaches":["Photon energy from wavelength","E = hf","Wave speed","Electronvolts","Scientific notation","Physics constants","Inverse proportionality"],"inLanguage":"en-GB","isPartOf":{"@type":"CollectionPage","name":"Ans Worked Examples","url":"https://anscalc.com/examples/"},"publisher":{"@type":"Organization","name":"Ans","url":"https://anscalc.com"}}</script>
