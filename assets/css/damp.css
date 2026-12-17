@@ -172,6 +172,15 @@
   text-wrap: balance;
 }
 
+/* Here the second line is the answer's reason and the right-hand label
+   names what the display shows, so both are read, not glanced at. The
+   family's fainter inks (0.75 and 0.55) come to 4.3:1 and 2.8:1 on Sage;
+   0.8 is 4.9:1, past WCAG's 4.5:1 for text this size. */
+.damp-page .tool-lcd-sub,
+.damp-page .tool-lcd-indicators span:not(.is-active) {
+  color: rgba(46, 52, 64, 0.8);
+}
+
 .damp-lcd .tool-lcd-sub {
   min-height: 1.4em;
   margin-top: 6px;
