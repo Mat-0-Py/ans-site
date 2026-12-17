@@ -419,32 +419,91 @@ if (fs.existsSync(path.join(SITE, "damp/dew-point-calculator/index.html"))) {
 
 if (fs.existsSync(path.join(SITE, "damp/index.html"))) {
   var app = read("damp/index.html");
-  // Every room card on the app's page is a real reading worked through the
-  // real maths: data-* carry the reading, the card carries what the app says.
-  var cards = 0;
-  app.replace(/<article class="damp-room"([^>]*)>([\s\S]*?)<\/article>/g, function (_, attrs, body) {
-    cards++;
-    function data(name) { return Number(new RegExp('data-' + name + '="([^"]+)"').exec(attrs)[1]); }
-    var room = D.assess(data("t-in"), data("rh-in"), data("t-out"), data("rh-out"), data("f"));
-    var t = text(body);
-    var label = "room card " + cards + " ";
-    ok(label + "temperature", t.indexOf(D.format.temperature(room.tInTenths)) >= 0, t);
-    ok(label + "humidity", t.indexOf(D.format.percent(room.rhInPercent)) >= 0, t);
-    ok(label + "dew point", t.indexOf(D.format.temperature(room.dewPointInTenths)) >= 0, t);
-    ok(label + "headline", t.indexOf(D.HEADLINES[room.verdict]) >= 0, t);
-    ok(label + "risk", t.indexOf(D.RISK_LABELS[room.risk]) >= 0, t);
-    ok(label + "why", t.indexOf(D.verdictWhy(room)) >= 0, t);
-  });
-  ok("the app's page shows at least one worked room", cards > 0, cards);
-  faqMatchesThePage("app page", app);
-  // The outdoor line above the cards is the same reading, worked the same way.
-  var outside = /<span class="damp-outside" data-t-out="([^"]+)" data-rh-out="([^"]+)">([^<]*)<\/span>/.exec(app);
-  ok("the app's page shows the outdoor reading", outside);
-  if (outside) {
-    var o = D.assess(20, 50, Number(outside[1]), Number(outside[2]), 0.75);
-    equal("outdoor line", outside[3], "Outside " + D.format.temperature(o.tOutTenths) + " · " +
-      D.format.percent(o.rhOutPercent) + " · " + D.format.grams(o.absoluteHumidityOutTenths));
+  // The instrument is the app's example home drawn as the app draws it, so
+  // every figure, word, colour band and glyph on it is worked out again here
+  // from the readings in its data-* attributes, by the same rules.
+  var GLYPHS = {
+    low: '<circle cx="12" cy="12" r="7.5"/>',
+    watch: '<path d="M12 3.5 21 19.5H3z"/>',
+    high: '<rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/>',
+    condensation: '<path d="M12 2.6C9.5 6.3 5.6 10.8 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.8-3.9-8.3-6.4-12z"/>'
+  };
+  var VERDICT_GLYPHS = {
+    open: '<path d="M3.5 8.5h10a2.6 2.6 0 1 0-2.6-2.6M3.5 12.5h14.2a2.6 2.6 0 1 1-2.6 2.6M3.5 16.5h7.5"/>',
+    notNeeded: '<circle cx="12" cy="12" r="8.6"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/>',
+    keepClosed: '<circle cx="12" cy="12" r="8.6"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/>'
+  };
+  var outdoors = /<p class="[^"]*\bdamp-outdoors\b[^"]*" data-t-out="([^"]+)" data-rh-out="([^"]+)"><span>([^<]*)<\/span><small>([^<]*)<\/small><\/p>/.exec(app);
+  ok("the app's page shows the outdoor reading", outdoors);
+  var tOut = outdoors ? Number(outdoors[1]) : 6, rhOut = outdoors ? Number(outdoors[2]) : 92;
+  if (outdoors) {
+    var o = D.assess(20, 50, tOut, rhOut, 0.75);
+    equal("outdoor register", outdoors[3], D.format.temperature(o.tOutTenths) + " " + D.format.percent(o.rhOutPercent));
+    equal("outdoor water", outdoors[4], D.format.grams(o.absoluteHumidityOutTenths));
   }
+  var rooms = [];
+  app.replace(/<article class="damp-card damp-room"([^>]*)>([\s\S]*?)<\/article>/g, function (_, attrs, body) {
+    function data(name) { return Number(new RegExp('data-' + name + '="([^"]+)"').exec(attrs)[1]); }
+    var room = D.assess(data("t-in"), data("rh-in"), tOut, rhOut, data("f"));
+    var name = /<strong>([^<]+)<\/strong>/.exec(body)[1];
+    var label = "room card " + name + " ";
+    rooms.push({ name: name, a: room });
+    var register = /<p class="damp-register-main"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/p><p class="damp-register-sub">([^<]*)<\/p>/.exec(body);
+    ok(label + "has its register", register);
+    if (register) {
+      equal(label + "temperature", register[1], D.format.temperature(room.tInTenths));
+      equal(label + "humidity", register[2], D.format.percent(room.rhInPercent));
+      equal(label + "dew point", register[3], "Dew point " + D.format.temperature(room.dewPointInTenths));
+    }
+    var risk = /<p class="damp-risk"><b data-band="([^"]+)"><svg class="damp-glyph"[^>]*>([\s\S]*?)<\/svg>([^<]*)<\/b><span>([^<]*)<\/span><\/p>/.exec(body);
+    ok(label + "has its risk", risk);
+    if (risk) {
+      equal(label + "band", risk[1], room.risk);
+      equal(label + "band glyph", risk[2], GLYPHS[room.risk]);
+      equal(label + "band word", risk[3], D.RISK_LABELS[room.risk]);
+      equal(label + "coldest wall", risk[4], "coldest wall " + D.format.wallTemperature(room));
+    }
+    var verdict = /<p class="damp-verdict( is-open)?"><svg class="damp-glyph is-line"[^>]*>([\s\S]*?)<\/svg>([^<]*)<\/p>/.exec(body);
+    ok(label + "has its verdict", verdict);
+    if (verdict) {
+      equal(label + "headline", verdict[3], D.HEADLINES[room.verdict]);
+      equal(label + "Dew Blue only when it asks you to act", !!verdict[1], room.verdict === "open");
+      equal(label + "verdict glyph", verdict[2], VERDICT_GLYPHS[room.verdict.split(".")[0]]);
+    }
+  });
+  // The headline is "Open the window when it helps", so the example must
+  // show a room where it helps and a room where it doesn't.
+  ok("the app's page shows a room the window would help",
+    rooms.some(function (r) { return r.a.verdict === "open"; }), rooms.map(function (r) { return r.a.verdict; }));
+  ok("the app's page shows a room it wouldn't",
+    rooms.some(function (r) { return r.a.verdict !== "open"; }), rooms.map(function (r) { return r.a.verdict; }));
+
+  // The summary is the app's HomeSummary for the rooms shown.
+  var ORDER = ["low", "watch", "high", "condensation"];
+  var toOpen = rooms.filter(function (r) { return r.a.verdict === "open"; }).map(function (r) { return r.name; });
+  var worst = rooms.map(function (r) { return r.a.risk; }).sort(function (x, y) { return ORDER.indexOf(y) - ORDER.indexOf(x); })[0];
+  function list(names) {
+    return names.length < 2 ? (names[0] || "") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+  var summary = /<div class="damp-summary" data-band="([^"]+)">\s*<svg class="damp-glyph"[^>]*>([\s\S]*?)<\/svg>\s*<strong>([^<]*)<\/strong>\s*<span>([^<]*)<\/span>/.exec(app);
+  ok("the app's page shows the home summary", summary);
+  if (summary) {
+    equal("summary band is the worst room's", summary[1], worst);
+    equal("summary glyph", summary[2], GLYPHS[worst]);
+    equal("summary title", summary[3], toOpen.length === 0 ? "No room needs airing" :
+      toOpen.length === 1 ? "Open a window in 1 room" : "Open windows in " + toOpen.length + " rooms");
+    equal("summary rooms", summary[4], list(toOpen));
+  }
+
+  // The levels section: each level's word, glyph and colour band agree.
+  var levels = 0;
+  app.replace(/<li><strong data-band="([^"]+)"><svg class="damp-glyph"[^>]*>([\s\S]*?)<\/svg>([^<]*)<\/strong>/g, function (_, band, glyph, word) {
+    levels++;
+    equal("level " + band + " glyph", glyph, GLYPHS[band]);
+    equal("level " + band + " word", word, D.RISK_LABELS[band]);
+  });
+  equal("the page shows all four levels", levels, 4);
+  faqMatchesThePage("app page", app);
 }
 
 console.log(pass + " passed, " + fail + " failed");
