@@ -244,13 +244,25 @@ og_image_alt: Ans Damp — open the window when it helps.
     font-size: 0.98rem;
   }
 
+  /* The app's own measures (DampTheme, RoomCardView): 14 corner radius,
+     14 padding, 10 between an outdoor panel's rows and 12 between a room
+     card's, 6 on the register. */
   .damp-card {
     display: grid;
     gap: 10px;
     margin: 0;
     padding: 14px;
-    border-radius: 18px;
+    border-radius: 14px;
     background: var(--body);
+  }
+
+  .damp-room {
+    gap: 12px;
+  }
+
+  /* Risk and verdict are one group in the app, 8 apart. */
+  .damp-room .damp-risk + .damp-verdict {
+    margin-top: -4px;
   }
 
   .damp-card p {
@@ -271,14 +283,11 @@ og_image_alt: Ans Damp — open the window when it helps.
 
   .damp-card-head span,
   .damp-card-foot {
-    color: var(--muted);
-    font-size: 0.78rem;
-  }
-
-  .damp-card-foot {
     display: flex;
     align-items: center;
     gap: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
   }
 
   /* The family's register: the reading on Sage, in the display face. */
@@ -286,7 +295,7 @@ og_image_alt: Ans Damp — open the window when it helps.
     display: grid;
     gap: 2px;
     padding: 9px 12px 10px;
-    border-radius: 10px;
+    border-radius: 6px;
     background: var(--lcd);
     color: var(--lcd-text);
     font-family: var(--mono);
@@ -306,7 +315,7 @@ og_image_alt: Ans Damp — open the window when it helps.
   .damp-register-main small,
   .damp-register-sub {
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0;
   }
 
@@ -321,13 +330,13 @@ og_image_alt: Ans Damp — open the window when it helps.
   .damp-risk b {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-weight: 650;
   }
 
   .damp-risk .damp-glyph {
-    width: 0.8em;
-    height: 0.8em;
+    width: 1.05em;
+    height: 1.05em;
   }
 
   .damp-risk span {
