@@ -506,5 +506,102 @@ if (fs.existsSync(path.join(SITE, "damp/index.html"))) {
   faqMatchesThePage("app page", app);
 }
 
+if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
+  // The humidity guide. Its table is the highest whole-percent humidity a
+  // room can hold before its coldest wall shows High, so the percent above
+  // each figure must show High in the checker and the figure itself must not.
+  // Every sentence that quotes a figure is rebuilt here from the readings it
+  // describes.
+  var guide = read("damp/ideal-humidity/index.html");
+  var guideText = text(guide);
+  var atRisk = function (a) { return a.risk === "high" || a.risk === "condensation"; };
+  var ceiling = function (tIn, tOut, f) {
+    for (var r = 1; r <= 100; r++) {
+      if (atRisk(D.assess(tIn, r, tOut, 80, f))) { return r - 1; }
+    }
+    return 100;
+  };
+  var degrees = function (t) { return (t < 0 ? "\u2212" : "") + Math.abs(t) + "°C"; };
+  var presetFactors = D.WALL_PRESETS.map(function (p) { return p.f; });
+
+  var tableIn = Number(/<table class="example-table damp-ceilings" data-t-in="([^"]+)">/.exec(guide)[1]);
+  var cells = 0, rows = [];
+  guide.replace(/<tr data-t-out="([^"]+)"><th scope="row">([^<]*)<\/th>([\s\S]*?)<\/tr>/g, function (_, tOut, label, row) {
+    tOut = Number(tOut);
+    rows.push(tOut);
+    equal("guide row label " + tOut, label, degrees(tOut));
+    var factors = [];
+    row.replace(/<td data-f="([^"]+)">([^<]*)<\/td>/g, function (_, f, shown) {
+      cells++;
+      f = Number(f);
+      factors.push(f);
+      var c = ceiling(tableIn, tOut, f);
+      equal("guide ceiling at " + tOut + "°C outside, f " + f, shown, c + "%");
+      ok("guide: one percent more shows High at " + tOut + "°C, f " + f,
+        atRisk(D.assess(tableIn, c + 1, tOut, 80, f)));
+    });
+    equal("guide row " + tOut + " has the three wall types in order", factors.join(), presetFactors.join());
+  });
+  equal("the guide's table has every cell", cells, rows.length * 3);
+  ok("the guide's table runs from mild to freezing", rows.length >= 4 && rows[0] >= 10 && rows[rows.length - 1] < 0, rows);
+
+  // "In mild weather, below 60%": at the table's mildest row, 60% keeps
+  // every wall type clear.
+  presetFactors.forEach(function (f) {
+    ok("guide: 60% is clear at " + rows[0] + "°C outside with f " + f, !atRisk(D.assess(tableIn, 60, rows[0], 80, f)));
+  });
+
+  // Figures marked as a ceiling quote that ceiling and nothing else.
+  guide.replace(/<(span|p) data-claim="ceiling" data-t-in="([^"]+)" data-t-out="([^"]+)" data-f="([^"]+)">([\s\S]*?)<\/\1>/g,
+    function (_, tag, tIn, tOut, f, body) {
+      var c = ceiling(Number(tIn), Number(tOut), Number(f));
+      var quoted = (text(body).match(/\d+%/g) || []);
+      ok("guide quotes the ceiling for " + tIn + "°C in, " + tOut + "°C out, f " + f,
+        quoted.length > 0 && quoted.every(function (q) { return q === c + "%"; }), quoted.join(" ") + " vs " + c + "%");
+    });
+
+  // The worked example: the coldest wall, and the percent either side of
+  // the line.
+  var c0 = ceiling(20, 0, 0.75);
+  var under = D.assess(20, c0, 0, 80, 0.75), over = D.assess(20, c0 + 1, 0, 80, 0.75);
+  var worked = "Its coldest wall is about " + D.format.temperature(under.wallTemperatureTenths) + ". Room air at " +
+    c0 + "% is " + under.wallHumidityPercent + "% humid against that wall, just under the line. At " +
+    (c0 + 1) + "% it reaches " + over.wallHumidityPercent + "%.";
+  ok("guide's worked example: " + worked, guideText.indexOf(worked) >= 0);
+  equal("the worked example reaches exactly the line", over.wallHumidityPercent, D.constants.HIGH_FROM);
+
+  // The heating turned down: the same water at 17°C.
+  var warm = D.assess(20, 55, 0, 80, 0.75);
+  var cool = D.assess(17, D.relativeHumidity(D.vapourPressure(20, 55), 17), 0, 80, 0.75);
+  var cooler = "its coldest wall is at " + warm.wallHumidityPercent + "%, in the " + D.RISK_LABELS[warm.risk] +
+    " band. Turn the room down to 17°C with the same water in the air and it reads " + cool.rhInPercent +
+    "%, while the coldest wall reaches " + cool.wallHumidityPercent + "%.";
+  ok("guide's heating example: " + cooler, guideText.indexOf(cooler) >= 0);
+  var coolerFaq = "A 20°C room at 55% has its coldest wall at " + warm.wallHumidityPercent +
+    "% on a freezing day; turned down to 17°C with the same water, the room reads " + cool.rhInPercent +
+    "% and the wall " + cool.wallHumidityPercent + "%.";
+  ok("guide's heating answer: " + coolerFaq, guideText.indexOf(coolerFaq) >= 0);
+
+  // "Is 60% too high?": the outdoor temperature at which 60% first shows
+  // High, found to a tenth of a degree and quoted to the nearest degree.
+  var firstHigh = function (f) {
+    for (var t10 = 300; t10 >= -400; t10--) {
+      if (atRisk(D.assess(20, 60, t10 / 10, 80, f))) { return t10 / 10; }
+    }
+    return null;
+  };
+  var typicalAt = firstHigh(0.75), solidAt = firstHigh(0.6);
+  var sixty = "60% puts the coldest wall at the mould line once it's about " + Math.round(typicalAt) +
+    "°C or colder outside; in a home with solid walls, once it's about " + Math.round(solidAt) + "°C or colder.";
+  ok("guide's 60% answer: " + sixty, guideText.indexOf(sixty) >= 0);
+
+  // The first answer repeats the short answer's ceilings.
+  var ideal = "at 0°C outside, a room at 20°C stays clear of mould conditions up to about " + ceiling(20, 0, 0.75) +
+    "% in a typical home, and up to about " + ceiling(20, 0, 0.6) + "% in an older home with solid walls.";
+  ok("guide's first answer: " + ideal, guideText.indexOf(ideal) >= 0);
+
+  faqMatchesThePage("humidity guide", guide);
+}
+
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

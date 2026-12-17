@@ -407,3 +407,71 @@
     flex: 0 0 auto;
   }
 }
+
+/* ---- Guides ------------------------------------------------------------
+   A guide borrows the worked examples' article, standfirst and table, which
+   style.css does not scope to the examples. What changes is the accent: the
+   short answer sits on a Dew Blue rail, the way an example's step sits on its
+   instrument's colour. */
+
+.damp-page .example-article .eyebrow { color: var(--damp); }
+
+.damp-answer {
+  margin: 34px 0 0;
+  padding: 18px 20px 20px;
+  border-left: 2px solid var(--damp);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--damp) 7%, transparent);
+}
+
+.damp-answer h2 {
+  margin: 0 0 10px;
+  color: var(--damp);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.damp-answer p { margin: 0; color: var(--muted); }
+.damp-answer p + p { margin-top: 10px; }
+.damp-answer strong { color: var(--white); }
+
+.damp-guide-section { margin: 46px 0 0; }
+
+.damp-guide-section h2 {
+  margin: 0 0 14px;
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.14;
+}
+
+.damp-guide-section p { color: var(--muted); }
+
+.damp-ceilings td { color: var(--white); }
+
+/* The examples' table lets a cell break anywhere so a long expression can
+   never widen the page. These headers are words, so they break between
+   words; on a phone the padding and tracking give way instead. */
+.damp-ceilings th { overflow-wrap: normal; }
+.damp-ceilings tbody tr:last-child th { border-bottom: 0; }
+
+@media (max-width: 480px) {
+  .damp-ceilings th,
+  .damp-ceilings td { padding-left: 6px; padding-right: 6px; }
+  .damp-ceilings thead th { letter-spacing: 0.02em; }
+}
+
+.damp-guide-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+}
+
+.damp-guide-list strong { color: var(--white); }
+
+.damp-guide .damp-app,
+.damp-guide .assumptions,
+.damp-guide .damp-faq { margin-top: 46px; }

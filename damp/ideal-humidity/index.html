@@ -1,0 +1,121 @@
+---
+layout: default
+title: "Ideal Humidity in a House: What Level Stops Mould? — Ans"
+description: "The usual advice is 40 to 60%, but the real limit depends on how cold your walls get. The highest humidity a room can hold before mould, for UK homes in winter."
+body_class: tool-page damp-page damp-guide-page
+permalink: /damp/ideal-humidity/
+og_image: /assets/images/damp-checker-social-card.png
+og_image_alt: What humidity should your home be? A damp guide from Ans.
+---
+<!-- Every figure on this page comes from the same engine as the checker and
+     the app (assets/js/damp.js, DAMP-SPEC.md). tests/damp.test.js works each
+     one out again: the table from its data-* readings, the sentences from the
+     readings they quote. Change a sentence and the test names it. -->
+<article class="example-article damp-guide">
+  <p class="eyebrow">Damp guide</p>
+  <h1>What humidity should your home be?</h1>
+  <p class="example-standfirst">The usual answer is 40 to 60%, and it is a fair rule of thumb. But mould doesn't grow in the middle of the room, where a hygrometer sits. It grows on the coldest wall, where the same air is far more humid, and how cold that wall gets depends on the weather outside and on how well your walls hold heat.</p>
+
+  <section class="damp-answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">The short answer</h2>
+    <p><strong>In mild weather, below 60%.</strong> At 10°C outside, that keeps the coldest wall of even an older, solid-walled home below the level where mould can grow.</p>
+    <p><strong>In cold weather, lower.</strong> On a freezing day, a room at 20°C stays clear up to about <span data-claim="ceiling" data-t-in="20" data-t-out="0" data-f="0.75">57%</span> in a typical home, and up to about <span data-claim="ceiling" data-t-in="20" data-t-out="0" data-f="0.6">47%</span> in one with solid brick or stone walls.</p>
+  </section>
+
+  <section class="damp-guide-section" aria-labelledby="table-title">
+    <h2 id="table-title">The highest humidity before mould, by weather and by walls</h2>
+    <p>Each figure is the highest humidity a room at 20°C can hold before the air against its coldest wall reaches 80%, the level where mould can start to grow. One percent more and the <a href="/damp/checker/">damp checker</a> shows High.</p>
+    <table class="example-table damp-ceilings" data-t-in="20">
+      <caption>A room at 20°C. The coldest wall is estimated as the checker and the app estimate it.</caption>
+      <thead><tr><th scope="col">Outside</th><th scope="col">Newer, insulated</th><th scope="col">Typical</th><th scope="col">Solid walls</th></tr></thead>
+      <tbody>
+        <tr data-t-out="10"><th scope="row">10°C</th><td data-f="0.85">72%</td><td data-f="0.75">67%</td><td data-f="0.6">61%</td></tr>
+        <tr data-t-out="5"><th scope="row">5°C</th><td data-f="0.85">69%</td><td data-f="0.75">62%</td><td data-f="0.6">54%</td></tr>
+        <tr data-t-out="0"><th scope="row">0°C</th><td data-f="0.85">65%</td><td data-f="0.75">57%</td><td data-f="0.6">47%</td></tr>
+        <tr data-t-out="-5"><th scope="row">−5°C</th><td data-f="0.85">62%</td><td data-f="0.75">53%</td><td data-f="0.6">41%</td></tr>
+      </tbody>
+    </table>
+    <p>"Newer, insulated" is a home built since about 2000, or one whose walls have been insulated. "Typical" is a home with cavity walls, which most homes built since the 1920s have. "Solid walls" are brick or stone with no cavity, most likely in a home built before 1920, and they run coldest.</p>
+  </section>
+
+  <section class="damp-guide-section" aria-labelledby="why-title">
+    <h2 id="why-title">Why the coldest wall sets the limit</h2>
+    <p>Warm air can hold more water than cold air. When room air meets a colder surface, it cools, and the same water makes it more humid. Mould can grow wherever the air against a surface stays at about 80% or more for days at a time, which is the line BS EN ISO 13788 uses for building design.</p>
+    <p data-claim="worked" data-t-in="20" data-t-out="0" data-f="0.75">Take a typical home on a freezing day: 0°C outside and 20°C inside. Its coldest wall is about 15.0°C. Room air at 57% is 78% humid against that wall, just under the line. At 58% it reaches 80%.</p>
+    <p>That is why the limit falls as the weather turns colder, and why it is lower in a home with solid walls: the colder the wall, the less water the room's air can carry before the wall reaches 80%.</p>
+    <div class="formula" role="group" aria-label="How humid the air is against the coldest wall">
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mtext>wall</mtext></msub><mo>=</mo><msub><mi>T</mi><mtext>out</mtext></msub><mo>+</mo><mi>f</mi><mo>(</mo><msub><mi>T</mi><mtext>in</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>out</mtext></msub><mo>)</mo></mrow></math>
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>RH</mi><mtext>wall</mtext></msub><mo>=</mo><mi>RH</mi><mo>·</mo><mfrac><mrow><msub><mi>e</mi><mi>s</mi></msub><mo>(</mo><msub><mi>T</mi><mtext>in</mtext></msub><mo>)</mo></mrow><mrow><msub><mi>e</mi><mi>s</mi></msub><mo>(</mo><msub><mi>T</mi><mtext>wall</mtext></msub><mo>)</mo></mrow></mfrac></mrow></math>
+    </div>
+    <ul class="formula-legend"><li><b>T</b> temperature in °C · <b>f</b> how well the wall holds heat: 0.85 newer and insulated, 0.75 typical, 0.60 solid · <b>RH</b> the room's relative humidity in % · <b>e<sub>s</sub></b> the most water the air could hold at that temperature, as vapour pressure</li></ul>
+  </section>
+
+  <section class="damp-guide-section" aria-labelledby="heating-title">
+    <h2 id="heating-title">Turning the heating down makes it worse</h2>
+    <p data-claim="cooler" data-t-in="20" data-rh-in="55" data-t-cool="17" data-t-out="0" data-f="0.75">Cooler air holds less water, so the same water reads as a higher humidity, and the walls get colder too. Take a 20°C room at 55% in a typical home on a freezing day: its coldest wall is at 75%, in the Watch band. Turn the room down to 17°C with the same water in the air and it reads 66%, while the coldest wall reaches 87%.</p>
+    <p>So a home kept steadily warm is easier to keep dry than one where rooms are left to go cold, and a cold spare room or bedroom is often where mould starts.</p>
+  </section>
+
+  <section class="damp-guide-section" aria-labelledby="lower-title">
+    <h2 id="lower-title">How to bring humidity down</h2>
+    <ul class="damp-guide-list">
+      <li><strong>Air the room when the air outside is drier.</strong> In a UK winter it usually is, even when it's raining, because cold air holds so little water. Open the window wide for 5 to 10 minutes rather than leaving it on the latch. The <a href="/damp/checker/">checker</a> tells you whether airing will help today.</li>
+      <li><strong>Catch steam where it starts.</strong> Run the extractor fan while you shower or cook, keep the door shut, and put lids on pans.</li>
+      <li><strong>Dry washing outside</strong> or in a vented tumble dryer when you can.</li>
+      <li><strong>Keep the heating low and steady</strong> rather than letting rooms go cold.</li>
+      <li><strong>Leave a gap behind furniture</strong> on outside walls, so warm air can reach the wall.</li>
+      <li><strong>Use a dehumidifier</strong> in a room that stays humid, set to the figure in the table for your walls and the weather.</li>
+    </ul>
+  </section>
+
+  <aside class="damp-app" aria-labelledby="damp-app-title">
+    <a href="/damp/" aria-hidden="true" tabindex="-1">
+      <!-- The Ans Damp mark: the equals' upper bar with one drop hanging
+           from it. The same geometry is on /damp/ and the homepage. -->
+      <svg viewBox="0 0 480 360" role="img" focusable="false">
+        <path fill="currentColor" fill-rule="evenodd" d="M117.966 70.739 L103.171 135.773 L132.867 135.773 Z M98.807 42 L137.231 42 L180.126 200.913 L148.727 200.913 L138.934 161.637 L96.891 161.637 L87.311 200.913 L55.912 200.913 Z M295.455 123.532 L295.455 200.913 L264.481 200.913 L264.481 128.322 Q264.481 115.336 260.809 109.748 Q257.137 104.16 248.834 104.16 Q240.426 104.16 235.583 111.717 Q230.74 119.275 230.74 132.686 L230.74 200.913 L199.766 200.913 L199.766 81.702 L230.74 81.702 L230.74 99.583 Q234.039 89.685 242.022 84.256 Q250.005 78.828 261.288 78.828 Q278.212 78.828 286.833 90.057 Q295.455 101.286 295.455 123.532 Z M415.999 85.427 L415.999 112.675 Q407.377 107.141 398.064 104.32 Q388.75 101.499 379.384 101.499 Q368.953 101.499 363.631 104.533 Q358.309 107.566 358.309 113.527 Q358.309 122.042 381.087 127.364 L382.258 127.683 L391.199 129.812 Q408.229 133.857 416.159 142.851 Q424.088 151.845 424.088 167.172 Q424.088 185.586 412.007 194.793 Q399.927 204 375.659 204 Q364.908 204 353.626 202.137 Q342.343 200.275 330.741 196.549 L330.741 169.301 Q341.066 175.155 351.763 178.242 Q362.46 181.329 372.465 181.329 Q383.429 181.329 389.07 178.135 Q394.711 174.942 394.711 168.875 Q394.711 162.915 390.72 159.721 Q386.728 156.528 371.72 152.909 L363.099 150.993 Q345.217 146.949 337.021 138.327 Q328.825 129.706 328.825 115.23 Q328.825 97.987 341.279 88.407 Q353.732 78.828 376.297 78.828 Q386.409 78.828 396.467 80.478 Q406.526 82.127 415.999 85.427 Z" />
+        <g class="damp-device"><rect x="174" y="250" width="132" height="17" rx="3" /><path d="M228 266.5 Q240 266.5 235.42 271.25 L227.76 279.2 A17 17 0 1 0 252.24 279.2 L244.58 271.25 Q240 266.5 252 266.5 Z" /></g>
+      </svg>
+    </a>
+    <div>
+      <h2 id="damp-app-title">The limit for each of your rooms: Ans Damp</h2>
+      <p>The app reads the temperature and humidity sensors in Apple's Home app, or readings you type in from any hygrometer, checks the weather outside and shows each room's coldest-wall risk and whether opening a window will help, as the weather changes.</p>
+      <p>{% if site.damp_appstore_url %}<a href="{{ site.damp_appstore_url }}">Get Ans Damp on the App Store</a> · free to try for 7 days, then £1.99 once{% else %}Coming soon for iPhone and iPad · <a href="/damp/">See what Ans Damp does</a>{% endif %}</p>
+    </div>
+  </aside>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>Assumptions</h2>
+    <ul>
+      <li>Saturation vapour pressure is Bolton's (1980) Magnus formula over liquid water, as in the checker.</li>
+      <li>The coldest wall is an estimate, from the temperatures inside and out and the wall's factor f: 0.85 for a newer insulated home, 0.75 for a typical home (the minimum UK guidance, BRE IP1/06, sets for the corners of new homes) and 0.60 for solid brick or stone. A corner behind a wardrobe or above a window can be colder still.</li>
+      <li>80% is BS EN ISO 13788's line for a surface, averaged over a month. A spike after a shower is normal; what matters is humidity that stays high.</li>
+      <li>The table compares the rounded figures the checker and the app show, so a reading one percent above a figure shows High in both.</li>
+    </ul>
+  </section>
+
+  <section class="damp-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about humidity at home</h2>
+
+    <h3>What is the ideal humidity in a house?</h3>
+    <p>40 to 60% is the usual advice, and it suits mild weather. When it's cold outside the safe limit depends on your walls: at 0°C outside, a room at 20°C stays clear of mould conditions up to about 57% in a typical home, and up to about 47% in an older home with solid walls.</p>
+
+    <h3>Is 60% humidity too high?</h3>
+    <p data-claim="sixty" data-t-in="20" data-rh-in="60">Not in mild weather. In a typical home with the room at 20°C, 60% puts the coldest wall at the mould line once it's about 2°C or colder outside; in a home with solid walls, once it's about 9°C or colder.</p>
+
+    <h3>What humidity should a bedroom be?</h3>
+    <p data-claim="ceiling" data-t-in="18" data-t-out="0" data-f="0.75">The same limits apply, and a bedroom needs watching because breathing adds water all night with the door shut. A bedroom at 18°C in a typical home stays clear of mould conditions up to about 59% on a freezing night.</p>
+
+    <h3>Does turning the heating down cause damp?</h3>
+    <p>It can. The same water in cooler air reads as a higher humidity, and the walls are colder too. A 20°C room at 55% has its coldest wall at 75% on a freezing day; turned down to 17°C with the same water, the room reads 66% and the wall 87%.</p>
+  </section>
+
+  <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is the ideal humidity in a house?","acceptedAnswer":{"@type":"Answer","text":"40 to 60% is the usual advice, and it suits mild weather. When it's cold outside the safe limit depends on your walls: at 0°C outside, a room at 20°C stays clear of mould conditions up to about 57% in a typical home, and up to about 47% in an older home with solid walls."}},
+    {"@type":"Question","name":"Is 60% humidity too high?","acceptedAnswer":{"@type":"Answer","text":"Not in mild weather. In a typical home with the room at 20°C, 60% puts the coldest wall at the mould line once it's about 2°C or colder outside; in a home with solid walls, once it's about 9°C or colder."}},
+    {"@type":"Question","name":"What humidity should a bedroom be?","acceptedAnswer":{"@type":"Answer","text":"The same limits apply, and a bedroom needs watching because breathing adds water all night with the door shut. A bedroom at 18°C in a typical home stays clear of mould conditions up to about 59% on a freezing night."}},
+    {"@type":"Question","name":"Does turning the heating down cause damp?","acceptedAnswer":{"@type":"Answer","text":"It can. The same water in cooler air reads as a higher humidity, and the walls are colder too. A 20°C room at 55% has its coldest wall at 75% on a freezing day; turned down to 17°C with the same water, the room reads 66% and the wall 87%."}}
+  ]}</script>
+
+  <p class="science-related">Related: <a href="/damp/checker/">Should I open the window? Damp and mould checker</a> · <a href="/damp/dew-point-calculator/">Dew point and humidity calculator</a> · <a href="/damp/">Ans Damp, the app</a></p>
+</article>
