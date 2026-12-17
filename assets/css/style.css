@@ -12,6 +12,13 @@
   --teal-dark: #1d5f58;
   --violet: #9b8cc9;
   --violet-dark: #4a3d6e;
+  /* Ans Damp's accent, Dew Blue, and Deep Dew, its ink on LCD Sage: chosen
+     by the owner on 17 December 2026. Every Damp surface on the site — the
+     pages, the homepage third, the mark's drop — reads these two lines and
+     nothing else. Never use either to signal a risk level: the levels are
+     words and shapes. */
+  --damp: #7fb0e3;
+  --damp-ink: #1d5389;
   --white: #f2f4f7;
   --muted: #aeb6c1;
   --line: rgba(242, 244, 247, 0.11);
@@ -536,6 +543,14 @@ a.button-secondary:hover {
 
 .tool-card-science:hover { border-color: var(--violet); }
 .tool-card-science .tool-card-ind { color: var(--violet-dark); }
+.tool-card-damp:hover { border-color: var(--damp); }
+.tool-card-damp .tool-card-ind { color: var(--damp-ink); }
+
+/* The device under the wordmark in Ans Damp's mark, here because the
+   homepage draws it too. A class rather than fill="var(--damp)", which not
+   every browser resolves in an SVG attribute. Everything else Damp draws is
+   in damp.css, which only its own pages load. */
+.damp-device { fill: var(--damp); }
 
 .product-media {
   border-bottom: 1px solid var(--line);
@@ -909,10 +924,15 @@ a.button-secondary:hover {
   background: #101419;
 }
 
+/* The brand sits above the links at every width. Side by side, the links
+   took their one-row width and the brand's column got what was left: with
+   eleven links that already crushed "A calculator you can own." to a word a
+   line at 1024 and 768px, and the twelfth (Damp, 17 December 2026) did it
+   at 1440 too. Stacked, the links have the whole width, which holds all
+   twelve on one row at desktop sizes and wraps below that, as it always
+   did on a phone. */
 .footer-inner {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
   gap: 52px;
 }
 
@@ -927,7 +947,6 @@ a.button-secondary:hover {
 }
 
 .footer-meta {
-  grid-column: 1 / -1;
   margin: 8px 0 0;
   padding-top: 26px;
   border-top: 1px solid var(--line);
@@ -1129,17 +1148,9 @@ a.button-secondary:hover {
     border-radius: 24px;
   }
 
-  .footer-inner {
-    grid-template-columns: 1fr;
-  }
-
   .footer-nav {
     flex-wrap: wrap;
     gap: 14px 24px;
-  }
-
-  .footer-meta {
-    grid-column: auto;
   }
 }
 

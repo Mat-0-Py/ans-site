@@ -23,6 +23,23 @@ graph_appstore_url: "https://apps.apple.com/app/id6800265847"
 # with the URL above, exactly as appstore_id tracks appstore_url.
 graph_appstore_id: "6800265847"
 
+# Ans Damp's App Store listing: the launch switch for /damp/, the checker's
+# note about the app and the homepage's Damp third. LEAVE BOTH BLANK, with
+# nothing after the colon, until the listing is live. Not "": Liquid treats
+# an empty string as true, so `damp_appstore_url: ""` would publish an App
+# Store button that goes nowhere. Blank is nil, and nil is what says "coming
+# soon". render-preview.py refuses "" for every switch so the preview cannot
+# hide the difference. On release day paste the geo-neutral URL and the bare
+# numeric id, as for the two apps above.
+#
+# Name, accent and mark were decided by the owner on 17 December 2026: Ans
+# Damp ("Ans Damp: Mould & Humidity" on the App Store), Dew Blue, and the
+# equals' upper bar with one drop hanging from it. Where they live: the name
+# is the literal text "Ans Damp", the accent is --damp and --damp-ink in
+# assets/css/style.css, and the mark's device is every class="damp-device".
+damp_appstore_url:
+damp_appstore_id:
+
 # Flip to true the moment the macOS build is approved and on sale. Until
 # then the site says Ans is coming to Mac rather than offering it — the Mac
 # app is a universal purchase on the same listing, so no second link.

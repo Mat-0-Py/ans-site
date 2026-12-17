@@ -1,0 +1,297 @@
+---
+layout: default
+title: Should I Open the Window? Damp & Mould Checker — Ans
+description: Free damp checker. Enter the temperature and humidity inside and out to see if opening a window will dry the room, and the mould risk on your coldest wall.
+body_class: tool-page damp-page damp-checker-page
+permalink: /damp/checker/
+og_image: /assets/images/damp-checker-social-card.png
+og_image_alt: Should I open the window? A free damp and mould checker from Ans.
+---
+<div class="tool-shell damp-shell">
+  <div class="tool-head">
+    <p class="eyebrow">Free damp and condensation checker</p>
+    <h1>Should I open the window?</h1>
+    <p>Enter the temperature and humidity inside and outside. The checker works out whether fresh air will dry the room and how close your coldest wall is to growing mould: the same answer the Ans Damp app gives.</p>
+  </div>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Should I Open the Window? Damp and Mould Checker","url":"https://anscalc.com/damp/checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Compares the water in the air inside and outside to say whether opening a window will dry a room, and estimates the humidity on the coldest wall to show the risk of condensation and mould.","publisher":{"@type":"Organization","name":"Ans","url":"https://anscalc.com"}}</script>
+
+  <div class="damp-inputs">
+    <fieldset class="damp-group">
+      <legend>Inside</legend>
+      <div class="phys-field"><label for="in-t">Temperature</label><span class="phys-control"><input id="in-t" inputmode="decimal" autocomplete="off" value="20"><span class="damp-unit">°C</span></span></div>
+      <div class="phys-field"><label for="in-rh">Humidity</label><span class="phys-control"><input id="in-rh" inputmode="decimal" autocomplete="off" value="55"><span class="damp-unit">%</span></span></div>
+    </fieldset>
+    <fieldset class="damp-group">
+      <legend>Outside</legend>
+      <div class="phys-field"><label for="out-t">Temperature</label><span class="phys-control"><button class="damp-sign" id="out-t-sign" type="button" aria-label="Change the sign of the outside temperature">±</button><input id="out-t" inputmode="decimal" autocomplete="off" value="5"><span class="damp-unit">°C</span></span></div>
+      <div class="phys-field"><label for="out-rh">Humidity</label><span class="phys-control"><input id="out-rh" inputmode="decimal" autocomplete="off" value="90"><span class="damp-unit">%</span></span></div>
+      <p class="damp-hint">Your phone's weather app shows both.</p>
+    </fieldset>
+  </div>
+
+  <div class="phys-field damp-wall"><label for="wall">Your home's walls</label><span class="phys-control"><select id="wall"><option value="0.85" data-preset="insulated">Newer, insulated home</option><option value="0.75" data-preset="typical" selected>Typical home</option><option value="0.6" data-preset="solid">Older home, solid walls</option></select></span></div>
+
+  <!-- Pre-rendered with the result for the readings above, so the page says
+       something true before its script runs. tests/damp.test.js recomputes
+       every line here from the engine and fails if they drift apart.
+
+       Nothing here changes height as you type. Each explanation shares its
+       grid cell with a hidden ruler holding the widest thing that cell can
+       ever say, so the cell is always that tall at this width and text size
+       and what sits below it never moves: the lesson of Ans Graph's tour
+       card, where a guessed reserve held on one device and failed on the
+       next. tests/damp.test.js checks each ruler against every sentence. -->
+  <div class="damp-readouts" id="readouts" aria-live="polite">
+    <div class="damp-reading">
+      <div class="tool-lcd damp-lcd">
+        <div class="tool-lcd-indicators"><span class="is-active">Window</span><span>Verdict</span></div>
+        <div class="tool-lcd-main" id="window-main">Open a window</div>
+        <div class="tool-lcd-sub" id="window-sub">outside air is drier</div>
+      </div>
+      <div class="damp-text">
+        <div class="damp-ruler" aria-hidden="true" data-nosnippet><p class="damp-why">It's 100% humid outside, but cold air holds little water: 130.0 g/m³ against 130.0 g/m³ in here. Airing still dries the room.</p><div class="damp-details"><p>Warmed to −40.0°C, outside air would be about 100% humid in here.</p><p>In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.</p></div></div>
+        <div class="damp-live">
+          <p class="damp-why" id="window-why">It's 90% humid outside, but cold air holds little water: 6.1 g/m³ against 9.5 g/m³ in here. Airing still dries the room.</p>
+          <div class="damp-details" id="window-details"><p>Warmed to 20.0°C, outside air would be about 34% humid in here.</p><p>In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="damp-reading">
+      <div class="tool-lcd damp-lcd">
+        <div class="tool-lcd-indicators"><span class="is-active">Coldest wall</span><span>Mould risk</span></div>
+        <div class="tool-lcd-main"><svg class="damp-shape" id="wall-shape" data-shape="triangle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3z"/></svg><span id="wall-main">Watch</span></div>
+        <div class="tool-lcd-sub"><span id="wall-t">≈ 16.3°C</span> · <span id="wall-rh">≈ 70%</span></div>
+      </div>
+      <div class="damp-text">
+        <p class="damp-why damp-ruler" aria-hidden="true" data-nosnippet>Your coldest wall is about −40.0°C, where the air is 100% humid. Mould needs about 80%, so keep an eye on it.</p>
+        <p class="damp-why" id="wall-why">Your coldest wall is about 16.3°C, where the air is 70% humid. Mould needs about 80%, so keep an eye on it.</p>
+      </div>
+    </div>
+  </div>
+
+  <dl class="phys-results" id="results">
+    <div><dt>Dew point inside</dt><dd id="out-dew">10.7°C</dd></div>
+    <div><dt>Water in the air inside</dt><dd id="out-ah-in">9.5 g/m³</dd></div>
+    <div><dt>Water in the air outside</dt><dd id="out-ah-out">6.1 g/m³</dd></div>
+    <div><dt>Outside air, warmed to room temperature</dt><dd id="out-after">34%</dd></div>
+  </dl>
+
+  <aside class="damp-app" aria-labelledby="damp-app-title">
+    <a href="/damp/" aria-hidden="true" tabindex="-1">
+      <!-- The Ans Damp mark: the equals' upper bar with one drop hanging
+           from it. The same geometry is on /damp/ and the homepage. -->
+      <svg viewBox="0 0 480 360" role="img" focusable="false">
+        <path fill="currentColor" fill-rule="evenodd" d="M117.966 70.739 L103.171 135.773 L132.867 135.773 Z M98.807 42 L137.231 42 L180.126 200.913 L148.727 200.913 L138.934 161.637 L96.891 161.637 L87.311 200.913 L55.912 200.913 Z M295.455 123.532 L295.455 200.913 L264.481 200.913 L264.481 128.322 Q264.481 115.336 260.809 109.748 Q257.137 104.16 248.834 104.16 Q240.426 104.16 235.583 111.717 Q230.74 119.275 230.74 132.686 L230.74 200.913 L199.766 200.913 L199.766 81.702 L230.74 81.702 L230.74 99.583 Q234.039 89.685 242.022 84.256 Q250.005 78.828 261.288 78.828 Q278.212 78.828 286.833 90.057 Q295.455 101.286 295.455 123.532 Z M415.999 85.427 L415.999 112.675 Q407.377 107.141 398.064 104.32 Q388.75 101.499 379.384 101.499 Q368.953 101.499 363.631 104.533 Q358.309 107.566 358.309 113.527 Q358.309 122.042 381.087 127.364 L382.258 127.683 L391.199 129.812 Q408.229 133.857 416.159 142.851 Q424.088 151.845 424.088 167.172 Q424.088 185.586 412.007 194.793 Q399.927 204 375.659 204 Q364.908 204 353.626 202.137 Q342.343 200.275 330.741 196.549 L330.741 169.301 Q341.066 175.155 351.763 178.242 Q362.46 181.329 372.465 181.329 Q383.429 181.329 389.07 178.135 Q394.711 174.942 394.711 168.875 Q394.711 162.915 390.72 159.721 Q386.728 156.528 371.72 152.909 L363.099 150.993 Q345.217 146.949 337.021 138.327 Q328.825 129.706 328.825 115.23 Q328.825 97.987 341.279 88.407 Q353.732 78.828 376.297 78.828 Q386.409 78.828 396.467 80.478 Q406.526 82.127 415.999 85.427 Z" />
+        <g class="damp-device"><rect x="174" y="250" width="132" height="17" rx="3" /><path d="M228 266.5 Q240 266.5 235.42 271.25 L227.76 279.2 A17 17 0 1 0 252.24 279.2 L244.58 271.25 Q240 266.5 252 266.5 Z" /></g>
+      </svg>
+    </a>
+    <div>
+      <h2 id="damp-app-title">Every room, every time you look: Ans Damp</h2>
+      <p>The app reads the temperature and humidity sensors in Apple's Home app, or readings you type in from any hygrometer, checks the weather outside and gives each room this verdict and its coldest-wall risk. Home Screen widgets keep the last reading in view.</p>
+      <p>{% if site.damp_appstore_url %}<a href="{{ site.damp_appstore_url }}">Get Ans Damp on the App Store</a> · free to try for 7 days, then £1.99 once{% else %}Coming soon for iPhone and iPad · <a href="/damp/">See what Ans Damp does</a>{% endif %}</p>
+    </div>
+  </aside>
+
+  <section class="tool-notes" aria-labelledby="how-title">
+    <h2 id="how-title">How the checker decides</h2>
+    <p><strong>WATER, NOT PERCENTAGES.</strong> Relative humidity says how full the air is compared with what it could hold at its own temperature, so 90% outside on a cold day and 55% in a warm room can't be compared directly. The checker turns both into absolute humidity: grams of water in each cubic metre of air.</p>
+    <p><strong>THE WINDOW.</strong> When the air outside carries more than 1.0 g of water per cubic metre less than the air inside, swapping one for the other dries the room, and the verdict is to open a window, as long as the room needs drying: its humidity is 60% or more, or its coldest wall is at Watch or worse. A dry room with a healthy wall gets "No need to open a window", because airing it would mostly let heat out. When the outside air is wetter, or within 1.0 g/m³, the verdict is to keep the windows closed.</p>
+    <p><strong>THE COLDEST WALL.</strong> Walls are colder than the air in a room, and the same air is more humid against a cold surface. The checker estimates your coldest wall's temperature from the temperatures inside and out and how well the walls hold heat, then works out the humidity of the air touching it. At 80% or more, mould can grow if it stays that way for days; from 70% the checker tells you to watch it; at 100% the wall is below the dew point and water condenses on it.</p>
+  </section>
+
+  <div class="formula" aria-label="The formulas the checker uses">
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>e</mi><mi>s</mi></msub><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><mn>6.112</mn><mo>·</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mrow><mn>17.67</mn><mi>T</mi></mrow><mrow><mi>T</mi><mo>+</mo><mn>243.5</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi><mo>=</mo><mfrac><mi>RH</mi><mn>100</mn></mfrac><mo>·</mo><msub><mi>e</mi><mi>s</mi></msub><mo>(</mo><mi>T</mi><mo>)</mo></mrow></math>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>AH</mi><mo>=</mo><mfrac><mrow><mn>216.7</mn><mi>e</mi></mrow><mrow><mi>T</mi><mo>+</mo><mn>273.15</mn></mrow></mfrac></mrow></math>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi>d</mi></msub><mo>=</mo><mfrac><mrow><mn>243.5</mn><mi>γ</mi></mrow><mrow><mn>17.67</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><mo>,</mo><mspace width="0.8em"></mspace><mi>γ</mi><mo>=</mo><mi>ln</mi><mfrac><mi>e</mi><mn>6.112</mn></mfrac></mrow></math>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mtext>wall</mtext></msub><mo>=</mo><msub><mi>T</mi><mtext>out</mtext></msub><mo>+</mo><mi>f</mi><mo>(</mo><msub><mi>T</mi><mtext>in</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>out</mtext></msub><mo>)</mo></mrow></math>
+  </div>
+  <ul class="formula-legend"><li><b>T</b> air temperature in °C · <b>RH</b> relative humidity in % · <b>e</b> vapour pressure in hPa · <b>e<sub>s</sub></b> the most the air could hold · <b>AH</b> absolute humidity in g/m³ · <b>T<sub>d</sub></b> dew point · <b>f</b> the wall's temperature factor</li></ul>
+
+  <section class="assumptions" aria-label="Assumptions">
+    <h2>Assumptions</h2>
+    <ul>
+      <li>Saturation vapour pressure is Bolton's (1980) Magnus formula over liquid water. It is used below 0°C too, because sensors and weather services report humidity relative to water.</li>
+      <li>The coldest wall is an estimate. Its factor f is 0.85 for a newer insulated home, 0.75 for a typical home (the minimum UK guidance, BRE IP1/06, sets for the corners of new homes) and 0.60 for solid brick or stone. A corner behind a wardrobe or above a window can be colder still.</li>
+      <li>BS EN ISO 13788 puts the mould line at 80% humidity on a surface, averaged over a month. One reading is a snapshot; the risk comes from conditions that last.</li>
+      <li>Every comparison is made on the rounded figures shown, so the verdict can't disagree with the numbers beside it.</li>
+      <li>This is about condensation, the water in the air inside your home. Rising damp and leaks have other causes.</li>
+    </ul>
+  </section>
+
+  <section class="damp-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about damp, condensation and mould</h2>
+
+    <h3>Why open a window when it's raining?</h3>
+    <p>Rain makes the air feel wet, but cold air holds very little water. At 2°C and 100% humidity, the air outside carries 5.6 g/m³ of water, while a bedroom at 18°C and 75% holds 11.5 g/m³. Warmed to the bedroom's temperature, the rain-soaked air would be only about 34% humid, so swapping one for the other dries the room. That is why airing nearly always helps in a UK winter, even in the rain.</p>
+
+    <h3>What humidity is too high indoors?</h3>
+    <p>Most UK advice aims for 40 to 60% in living spaces. A spike after a shower or cooking is normal and passes; the trouble is humidity that stays high. Even then, the room's own reading understates the risk, because walls and window frames are colder than the air and the humidity right against them is higher. That is why the checker looks at your coldest wall as well as the room.</p>
+
+    <h3>What humidity does mould need?</h3>
+    <p>Mould can grow where the air against a surface stays at about 80% humidity or more for days at a time. That is the line BS EN ISO 13788 uses for building design, and the surface can look completely dry. A room at 20°C and 60% reaches 80% against any surface at 15.4°C or colder.</p>
+
+    <h3>How long should I open the window for?</h3>
+    <p>In cold weather, open it wide for 5 to 10 minutes rather than leaving it on the latch. A wide opening swaps the room's air quickly while the walls and furniture keep their warmth, so the room is soon warm again; a window left on the latch for hours chills the wall around it, and cold walls are where mould starts. Air bathrooms and kitchens while you shower or cook and straight afterwards, and keep any trickle vents open.</p>
+
+    <h3>Why are my windows wet in the morning?</h3>
+    <p>Overnight, breathing in a closed bedroom adds water to the air while the glass, usually the coldest surface in the room, cools with the night outside. Once the glass falls below the room's dew point, water forms on it. The checker shows your dew point: any surface colder than that will get wet.</p>
+
+    <h3>Should I use a dehumidifier or open a window?</h3>
+    <p>When the checker says the air outside is drier, airing is free and quick. When the air outside is wetter or about the same, on a mild, muggy day or in summer, opening up won't dry the room, and an extractor fan or a dehumidifier will do better.</p>
+
+    <h3>Can this tell me if I have rising damp?</h3>
+    <p>No. The checker is about condensation, water from the air inside your home, which is the most common kind of damp in UK homes. Rising damp from the ground and penetrating damp from leaks or through walls have other causes, and a surveyor or a builder needs to diagnose them.</p>
+
+    <h3>I rent and there's mould. What should I do?</h3>
+    <p>Tell your landlord in writing, with photos and dates, and keep a copy. Landlords have to deal with serious damp and mould, and in England social landlords now have legal deadlines to investigate and fix it under Awaab's Law. Shelter and Citizens Advice can help if nothing happens.</p>
+  </section>
+
+  <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Why open a window when it's raining?","acceptedAnswer":{"@type":"Answer","text":"Rain makes the air feel wet, but cold air holds very little water. At 2°C and 100% humidity, the air outside carries 5.6 g/m³ of water, while a bedroom at 18°C and 75% holds 11.5 g/m³. Warmed to the bedroom's temperature, the rain-soaked air would be only about 34% humid, so swapping one for the other dries the room. That is why airing nearly always helps in a UK winter, even in the rain."}},
+    {"@type":"Question","name":"What humidity is too high indoors?","acceptedAnswer":{"@type":"Answer","text":"Most UK advice aims for 40 to 60% in living spaces. A spike after a shower or cooking is normal and passes; the trouble is humidity that stays high. Even then, the room's own reading understates the risk, because walls and window frames are colder than the air and the humidity right against them is higher. That is why the checker looks at your coldest wall as well as the room."}},
+    {"@type":"Question","name":"What humidity does mould need?","acceptedAnswer":{"@type":"Answer","text":"Mould can grow where the air against a surface stays at about 80% humidity or more for days at a time. That is the line BS EN ISO 13788 uses for building design, and the surface can look completely dry. A room at 20°C and 60% reaches 80% against any surface at 15.4°C or colder."}},
+    {"@type":"Question","name":"How long should I open the window for?","acceptedAnswer":{"@type":"Answer","text":"In cold weather, open it wide for 5 to 10 minutes rather than leaving it on the latch. A wide opening swaps the room's air quickly while the walls and furniture keep their warmth, so the room is soon warm again; a window left on the latch for hours chills the wall around it, and cold walls are where mould starts. Air bathrooms and kitchens while you shower or cook and straight afterwards, and keep any trickle vents open."}},
+    {"@type":"Question","name":"Why are my windows wet in the morning?","acceptedAnswer":{"@type":"Answer","text":"Overnight, breathing in a closed bedroom adds water to the air while the glass, usually the coldest surface in the room, cools with the night outside. Once the glass falls below the room's dew point, water forms on it. The checker shows your dew point: any surface colder than that will get wet."}},
+    {"@type":"Question","name":"Should I use a dehumidifier or open a window?","acceptedAnswer":{"@type":"Answer","text":"When the checker says the air outside is drier, airing is free and quick. When the air outside is wetter or about the same, on a mild, muggy day or in summer, opening up won't dry the room, and an extractor fan or a dehumidifier will do better."}},
+    {"@type":"Question","name":"Can this tell me if I have rising damp?","acceptedAnswer":{"@type":"Answer","text":"No. The checker is about condensation, water from the air inside your home, which is the most common kind of damp in UK homes. Rising damp from the ground and penetrating damp from leaks or through walls have other causes, and a surveyor or a builder needs to diagnose them."}},
+    {"@type":"Question","name":"I rent and there's mould. What should I do?","acceptedAnswer":{"@type":"Answer","text":"Tell your landlord in writing, with photos and dates, and keep a copy. Landlords have to deal with serious damp and mould, and in England social landlords now have legal deadlines to investigate and fix it under Awaab's Law. Shelter and Citizens Advice can help if nothing happens."}}
+  ]}</script>
+
+  <p class="science-related">Related: <a href="/damp/">Ans Damp, the app</a> · <a href="/damp/dew-point-calculator/">Dew point and humidity calculator</a> · <a href="/convert/celsius-to-fahrenheit/">Celsius to Fahrenheit</a></p>
+  <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Works offline once loaded</li></ul>
+  <div class="tool-crosslink"><a class="tool-crosslink-icon" href="/calculator/" aria-label="Ans scientific calculator"><img src="/assets/images/apple-touch-icon.png" alt="" width="64" height="64"></a><a class="tool-crosslink-icon" href="/graph/" aria-label="Ans Graph"><img src="/assets/images/graph-app-icon.png" alt="" width="64" height="64"></a><p>From the maker of <a href="/calculator/">Ans — a scientific calculator you can own</a>, <a class="is-graph-link" href="/graph/">Ans Graph</a> and <a class="is-damp-link" href="/damp/">Ans Damp</a>. Same idea: a proper instrument, nothing in the way.</p></div>
+</div>
+<script src="/assets/js/damp.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.AnsDamp;
+  function el(id) { return document.getElementById(id); }
+
+  var tIn = el("in-t"), rhIn = el("in-rh"), tOut = el("out-t"), rhOut = el("out-rh");
+  var wall = el("wall"), readouts = el("readouts"), results = el("results");
+
+  // Motion, as the calculator uses it: one small movement for each discrete
+  // thing that happened (the verdict changed, the wall changed level) and
+  // none for a figure ticking over as you type. Reduce Motion keeps every
+  // update and drops the movement.
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function settle(node, from) {
+    if (calm || !node.animate) { return; }
+    node.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }],
+      { duration: 220, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+  }
+  var shown = { verdict: "open", risk: "watch" };   // what the page was served with
+  var answered = false;                              // has the script drawn an answer yet?
+
+  // Each band's shape, so colour is never the only cue (DAMP-SPEC.md §5).
+  var SHAPES = {
+    circle: '<circle cx="12" cy="12" r="7.5"/>',
+    triangle: '<path d="M12 3.5 21 19.5H3z"/>',
+    square: '<rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/>',
+    drop: '<path d="M12 2.6C9.5 6.3 5.6 10.8 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.8-3.9-8.3-6.4-12z"/>'
+  };
+
+  var NOTES = {
+    "open": "outside air is drier",
+    "notNeeded": "the room is already fine",
+    "keepClosed.outdoorWetter": "outside air is wetter",
+    "keepClosed.littleDifference": "little to gain"
+  };
+
+  function read(input, valid) {
+    var value = D.parse(input.value);
+    var good = valid(value);
+    input.classList.toggle("is-invalid", !good && input.value.trim() !== "");
+    input.setAttribute("aria-invalid", good ? "false" : "true");
+    return good ? value : null;
+  }
+
+  function set(id, text) { el(id).textContent = text; }
+
+  function blank(message) {
+    readouts.classList.add("is-blank");
+    set("window-main", "—"); set("window-sub", ""); set("window-why", message);
+    el("window-details").innerHTML = "";
+    set("wall-main", "—"); set("wall-t", "—"); set("wall-rh", "—"); set("wall-why", "");
+    ["out-dew", "out-ah-in", "out-ah-out", "out-after"].forEach(function (id) { set(id, "—"); });
+  }
+
+  // Half-way through typing a number the readings are incomplete, not
+  // wrong, so the last answer stays where it was, dimmed, with what is
+  // needed in place of its reason: Ans Graph's rule for its integral,
+  // which keeps the old value marked as updating rather than blanking the
+  // register between answers. Dashes only when there has never been one.
+  function hold(message) {
+    if (!answered) { blank(message); return; }
+    readouts.classList.add("is-stale");
+    results.classList.add("is-stale");
+    el("window-why").classList.add("is-message");
+    set("window-why", message);
+  }
+
+  function render() {
+    var values = [read(tIn, D.validTemperature), read(rhIn, D.validHumidity),
+      read(tOut, D.validTemperature), read(rhOut, D.validHumidity)];
+    if (values.some(function (v) { return v === null; })) {
+      hold("Enter temperatures between −40 and 60°C, and humidity above 0 and up to 100%.");
+      return;
+    }
+    var a = D.assess(values[0], values[1], values[2], values[3], Number(wall.value));
+    readouts.classList.remove("is-blank", "is-stale");
+    results.classList.remove("is-stale");
+    el("window-why").classList.remove("is-message");
+
+    set("window-main", D.HEADLINES[a.verdict]);
+    set("window-sub", NOTES[a.verdict]);
+    set("window-why", D.verdictWhy(a));
+    var details = el("window-details");
+    details.innerHTML = "";
+    D.verdictDetails(a).forEach(function (line) {
+      var p = document.createElement("p");
+      p.textContent = line;
+      details.appendChild(p);
+    });
+
+    var shape = D.RISK_SHAPES[a.risk];
+    var svg = el("wall-shape");
+    svg.setAttribute("data-shape", shape);
+    svg.innerHTML = SHAPES[shape];
+    set("wall-main", D.RISK_LABELS[a.risk]);
+    set("wall-t", D.format.wallTemperature(a));
+    set("wall-rh", D.format.wallHumidity(a));
+    set("wall-why", D.wallWhy(a));
+
+    set("out-dew", D.format.temperature(a.dewPointInTenths));
+    set("out-ah-in", D.format.grams(a.absoluteHumidityInTenths));
+    set("out-ah-out", D.format.grams(a.absoluteHumidityOutTenths));
+    set("out-after", D.format.percent(a.afterAiringPercent));
+
+    if (a.verdict !== shown.verdict) {
+      settle(el("window-main"), "translateY(5px)");
+      settle(el("window-sub"), "translateY(3px)");
+    }
+    if (a.risk !== shown.risk) {
+      settle(svg, "scale(0.55)");
+      settle(el("wall-main"), "translateY(5px)");
+    }
+    shown = { verdict: a.verdict, risk: a.risk };
+    answered = true;
+  }
+
+  [tIn, rhIn, tOut, rhOut].forEach(function (input) { input.addEventListener("input", render); });
+  wall.addEventListener("change", render);
+
+  // The calculator's (−) key: flip the sign of the outside temperature.
+  el("out-t-sign").addEventListener("click", function () {
+    var v = tOut.value.trim().replace("\u2212", "-");
+    tOut.value = v.charAt(0) === "-" ? v.slice(1) : (v === "" ? "-" : "-" + v);
+    render();
+    tOut.focus();
+  });
+
+  render();
+})();
+</script>

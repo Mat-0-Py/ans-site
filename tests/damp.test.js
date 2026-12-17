@@ -1,0 +1,451 @@
+/*
+  Headless tests for the damp maths and the pages that quote it.
+
+      node tests/damp.test.js
+
+  Pure Node, no dependencies, in the style of physics.test.js.
+
+  The fourteen vectors below are the Ans Damp specification's own
+  (DAMP-SPEC.md §14, printed by the app repository's
+  `python3 Tools/damp_reference.py --vectors` on 17 December 2026). The app's
+  DampEngineTests assert the same rows, so if this file passes, the free
+  checker and the app give the same answer to the same reading. Do not edit a
+  row to make a test pass: change the spec, regenerate, and paste.
+
+  The second half reads the damp pages back. Every number a page prints — a
+  worked figure in the FAQ, the room cards on the app's page, the verdict
+  shown before any script runs — is recomputed here, because a page that
+  explains the maths must never quote a figure the maths does not give.
+*/
+"use strict";
+
+var fs = require("fs");
+var path = require("path");
+var D = require("../assets/js/damp.js");
+
+var SITE = path.join(__dirname, "..");
+var pass = 0, fail = 0;
+
+function approx(name, got, want, rel) {
+  rel = rel || 1e-9;
+  report(Math.abs(got - want) <= Math.abs(want) * rel + 1e-12, name, got, want);
+}
+
+function equal(name, got, want) {
+  report(got === want, name, got, want);
+}
+
+function ok(name, condition, detail) {
+  report(!!condition, name, detail === undefined ? condition : detail, "true");
+}
+
+function report(good, name, got, want) {
+  if (good) { pass++; }
+  else {
+    fail++;
+    console.error("FAIL " + name + "\n   got:  " + got + "\n   want: " + want);
+  }
+}
+
+// ---- the specification's vectors ---------------------------------------
+// tIn, rhIn, tOut, rhOut, f → dew point, AH in, AH out (tenths), wall °C
+// (tenths), wall %, risk, verdict, after airing %.
+
+var VECTORS = [
+  [20.0, 45.0, 10.0, 40.0, 0.75, 77, 78, 38, 175, 53, "low", "notNeeded", 21],
+  [21.0, 70.0, 10.0, 40.0, 0.75, 153, 128, 38, 183, 83, "high", "open", 20],
+  [20.0, 55.0, 5.0, 90.0, 0.75, 107, 95, 61, 163, 70, "watch", "open", 34],
+  [20.0, 55.0, 0.0, 90.0, 0.75, 107, 95, 44, 150, 75, "watch", "open", 24],
+  [20.0, 60.0, 5.0, 95.0, 0.6, 120, 104, 65, 140, 88, "high", "open", 35],
+  [18.0, 75.0, 2.0, 100.0, 0.6, 135, 115, 56, 116, 113, "condensation", "open", 34],
+  [19.0, 65.0, -3.0, 85.0, 0.75, 123, 106, 33, 135, 92, "high", "open", 19],
+  [22.0, 60.0, 25.0, 70.0, 0.75, 139, 116, 161, 228, 57, "low", "keepClosed.outdoorWetter", 84],
+  [20.0, 50.0, 18.0, 62.0, 0.75, 93, 86, 95, 195, 52, "low", "keepClosed.outdoorWetter", 55],
+  [20.0, 58.0, 5.0, 90.0, 0.85, 115, 100, 61, 178, 67, "low", "notNeeded", 34],
+  [16.0, 80.0, 8.0, 85.0, 0.75, 126, 109, 70, 140, 91, "high", "open", 50],
+  [23.0, 40.0, 12.0, 80.0, 0.75, 87, 82, 85, 203, 47, "low", "keepClosed.outdoorWetter", 40],
+  [20.0, 52.0, 12.0, 78.0, 0.75, 99, 90, 83, 180, 59, "low", "keepClosed.littleDifference", 47],
+  [21.5, 48.0, 21.5, 48.0, 0.75, 100, 90, 90, 215, 48, "low", "keepClosed.littleDifference", 48]
+];
+
+VECTORS.forEach(function (v, i) {
+  var a = D.assess(v[0], v[1], v[2], v[3], v[4]);
+  var name = "vector " + (i + 1) + " (" + v.slice(0, 5).join(", ") + ") ";
+  equal(name + "dew point", a.dewPointInTenths, v[5]);
+  equal(name + "AH in", a.absoluteHumidityInTenths, v[6]);
+  equal(name + "AH out", a.absoluteHumidityOutTenths, v[7]);
+  equal(name + "wall °C", a.wallTemperatureTenths, v[8]);
+  equal(name + "wall %", a.wallHumidityPercent, v[9]);
+  equal(name + "risk", a.risk, v[10]);
+  equal(name + "verdict", a.verdict, v[11]);
+  equal(name + "after airing", a.afterAiringPercent, v[12]);
+});
+
+// ---- the curve against published values --------------------------------
+// Saturation vapour pressure over water at 20 °C is 23.39 hPa (IAPWS); a
+// Magnus form is good to well under 1 %. Dew point tables give 9.3 °C for
+// 20 °C at 50 %, with 8.65 g/m³ of vapour.
+
+approx("es(0) is the Magnus anchor", D.saturationVapourPressure(0), 6.112);
+approx("es(20) against IAPWS", D.saturationVapourPressure(20), 23.392, 0.006);
+approx("dew point 20 °C / 50 % against tables", D.dewPoint(20, 50), 9.3, 0.01);
+approx("absolute humidity 20 °C / 50 % against tables", D.absoluteHumidity(20, 50), 8.65, 0.006);
+
+[[-10, 80], [0, 100], [6, 90], [20, 60], [35, 30]].forEach(function (c) {
+  var t = c[0], rh = c[1];
+  approx("the dew point inverts its own vapour pressure at " + t + " °C / " + rh + " %",
+    D.relativeHumidity(D.saturationVapourPressure(D.dewPoint(t, rh)), t), rh, 1e-12);
+  approx("saturated air's dew point is its temperature at " + t + " °C",
+    D.dewPoint(t, 100), t, 1e-9);
+});
+
+// ---- rounding (DAMP-SPEC.md §4) ----------------------------------------
+
+equal("half away from zero, up", D.roundTo(2.5, 0), 3);
+equal("half away from zero, down", D.roundTo(-2.5, 0), -3);
+equal("20.45 is cleaned before rounding", D.roundTo(20.45, 1), 205);
+equal("never negative zero", Object.is(D.roundTo(-0.04, 1), 0), true);
+
+// ---- formatting --------------------------------------------------------
+
+equal("a temperature", D.format.temperature(194), "19.4°C");
+equal("a frost takes a true minus", D.format.temperature(-20), "\u22122.0°C");
+equal("zero", D.format.temperature(0), "0.0°C");
+equal("grams", D.format.grams(104), "10.4 g/m³");
+var condensing = D.assess(18, 75, 2, 100, 0.6);
+equal("a condensing wall reads ≈ 100%", D.format.wallHumidity(condensing), "≈ 100%");
+equal("the wall is approximate", D.format.wallTemperature(condensing), "≈ 11.6°C");
+
+// ---- the words (DAMP-SPEC.md §7) ---------------------------------------
+
+var evening = D.assess(20, 55, 5, 90, 0.75);
+equal("rain-soaked air still dries the room", D.verdictWhy(evening),
+  "It's 90% humid outside, but cold air holds little water: 6.1 g/m³ against 9.5 g/m³ in here. Airing still dries the room.");
+equal("open, after airing and short and wide", D.verdictDetails(evening).join(" | "),
+  "Warmed to 20.0°C, outside air would be about 34% humid in here. | In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
+equal("watch, explained", D.wallWhy(evening),
+  "Your coldest wall is about 16.3°C, where the air is 70% humid. Mould needs about 80%, so keep an eye on it.");
+
+var damp = D.assess(21, 70, 10, 40, 0.75);
+equal("open", D.verdictWhy(damp),
+  "Outside air holds 3.8 g/m³ of water, this room 12.8 g/m³. Airing swaps damp air for drier air.");
+equal("not cold enough for short-and-wide", D.verdictDetails(damp).length, 1);
+equal("high, explained", D.wallWhy(damp),
+  "Your coldest wall is about 18.3°C, where the air is 83% humid. Mould can grow if it stays above 80%.");
+
+equal("not needed", D.verdictWhy(D.assess(20, 45, 10, 40, 0.75)),
+  "The air in here is 45% and your coldest wall is fine, so airing would mostly let heat out.");
+equal("outdoor wetter", D.verdictWhy(D.assess(22, 60, 25, 70, 0.75)),
+  "Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture.");
+equal("outdoor wetter and the room needs drying: say what to do instead",
+  D.verdictDetails(D.assess(22, 60, 25, 70, 0.75)).join(" | "),
+  "An extractor fan or a dehumidifier will dry this room better.");
+equal("little difference", D.verdictWhy(D.assess(20, 52, 12, 78, 0.75)),
+  "Outside air holds about as much water as this room (8.3 g/m³ against 9.0 g/m³), so airing won't dry it much.");
+equal("condensation, explained", D.wallWhy(condensing),
+  "Your coldest wall is about 11.6°C, below this room's dew point of 13.5°C. Water will condense on it.");
+equal("low, explained", D.wallWhy(D.assess(20, 45, 10, 40, 0.75)),
+  "Your coldest wall is about 17.5°C, where the air is 53% humid. Mould needs about 80%.");
+
+equal("headline", D.HEADLINES[evening.verdict], "Open a window");
+equal("risk label", D.RISK_LABELS[condensing.risk], "Condensing");
+equal("every band has a shape", Object.keys(D.RISK_SHAPES).sort().join(), "condensation,high,low,watch");
+
+// ---- input -------------------------------------------------------------
+
+equal("parse a decimal comma", D.parse("19,5"), 19.5);
+equal("parse a unit suffix", D.parse("65%"), 65);
+equal("parse a typed degree", D.parse("19 °C"), 19);
+equal("parse a true minus", D.parse("\u22124"), -4);
+ok("an empty field is not zero", isNaN(D.parse("")));
+ok("words are not numbers", isNaN(D.parse("warm")));
+ok("humidity above 100 % is refused", !D.validHumidity(101));
+ok("humidity of 0 % is refused", !D.validHumidity(0));
+ok("41 °C below zero is refused", !D.validTemperature(-41));
+ok("60 °C is the top of the range", D.validTemperature(60));
+
+// ---- the wall presets ---------------------------------------------------
+
+equal("three presets", D.WALL_PRESETS.length, 3);
+equal("the default is the plan's 0.75", D.WALL_PRESETS.filter(function (p) { return p.isDefault; })[0].f, 0.75);
+
+// ---- the dew point calculator ---------------------------------------------
+
+// Any two give the third, and the three ways round agree with each other.
+[[20, 55], [5, 90], [-3, 85], [25, 70], [0.5, 40], [-20, 60], [35, 30]].forEach(function (pair) {
+  var t = pair[0], rh = pair[1];
+  var fromRH = D.solveAir(t, rh, null);
+  approx("dew point " + t + "/" + rh + " is the app's", fromRH.td, D.dewPoint(t, rh));
+  equal("absolute humidity " + t + "/" + rh + " is the app's", fromRH.absoluteHumidityTenths,
+    D.roundTo(D.absoluteHumidity(t, rh), 1));
+  approx("humidity back from the dew point " + t + "/" + rh, D.solveAir(t, null, fromRH.td).rh, rh);
+  approx("temperature back from the dew point " + t + "/" + rh, D.solveAir(null, rh, fromRH.td).t, t);
+});
+equal("the default page reading: dew point", D.format.temperature(D.solveAir(20, 55, null).dewPointTenths), "10.7°C");
+equal("the default page reading: vapour pressure", D.format.hectopascals(D.solveAir(20, 55, null).vapourPressureTenths), "12.9 hPa");
+equal("saturated air: the dew point is the air temperature", D.solveAir(20, 100, null).dewPointTenths, 200);
+equal("a dew point equal to the air is 100%", D.solveAir(20, null, 20).rhPercent, 100);
+equal("a dew point above the air is refused, in the display's words", D.solveAir(10, null, 12).error,
+  "the dew point can't be above the air temperature");
+equal("air hotter than the range is refused, in the display's words", D.solveAir(null, 5, 40).error,
+  "the air would be warmer than 60°C");
+// Saturated air is its own dew point at every tenth of the range, ends
+// included: the round trip's last digit must not refuse −40.0 or 60.0.
+var saturatedRoundTrips = 0;
+for (var tdTenths = -400; tdTenths <= 600; tdTenths++) {
+  var back = D.solveAir(null, 100, tdTenths / 10);
+  if (!back.error && back.tTenths === tdTenths && back.rhPercent === 100) { saturatedRoundTrips++; }
+}
+equal("100% humidity solves to the dew point at all 1,001 tenths", saturatedRoundTrips, 1001);
+equal("a solved 60.0°C is allowed, not a hair over", D.solveAir(null, 99.99, 59.99).tTenths, 600);
+ok("a solved 60.2°C is refused", D.solveAir(null, 99, 59.99).error);
+equal("surface at the dew point is 100%", D.atSurface(D.solveAir(20, 55, null), D.dewPoint(20, 55)).percent, 100);
+equal("surface below the dew point is condensing", D.atSurface(D.solveAir(20, 55, null), 10).risk, "condensation");
+equal("surface at the air temperature is the room's humidity", D.atSurface(D.solveAir(20, 55, null), 20).percent, 55);
+equal("the wall rule and the surface rule agree", D.atSurface(D.solveAir(20, 55, null), 16.25).percent,
+  D.assess(20, 55, 5, 90, 0.75).wallHumidityPercent);
+
+// ---- the pages ----------------------------------------------------------
+
+function read(relative) {
+  return fs.readFileSync(path.join(SITE, relative), "utf8");
+}
+
+function text(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ");
+}
+
+function attr(html, id, name) {
+  var tag = new RegExp('<[^>]*\\bid="' + id + '"[^>]*>').exec(html);
+  if (!tag) { return null; }
+  var m = new RegExp('\\b' + name + '="([^"]*)"').exec(tag[0]);
+  return m ? m[1] : null;
+}
+
+function inner(html, id) {
+  var m = new RegExp('id="' + id + '"[^>]*>([\\s\\S]*?)</').exec(html);
+  return m ? m[1].replace(/&#39;/g, "'").trim() : null;
+}
+
+// The whole of an element that holds other elements, such as the details
+// block's paragraphs: inner() stops at the first closing tag.
+function block(html, tag, id) {
+  var m = new RegExp('<' + tag + '[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</' + tag + '>').exec(html);
+  return m ? m[1] : null;
+}
+
+// FAQ structured data has to repeat the visible answers word for word, or
+// it is markup about a page that does not exist.
+function faqMatchesThePage(label, html) {
+  var faq = /<script type="application\/ld\+json" data-schema="faq">([\s\S]*?)<\/script>/.exec(html);
+  ok(label + " carries FAQ structured data", faq);
+  if (!faq) { return; }
+  var visible = text(html);
+  var data = JSON.parse(faq[1]);
+  ok(label + " FAQ has questions", data.mainEntity.length > 0);
+  data.mainEntity.forEach(function (q) {
+    ok(label + " FAQ question is on the page: " + q.name, visible.indexOf(q.name) >= 0);
+    ok(label + " FAQ answer is on the page: " + q.name, visible.indexOf(q.acceptedAnswer.text) >= 0, q.acceptedAnswer.text);
+  });
+}
+
+// The widest thing each sentence can say: every figure at its widest
+// reachable width (−40.0°C, 100%, 130.0 g/m³, which is saturated air at
+// 60°C) and colder outside, which picks the longer "open" reason.
+function widest(verdict, risk) {
+  return { verdict: verdict, risk: risk, rhInPercent: 100, rhOutPercent: 100,
+    tInTenths: -399, tOutTenths: -400,
+    absoluteHumidityInTenths: 1300, absoluteHumidityOutTenths: 1300,
+    afterAiringPercent: 100, wallTemperatureTenths: -400, wallHumidityPercent: 100,
+    dewPointInTenths: -400 };
+}
+var VERDICTS = Object.keys(D.HEADLINES), RISKS = Object.keys(D.RISK_LABELS);
+
+// A ruler is only a reserve if it is at least as long as everything that
+// can be drawn in its place. Characters stand in for width: the ruler and
+// the sentence it reserves for are set in the same face at the same size.
+// The rulers that share a cell with the live element `id`: the texts of
+// every damp-ruler between the cell's opening tag and that element.
+function rulers(html, id) {
+  var at = html.indexOf('id="' + id + '"');
+  if (at < 0) { return []; }
+  var open = html.lastIndexOf("damp-text", at);
+  var found = [];
+  html.slice(open, at).replace(/class="[^"]*\bdamp-ruler\b[^"]*"[^>]*>([^<]+)</g, function (_, t) {
+    found.push(t.replace(/&#39;/g, "'").trim());
+  });
+  return found;
+}
+
+function rulerCovers(label, ruler, sentences) {
+  sentences.forEach(function (sentence) {
+    ok(label + " ruler covers: " + sentence, ruler.length >= sentence.length,
+      ruler.length + " < " + sentence.length);
+  });
+}
+
+if (fs.existsSync(path.join(SITE, "damp/checker/index.html"))) {
+  var checker = read("damp/checker/index.html");
+  var checkerText = text(checker);
+
+  // The wall select is the preset table: same presets, same factors.
+  var options = [];
+  checker.replace(/<option value="([\d.]+)" data-preset="([\w-]+)"([^>]*)>([^<]*)<\/option>/g,
+    function (_, f, id, rest, label) {
+      options.push({ f: Number(f), id: id, selected: /selected/.test(rest), label: label });
+    });
+  equal("checker offers every wall preset", options.length, D.WALL_PRESETS.length);
+  D.WALL_PRESETS.forEach(function (p) {
+    var o = options.filter(function (x) { return x.id === p.id; })[0] || {};
+    equal("checker preset " + p.id + " factor", o.f, p.f);
+    ok("checker preset " + p.id + " is labelled as the app labels it", (o.label || "").indexOf(p.label) === 0, o.label);
+    equal("checker preset " + p.id + " default", !!o.selected, !!p.isDefault);
+  });
+
+  // What the page shows before its script runs is what the script shows.
+  var a = D.assess(
+    D.parse(attr(checker, "in-t", "value")), D.parse(attr(checker, "in-rh", "value")),
+    D.parse(attr(checker, "out-t", "value")), D.parse(attr(checker, "out-rh", "value")),
+    options.filter(function (o) { return o.selected; })[0].f);
+  equal("pre-rendered headline", inner(checker, "window-main"), D.HEADLINES[a.verdict]);
+  equal("pre-rendered window why", inner(checker, "window-why"), D.verdictWhy(a));
+  equal("pre-rendered window details", text(block(checker, "div", "window-details") || "").trim(),
+    D.verdictDetails(a).join(" "));
+  equal("pre-rendered risk", inner(checker, "wall-main"), D.RISK_LABELS[a.risk]);
+  equal("pre-rendered risk shape", attr(checker, "wall-shape", "data-shape"), D.RISK_SHAPES[a.risk]);
+  equal("pre-rendered wall why", inner(checker, "wall-why"), D.wallWhy(a));
+  equal("pre-rendered wall temperature", inner(checker, "wall-t"), D.format.wallTemperature(a));
+  equal("pre-rendered wall humidity", inner(checker, "wall-rh"), D.format.wallHumidity(a));
+  equal("pre-rendered dew point", inner(checker, "out-dew"), D.format.temperature(a.dewPointInTenths));
+  equal("pre-rendered water inside", inner(checker, "out-ah-in"), D.format.grams(a.absoluteHumidityInTenths));
+  equal("pre-rendered water outside", inner(checker, "out-ah-out"), D.format.grams(a.absoluteHumidityOutTenths));
+  equal("pre-rendered after airing", inner(checker, "out-after"), D.format.percent(a.afterAiringPercent));
+
+  // The rules, as the copy states them.
+  ok("copy states the drying threshold", checkerText.indexOf("more than 1.0 g") >= 0);
+  ok("copy states the damp-air line", checkerText.indexOf(D.constants.DAMP_AIR_FROM + "% or more") >= 0);
+  ok("copy states the mould line", checkerText.indexOf(D.constants.HIGH_FROM + "% or more") >= 0);
+  ok("copy states the early warning", checkerText.indexOf("from " + D.constants.WATCH_FROM + "%") >= 0);
+
+  // Worked figures in the FAQ.
+  var rain = D.assess(18, 75, 2, 100, 0.6);
+  ok("FAQ: rain-soaked air", checkerText.indexOf("carries " + D.format.grams(rain.absoluteHumidityOutTenths)) >= 0);
+  ok("FAQ: the damp bedroom", checkerText.indexOf("holds " + D.format.grams(rain.absoluteHumidityInTenths)) >= 0);
+  ok("FAQ: rain warmed to the room", checkerText.indexOf("about " + D.format.percent(rain.afterAiringPercent) + " humid") >= 0);
+  var cornerT = D.roundTo(D.dewPointFromVapourPressure(D.vapourPressure(20, 60) / 0.8), 1);
+  ok("FAQ: a 60 % room's corner reaches 80 % at this temperature",
+    checkerText.indexOf(D.format.temperature(cornerT)) >= 0, D.format.temperature(cornerT));
+
+  // The cells that never change height, and what they have to hold.
+  var windowRuler = /<div class="damp-ruler" aria-hidden="true" data-nosnippet><p class="damp-why">([^<]*)<\/p><div class="damp-details">((?:<p>[^<]*<\/p>)+)<\/div><\/div>/.exec(checker);
+  ok("checker reserves the window's explanation", windowRuler);
+  if (windowRuler) {
+    var rulerWhy = windowRuler[1].replace(/&#39;/g, "'");
+    var rulerDetails = windowRuler[2].replace(/<\/p>$/, "").split("</p>").map(function (p) { return p.replace("<p>", ""); });
+    var whys = [], detailRows = [];
+    VERDICTS.forEach(function (v) {
+      RISKS.forEach(function (r) {
+        var w = widest(v, r);
+        whys.push(D.verdictWhy(w));
+        detailRows.push(D.verdictDetails(w));
+      });
+    });
+    whys.push("Enter temperatures between −40 and 60°C, and humidity above 0 and up to 100%.");
+    rulerCovers("window reason", rulerWhy, whys);
+    detailRows.forEach(function (rows) {
+      ok("window ruler has a line for each detail", rulerDetails.length >= rows.length);
+      rows.forEach(function (row, i) { rulerCovers("window detail " + (i + 1), rulerDetails[i] || "", [row]); });
+    });
+  }
+  var wallRuler = /<p class="damp-why damp-ruler" aria-hidden="true" data-nosnippet>([^<]*)<\/p>\s*<p class="damp-why" id="wall-why">/.exec(checker);
+  ok("checker reserves the wall's explanation", wallRuler);
+  if (wallRuler) {
+    rulerCovers("wall", wallRuler[1], RISKS.map(function (r) { return D.wallWhy(widest("open", r)); }));
+  }
+
+  faqMatchesThePage("checker", checker);
+}
+
+if (fs.existsSync(path.join(SITE, "damp/dew-point-calculator/index.html"))) {
+  var dew = read("damp/dew-point-calculator/index.html");
+  var dewText = text(dew);
+  // The page opens solving for the dew point from the two values it carries.
+  equal("dew point page leaves the dew point blank", attr(dew, "in-td", "value"), null);
+  var d = D.solveAir(D.parse(attr(dew, "in-t", "value")), D.parse(attr(dew, "in-rh", "value")), null);
+  equal("pre-rendered LCD label", inner(dew, "lcd-label"), "Dew point");
+  equal("pre-rendered LCD", inner(dew, "lcd-main"), D.format.temperature(d.dewPointTenths));
+  equal("pre-rendered LCD line", inner(dew, "lcd-sub"), "anything colder than " + D.format.temperature(d.dewPointTenths) + " gets wet");
+  equal("pre-rendered dew point", inner(dew, "out-td"), D.format.temperature(d.dewPointTenths));
+  equal("pre-rendered humidity", inner(dew, "out-rh"), D.format.percent(d.rhPercent));
+  equal("pre-rendered absolute humidity", inner(dew, "out-ah"), D.format.grams(d.absoluteHumidityTenths));
+  equal("pre-rendered vapour pressure", inner(dew, "out-e"), D.format.hectopascals(d.vapourPressureTenths));
+  var glass = D.solveAir(20, 55, null);
+  ok("FAQ: the window example", dewText.indexOf("At 20°C and 55% humidity the dew point is " +
+    D.format.temperature(glass.dewPointTenths)) >= 0);
+  ok("copy states the mould line", dewText.indexOf(D.constants.HIGH_FROM + "% or more") >= 0);
+
+  // The display's second line: every message the script can put there is
+  // one of its rulers, word for word, and so is the answer line at the
+  // widest dew point there is (Magnus runs to −243.5°C as humidity nears 0).
+  var subRulers = rulers(dew, "lcd-sub");
+  var script = /<script>\s*\(function \(\) \{[\s\S]*?<\/script>/.exec(dew)[0];
+  var messages = [];
+  script.replace(/(?:var RANGE = |message = )"([^"]+)"/g, function (_, m) { messages.push(m); });
+  ok("dew point page has its messages", messages.length >= 3, messages);
+  messages.concat([D.solveAir(10, null, 12).error, D.solveAir(null, 5, 40).error,
+    "anything colder than " + D.format.temperature(-2434) + " gets wet"]).forEach(function (m) {
+    ok("the display reserves a line for: " + m, subRulers.indexOf(m) >= 0, subRulers);
+  });
+  equal("the widest dew point is the asymptote's", D.format.temperature(D.solveAir(-40, 1e-12, null).dewPointTenths).length,
+    D.format.temperature(-2434).length);
+
+  // The surface line: the prompt and the range message word for word, and
+  // the widest reading by length.
+  var surfaceRulers = rulers(dew, "surface-why");
+  var prompt = /var SURFACE_PROMPT = "([^"]+)"/.exec(script)[1];
+  [prompt, "Enter a surface temperature between −40 and 60°C."].forEach(function (m) {
+    ok("the surface line reserves for: " + m, surfaceRulers.indexOf(m) >= 0, surfaceRulers);
+  });
+  equal("the page opens on the surface prompt", inner(dew, "surface-why"), prompt);
+  rulerCovers("surface", surfaceRulers.reduce(function (a, b) { return a.length >= b.length ? a : b; }, ""),
+    RISKS.map(function (r) { return D.surfaceWhy(-400, { percent: 100, risk: r }, -400); })
+      .concat([D.surfaceWhy(-399, { percent: 100, risk: "condensation" }, -398)]));
+  faqMatchesThePage("dew point page", dew);
+}
+
+if (fs.existsSync(path.join(SITE, "damp/index.html"))) {
+  var app = read("damp/index.html");
+  // Every room card on the app's page is a real reading worked through the
+  // real maths: data-* carry the reading, the card carries what the app says.
+  var cards = 0;
+  app.replace(/<article class="damp-room"([^>]*)>([\s\S]*?)<\/article>/g, function (_, attrs, body) {
+    cards++;
+    function data(name) { return Number(new RegExp('data-' + name + '="([^"]+)"').exec(attrs)[1]); }
+    var room = D.assess(data("t-in"), data("rh-in"), data("t-out"), data("rh-out"), data("f"));
+    var t = text(body);
+    var label = "room card " + cards + " ";
+    ok(label + "temperature", t.indexOf(D.format.temperature(room.tInTenths)) >= 0, t);
+    ok(label + "humidity", t.indexOf(D.format.percent(room.rhInPercent)) >= 0, t);
+    ok(label + "dew point", t.indexOf(D.format.temperature(room.dewPointInTenths)) >= 0, t);
+    ok(label + "headline", t.indexOf(D.HEADLINES[room.verdict]) >= 0, t);
+    ok(label + "risk", t.indexOf(D.RISK_LABELS[room.risk]) >= 0, t);
+    ok(label + "why", t.indexOf(D.verdictWhy(room)) >= 0, t);
+  });
+  ok("the app's page shows at least one worked room", cards > 0, cards);
+  faqMatchesThePage("app page", app);
+  // The outdoor line above the cards is the same reading, worked the same way.
+  var outside = /<span class="damp-outside" data-t-out="([^"]+)" data-rh-out="([^"]+)">([^<]*)<\/span>/.exec(app);
+  ok("the app's page shows the outdoor reading", outside);
+  if (outside) {
+    var o = D.assess(20, 50, Number(outside[1]), Number(outside[2]), 0.75);
+    equal("outdoor line", outside[3], "Outside " + D.format.temperature(o.tOutTenths) + " · " +
+      D.format.percent(o.rhOutPercent) + " · " + D.format.grams(o.absoluteHumidityOutTenths));
+  }
+}
+
+console.log(pass + " passed, " + fail + " failed");
+process.exit(fail ? 1 : 0);
