@@ -511,7 +511,7 @@
   font-size: 14.5px;
 }
 
-.damp-sources dl { margin: 0; }
+.damp-sources dl { margin: 0; max-width: 42rem; }
 
 .damp-sources dl > div {
   padding: 12px 0;
@@ -528,7 +528,6 @@
 
 .damp-sources dd {
   margin: 3px 0 0;
-  max-width: 70ch;
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.55;
