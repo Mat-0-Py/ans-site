@@ -17,10 +17,11 @@
       …generated…
       <!-- /damp-sources -->
 
-  The app has the same bibliography in DAMP-SPEC.md §15, with the same
-  citation forms and links; the site may add further entries, but anything
-  the app cites is cited here the same way. Every link was fetched on
-  17 and 18 December 2026. Fetch them again before relying on them.
+  The app has the same bibliography in DAMP-SPEC.md, with the same citation
+  forms and links: §15 holds what the app cites and §16 what only the site
+  cites, so the two sections together are this file. Change both at once.
+  Every link was fetched on 17 and 18 December 2026. Fetch them again
+  before relying on them.
 
   The "own" entries are Ans Damp's own choices. They change the advice and
   come from no standard, so they are listed as ours rather than passed off
@@ -69,9 +70,9 @@ var SOURCES = {
   idealgas: {
     group: "physics",
     cite: "The ideal gas law",
-    ref: "The ideal gas law for water vapour: AH = e ÷ (R<sub>v</sub>T), with R<sub>v</sub> = 461.5 J/(kg·K), the gas constant divided by the molar mass of water. Textbook physics; no paper is cited for it.",
+    ref: "The ideal gas law for water vapour: AH = e ÷ (R<sub>v</sub>T), with R<sub>v</sub> = 461.5&nbsp;J/&#8288;(kg·K), the gas constant divided by the molar mass of water. Textbook physics; no paper is cited for it.",
     links: [],
-    use: "Absolute humidity. For e in hPa and AH in g/m³ it becomes 216.7·e ÷ (T + 273.15), with T in °C."
+    use: "Absolute humidity. For e in hPa and AH in g/&#8288;m³ it becomes 216.7·e ÷ (T + 273.15), with T in °C."
   },
   iso13788: {
     group: "standards",
@@ -183,7 +184,7 @@ var OWN = {
   },
   drying1: {
     constant: "DRYING_THRESHOLD_TENTHS",
-    figure: "1.0 g/m³",
+    figure: "1.0&nbsp;g/&#8288;m³",
     text: "How much less water the outside air must hold before the advice is to open a window. Less than that and airing costs heat for little drying."
   },
   walls: {

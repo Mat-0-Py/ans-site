@@ -111,16 +111,27 @@ equal("never negative zero", Object.is(D.roundTo(-0.04, 1), 0), true);
 equal("a temperature", D.format.temperature(194), "19.4°C");
 equal("a frost takes a true minus", D.format.temperature(-20), "\u22122.0°C");
 equal("zero", D.format.temperature(0), "0.0°C");
-equal("grams", D.format.grams(104), "10.4 g/m³");
+// A figure is held to its unit, and ≈ to its figure, by a no-break space
+// (U+00A0), and g/m³ carries a word joiner (U+2060) after its slash: the
+// app writes them so (DAMP-SPEC.md §4) because its iPad room page once
+// ended a line on "10.1 g/". Spelled out here, character by character.
+equal("grams", D.format.grams(104), "10.4\u00A0g/\u2060m³");
+equal("hectopascals", D.format.hectopascals(129), "12.9\u00A0hPa");
 var condensing = D.assess(18, 75, 2, 100, 0.6);
-equal("a condensing wall reads ≈ 100%", D.format.wallHumidity(condensing), "≈ 100%");
-equal("the wall is approximate", D.format.wallTemperature(condensing), "≈ 11.6°C");
+equal("a condensing wall reads ≈ 100%", D.format.wallHumidity(condensing), "≈\u00A0100%");
+equal("the wall is approximate", D.format.wallTemperature(condensing), "≈\u00A011.6°C");
+
+// The spec's sentences as the app writes them: its §7 is printed with
+// plain spaces, and §4 says how the figures in them are held together.
+function asTheAppWrites(sentence) {
+  return sentence.replace(/(\d) g\/m³/g, "$1\u00A0g/\u2060m³").replace(/≈ /g, "≈\u00A0");
+}
 
 // ---- the words (DAMP-SPEC.md §7) ---------------------------------------
 
 var evening = D.assess(20, 55, 5, 90, 0.75);
 equal("rain-soaked air still dries the room", D.verdictWhy(evening),
-  "It's 90% humid outside, but cold air holds little water: 6.1 g/m³ against 9.5 g/m³ in here. Airing still dries the room.");
+  asTheAppWrites("It's 90% humid outside, but cold air holds little water: 6.1 g/m³ against 9.5 g/m³ in here. Airing still dries the room."));
 equal("open, after airing and short and wide", D.verdictDetails(evening).join(" | "),
   "Warmed to 20.0°C, outside air would be about 34% humid in here. | In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
 equal("watch, explained", D.wallWhy(evening),
@@ -128,7 +139,7 @@ equal("watch, explained", D.wallWhy(evening),
 
 var damp = D.assess(21, 70, 10, 40, 0.75);
 equal("open", D.verdictWhy(damp),
-  "Outside air holds 3.8 g/m³ of water, this room 12.8 g/m³. Airing swaps damp air for drier air.");
+  asTheAppWrites("Outside air holds 3.8 g/m³ of water, this room 12.8 g/m³. Airing swaps damp air for drier air."));
 equal("not cold enough for short-and-wide", D.verdictDetails(damp).length, 1);
 equal("high, explained", D.wallWhy(damp),
   "Your coldest wall is about 18.3°C, where the air is 83% humid. Mould can grow if it stays above 80%.");
@@ -136,12 +147,12 @@ equal("high, explained", D.wallWhy(damp),
 equal("not needed", D.verdictWhy(D.assess(20, 45, 10, 40, 0.75)),
   "The air in here is 45% and your coldest wall is fine, so airing would mostly let heat out.");
 equal("outdoor wetter", D.verdictWhy(D.assess(22, 60, 25, 70, 0.75)),
-  "Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture.");
+  asTheAppWrites("Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture."));
 equal("outdoor wetter and the room needs drying: say what to do instead",
   D.verdictDetails(D.assess(22, 60, 25, 70, 0.75)).join(" | "),
   "An extractor fan or a dehumidifier will dry this room better.");
 equal("little difference", D.verdictWhy(D.assess(20, 52, 12, 78, 0.75)),
-  "Outside air holds about as much water as this room (8.3 g/m³ against 9.0 g/m³), so airing won't dry it much.");
+  asTheAppWrites("Outside air holds about as much water as this room (8.3 g/m³ against 9.0 g/m³), so airing won't dry it much."));
 equal("condensation, explained", D.wallWhy(condensing),
   "Your coldest wall is about 11.6°C, below this room's dew point of 13.5°C. Water will condense on it.");
 equal("low, explained", D.wallWhy(D.assess(20, 45, 10, 40, 0.75)),
@@ -182,7 +193,7 @@ equal("the default is the plan's 0.75", D.WALL_PRESETS.filter(function (p) { ret
   approx("temperature back from the dew point " + t + "/" + rh, D.solveAir(null, rh, fromRH.td).t, t);
 });
 equal("the default page reading: dew point", D.format.temperature(D.solveAir(20, 55, null).dewPointTenths), "10.7°C");
-equal("the default page reading: vapour pressure", D.format.hectopascals(D.solveAir(20, 55, null).vapourPressureTenths), "12.9 hPa");
+equal("the default page reading: vapour pressure", D.format.hectopascals(D.solveAir(20, 55, null).vapourPressureTenths), "12.9\u00A0hPa");
 equal("saturated air: the dew point is the air temperature", D.solveAir(20, 100, null).dewPointTenths, 200);
 equal("a dew point equal to the air is 100%", D.solveAir(20, null, 20).rhPercent, 100);
 equal("a dew point above the air is refused, in the display's words", D.solveAir(10, null, 12).error,
@@ -211,15 +222,29 @@ function read(relative) {
   return fs.readFileSync(path.join(SITE, relative), "utf8");
 }
 
+// The entities the damp pages write, as the characters a reader gets. The
+// no-break space and the word joiner hold a figure together (see the
+// formatting tests), so they are compared like any other character, never
+// collapsed into a plain space.
+function decode(html) {
+  return html.replace(/&nbsp;/g, "\u00A0").replace(/&#8288;/g, "\u2060")
+    .replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+}
+
+// For text that is never laid out, such as structured data, where those two
+// characters have nothing to hold together.
+function plain(s) {
+  return s.replace(/\u00A0/g, " ").replace(/\u2060/g, "");
+}
+
 function text(html) {
-  return html.replace(/<script[\s\S]*?<\/script>/g, " ")
+  return decode(html.replace(/<script[\s\S]*?<\/script>/g, " ")
     .replace(/<style[\s\S]*?<\/style>/g, " ")
     // Inline elements sit inside a sentence: a citation linked mid-sentence
     // reads "under Awaab's Law." with no space before the full stop.
     .replace(/<\/?(?:a|b|i|em|strong|span|sub|sup)\b[^>]*>/g, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ");
+    .replace(/<[^>]+>/g, " "))
+    .replace(/[ \t\r\n\f\v]+/g, " ");
 }
 
 function attr(html, id, name) {
@@ -231,7 +256,7 @@ function attr(html, id, name) {
 
 function inner(html, id) {
   var m = new RegExp('id="' + id + '"[^>]*>([\\s\\S]*?)</').exec(html);
-  return m ? m[1].replace(/&#39;/g, "'").trim() : null;
+  return m ? decode(m[1]).trim() : null;
 }
 
 // The whole of an element that holds other elements, such as the details
@@ -247,12 +272,12 @@ function faqMatchesThePage(label, html) {
   var faq = /<script type="application\/ld\+json" data-schema="faq">([\s\S]*?)<\/script>/.exec(html);
   ok(label + " carries FAQ structured data", faq);
   if (!faq) { return; }
-  var visible = text(html);
+  var visible = plain(text(html));
   var data = JSON.parse(faq[1]);
   ok(label + " FAQ has questions", data.mainEntity.length > 0);
   data.mainEntity.forEach(function (q) {
-    ok(label + " FAQ question is on the page: " + q.name, visible.indexOf(q.name) >= 0);
-    ok(label + " FAQ answer is on the page: " + q.name, visible.indexOf(q.acceptedAnswer.text) >= 0, q.acceptedAnswer.text);
+    ok(label + " FAQ question is on the page: " + q.name, visible.indexOf(plain(q.name)) >= 0);
+    ok(label + " FAQ answer is on the page: " + q.name, visible.indexOf(plain(q.acceptedAnswer.text)) >= 0, q.acceptedAnswer.text);
   });
 }
 
@@ -279,7 +304,7 @@ function rulers(html, id) {
   var open = html.lastIndexOf("damp-text", at);
   var found = [];
   html.slice(open, at).replace(/class="[^"]*\bdamp-ruler\b[^"]*"[^>]*>([^<]+)</g, function (_, t) {
-    found.push(t.replace(/&#39;/g, "'").trim());
+    found.push(decode(t).trim());
   });
   return found;
 }
@@ -329,7 +354,7 @@ if (fs.existsSync(path.join(SITE, "damp/checker/index.html"))) {
   equal("pre-rendered after airing", inner(checker, "out-after"), D.format.percent(a.afterAiringPercent));
 
   // The rules, as the copy states them.
-  ok("copy states the drying threshold", checkerText.indexOf("more than 1.0 g") >= 0);
+  ok("copy states the drying threshold", checkerText.indexOf("more than 1.0\u00A0g") >= 0);
   ok("copy states the damp-air line", checkerText.indexOf(D.constants.DAMP_AIR_FROM + "% or more") >= 0);
   ok("copy states the mould line", checkerText.indexOf(D.constants.HIGH_FROM + "% or more") >= 0);
   ok("copy states the early warning", checkerText.indexOf("from " + D.constants.WATCH_FROM + "%") >= 0);
@@ -347,8 +372,8 @@ if (fs.existsSync(path.join(SITE, "damp/checker/index.html"))) {
   var windowRuler = /<div class="damp-ruler" aria-hidden="true" data-nosnippet><p class="damp-why">([^<]*)<\/p><div class="damp-details">((?:<p>[^<]*<\/p>)+)<\/div><\/div>/.exec(checker);
   ok("checker reserves the window's explanation", windowRuler);
   if (windowRuler) {
-    var rulerWhy = windowRuler[1].replace(/&#39;/g, "'");
-    var rulerDetails = windowRuler[2].replace(/<\/p>$/, "").split("</p>").map(function (p) { return p.replace("<p>", ""); });
+    var rulerWhy = decode(windowRuler[1]);
+    var rulerDetails = windowRuler[2].replace(/<\/p>$/, "").split("</p>").map(function (p) { return decode(p.replace("<p>", "")); });
     var whys = [], detailRows = [];
     VERDICTS.forEach(function (v) {
       RISKS.forEach(function (r) {
@@ -367,7 +392,7 @@ if (fs.existsSync(path.join(SITE, "damp/checker/index.html"))) {
   var wallRuler = /<p class="damp-why damp-ruler" aria-hidden="true" data-nosnippet>([^<]*)<\/p>\s*<p class="damp-why" id="wall-why">/.exec(checker);
   ok("checker reserves the wall's explanation", wallRuler);
   if (wallRuler) {
-    rulerCovers("wall", wallRuler[1], RISKS.map(function (r) { return D.wallWhy(widest("open", r)); }));
+    rulerCovers("wall", decode(wallRuler[1]), RISKS.map(function (r) { return D.wallWhy(widest("open", r)); }));
   }
 
   faqMatchesThePage("checker", checker);
@@ -441,8 +466,8 @@ if (fs.existsSync(path.join(SITE, "damp/index.html"))) {
   var tOut = outdoors ? Number(outdoors[1]) : 6, rhOut = outdoors ? Number(outdoors[2]) : 92;
   if (outdoors) {
     var o = D.assess(20, 50, tOut, rhOut, 0.75);
-    equal("outdoor register", outdoors[3], D.format.temperature(o.tOutTenths) + " " + D.format.percent(o.rhOutPercent));
-    equal("outdoor water", outdoors[4], D.format.grams(o.absoluteHumidityOutTenths));
+    equal("outdoor register", decode(outdoors[3]), D.format.temperature(o.tOutTenths) + " " + D.format.percent(o.rhOutPercent));
+    equal("outdoor water", decode(outdoors[4]), D.format.grams(o.absoluteHumidityOutTenths));
   }
   var rooms = [];
   app.replace(/<article class="damp-card damp-room"([^>]*)>([\s\S]*?)<\/article>/g, function (_, attrs, body) {
@@ -454,9 +479,9 @@ if (fs.existsSync(path.join(SITE, "damp/index.html"))) {
     var register = /<p class="damp-register-main"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/p><p class="damp-register-sub">([^<]*)<\/p>/.exec(body);
     ok(label + "has its register", register);
     if (register) {
-      equal(label + "temperature", register[1], D.format.temperature(room.tInTenths));
-      equal(label + "humidity", register[2], D.format.percent(room.rhInPercent));
-      equal(label + "dew point", register[3], "Dew point " + D.format.temperature(room.dewPointInTenths));
+      equal(label + "temperature", decode(register[1]), D.format.temperature(room.tInTenths));
+      equal(label + "humidity", decode(register[2]), D.format.percent(room.rhInPercent));
+      equal(label + "dew point", decode(register[3]), "Dew point " + D.format.temperature(room.dewPointInTenths));
     }
     var risk = /<p class="damp-risk"><b data-band="([^"]+)"><svg class="damp-glyph"[^>]*>([\s\S]*?)<\/svg>([^<]*)<\/b><span>([^<]*)<\/span><\/p>/.exec(body);
     ok(label + "has its risk", risk);
@@ -464,7 +489,7 @@ if (fs.existsSync(path.join(SITE, "damp/index.html"))) {
       equal(label + "band", risk[1], room.risk);
       equal(label + "band glyph", risk[2], GLYPHS[room.risk]);
       equal(label + "band word", risk[3], D.RISK_LABELS[room.risk]);
-      equal(label + "coldest wall", risk[4], "coldest wall " + D.format.wallTemperature(room));
+      equal(label + "coldest wall", decode(risk[4]), "coldest wall " + D.format.wallTemperature(room));
     }
     var verdict = /<p class="damp-verdict( is-open)?"><svg class="damp-glyph is-line"[^>]*>([\s\S]*?)<\/svg>([^<]*)<\/p>/.exec(body);
     ok(label + "has its verdict", verdict);
@@ -644,7 +669,7 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
       SHORT_AND_WIDE_BELOW_TENTHS: "Below " + D.constants.SHORT_AND_WIDE_BELOW_TENTHS / 10 + "°C outside"
     };
     html.replace(/<div id="own-([a-z0-9]+)" data-constant="([A-Z_]+)"><dt>([^<]*)<\/dt>/g, function (_, id, constant, figure) {
-      equal(relative + ": own choice " + id + " says what the engine does", figure, figures[constant]);
+      equal(relative + ": own choice " + id + " says what the engine does", decode(figure), figures[constant]);
     });
 
     // Mould needs 80% for weeks, not days: the standards judge it over a
@@ -693,6 +718,19 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
   ok("the calculator's whole range is −40 to 60°C",
     D.constants.MIN_TEMPERATURE === -40 && D.constants.MAX_TEMPERATURE === 60);
 }
+
+// ---- figures stay whole -------------------------------------------------
+// The engine's figures are held together above; this holds the pages' own
+// prose to the same rule, so no line on any damp page ends on "5.6" or
+// "g/" with the rest of the figure on the next. Structured data is left
+// plain: it is never laid out.
+
+["damp/index.html", "damp/checker/index.html", "damp/dew-point-calculator/index.html",
+  "damp/ideal-humidity/index.html"].forEach(function (relative) {
+  var visible = text(read(relative).replace(/^---\n[\s\S]*?\n---\n/, ""));
+  var loose = visible.match(/\d (?:g\b|hPa\b|J\/)|≈ |g\/m³/g);
+  ok(relative + ": every figure is held to its unit and every g/m³ to its m³", !loose, loose && loose.join(" · "));
+});
 
 // ---- launch day ----------------------------------------------------------
 // Until Ans Damp is on sale its pages are live but unannounced. App Review

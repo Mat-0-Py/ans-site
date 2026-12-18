@@ -47,8 +47,8 @@ og_image_alt: A free dew point and humidity calculator from Ans.
   <dl class="phys-results" id="results">
     <div><dt>Dew point</dt><dd id="out-td">10.7°C</dd></div>
     <div><dt>Relative humidity</dt><dd id="out-rh">55%</dd></div>
-    <div><dt>Absolute humidity</dt><dd id="out-ah">9.5 g/m³</dd></div>
-    <div><dt>Water vapour pressure</dt><dd id="out-e">12.9 hPa</dd></div>
+    <div><dt>Absolute humidity</dt><dd id="out-ah">9.5&nbsp;g/&#8288;m³</dd></div>
+    <div><dt>Water vapour pressure</dt><dd id="out-e">12.9&nbsp;hPa</dd></div>
   </dl>
 
   <div class="damp-surface">
@@ -75,7 +75,7 @@ og_image_alt: A free dew point and humidity calculator from Ans.
     <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>AH</mi><mo>=</mo><mfrac><mrow><mn>216.7</mn><mi>e</mi></mrow><mrow><mi>T</mi><mo>+</mo><mn>273.15</mn></mrow></mfrac></mrow></math>
     <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>RH</mi><mtext>surface</mtext></msub><mo>=</mo><mn>100</mn><mo>·</mo><mfrac><mi>e</mi><mrow><msub><mi>e</mi><mi>s</mi></msub><mo>(</mo><msub><mi>T</mi><mtext>surface</mtext></msub><mo>)</mo></mrow></mfrac></mrow></math>
   </div>
-  <ul class="formula-legend"><li><b>T</b> air temperature in °C · <b>RH</b> relative humidity in % · <b>e</b> vapour pressure in hPa · <b>e<sub>s</sub></b> saturation vapour pressure · <b>T<sub>d</sub></b> dew point · <b>AH</b> absolute humidity in g/m³</li></ul>
+  <ul class="formula-legend"><li><b>T</b> air temperature in °C · <b>RH</b> relative humidity in % · <b>e</b> vapour pressure in hPa · <b>e<sub>s</sub></b> saturation vapour pressure · <b>T<sub>d</sub></b> dew point · <b>AH</b> absolute humidity in g/&#8288;m³</li></ul>
 
   <section class="assumptions" aria-label="Assumptions">
     <h2>Assumptions</h2>
@@ -84,7 +84,7 @@ og_image_alt: A free dew point and humidity calculator from Ans.
       <li>Below 0°C the dew point is still over liquid water, as weather services and most sensors report humidity. The frost point, where frost forms, is a little warmer.</li>
       <li>Absolute humidity follows <a class="damp-cite" href="#src-idealgas">the ideal gas law</a> for water vapour: 216.7 is 100 × 1,000 ÷ 461.5, the gas constant of water vapour, so that a vapour pressure in hPa gives grams per cubic metre. Air pressure doesn't enter: the dew point depends only on the vapour's own pressure.</li>
       <li>80% is the mould line of <a class="damp-cite" href="#src-iso13788">BS EN ISO 13788</a> for a surface, as a monthly average, and the least humidity <a class="damp-cite" href="#src-ojanen2010">Ojanen et al. (2010)</a> found mould needs on wood and other sensitive materials. Watch, from 70%, is our own early warning.</li>
-      <li>Temperatures are shown to 0.1°C, humidity to 1% and absolute humidity to 0.1 g/m³, rounded half away from zero, the same rules as the Ans Damp app.</li>
+      <li>Temperatures are shown to 0.1°C, humidity to 1% and absolute humidity to 0.1&nbsp;g/&#8288;m³, rounded half away from zero, the same rules as the Ans Damp app.</li>
     </ul>
   </section>
 
@@ -123,7 +123,7 @@ og_image_alt: A free dew point and humidity calculator from Ans.
     <dl>
       <div id="src-bolton1980"><dt>Bolton (1980)</dt><dd>Bolton, D. (1980). The computation of equivalent potential temperature. <i>Monthly Weather Review</i> 108, 1046–1053. <a href="https://doi.org/10.1175/1520-0493(1980)108%3C1046:TCOEPT%3E2.0.CO;2">doi:10.1175/1520-0493(1980)108&lt;1046:TCOEPT&gt;2.0.CO;2</a><span class="damp-source-use">The saturation vapour pressure over water, its equation 10: e<sub>s</sub> = 6.112·exp(17.67T ÷ (T + 243.5)). The dew point is its exact inverse.</span></dd></div>
       <div id="src-murphykoop2005"><dt>Murphy and Koop (2005)</dt><dd>Murphy, D. M. and Koop, T. (2005). Review of the vapour pressures of ice and supercooled water for atmospheric applications. <i>Quarterly Journal of the Royal Meteorological Society</i> 131, 1539–1565. <a href="https://doi.org/10.1256/qj.04.94">doi:10.1256/qj.04.94</a><span class="damp-source-use">The reference formula for liquid water, down to well below freezing, that Bolton's formula is checked against.</span></dd></div>
-      <div id="src-idealgas"><dt>The ideal gas law</dt><dd>The ideal gas law for water vapour: AH = e ÷ (R<sub>v</sub>T), with R<sub>v</sub> = 461.5 J/(kg·K), the gas constant divided by the molar mass of water. Textbook physics; no paper is cited for it.<span class="damp-source-use">Absolute humidity. For e in hPa and AH in g/m³ it becomes 216.7·e ÷ (T + 273.15), with T in °C.</span></dd></div>
+      <div id="src-idealgas"><dt>The ideal gas law</dt><dd>The ideal gas law for water vapour: AH = e ÷ (R<sub>v</sub>T), with R<sub>v</sub> = 461.5&nbsp;J/&#8288;(kg·K), the gas constant divided by the molar mass of water. Textbook physics; no paper is cited for it.<span class="damp-source-use">Absolute humidity. For e in hPa and AH in g/&#8288;m³ it becomes 216.7·e ÷ (T + 273.15), with T in °C.</span></dd></div>
     </dl>
     <h3>Building standards</h3>
     <dl>

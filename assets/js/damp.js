@@ -166,6 +166,12 @@
   // ---- formatting (DAMP-SPEC.md §4) --------------------------------------
 
   var MINUS = "\u2212";
+  // A figure is held to its unit, and ≈ to its figure, by a no-break space,
+  // and g/m³ carries a word joiner after its slash, where a line could
+  // otherwise break: the app's iPad room page once ended a line on
+  // "10.1 g/". The app writes them the same way, so the checker's sentences
+  // and the app's are the same characters, not merely the same words.
+  var NBSP = "\u00A0", WORD_JOINER = "\u2060";
 
   function tenths(n) {
     var sign = n < 0 ? MINUS : "";
@@ -175,12 +181,12 @@
 
   function temperature(tenthsOfDegree) { return tenths(tenthsOfDegree) + "°C"; }
   function percent(p) { return p + "%"; }
-  function grams(tenthsOfGram) { return tenths(tenthsOfGram) + " g/m³"; }
-  function hectopascals(tenthsOfHPa) { return tenths(tenthsOfHPa) + " hPa"; }
+  function grams(tenthsOfGram) { return tenths(tenthsOfGram) + NBSP + "g/" + WORD_JOINER + "m³"; }
+  function hectopascals(tenthsOfHPa) { return tenths(tenthsOfHPa) + NBSP + "hPa"; }
   // Wall figures rest on an assumed factor, so they carry ≈; a condensing
   // wall reads ≈ 100% while the band keeps the true figure.
-  function wallTemperature(a) { return "≈ " + temperature(a.wallTemperatureTenths); }
-  function wallHumidity(a) { return "≈ " + percent(Math.min(a.wallHumidityPercent, 100)); }
+  function wallTemperature(a) { return "≈" + NBSP + temperature(a.wallTemperatureTenths); }
+  function wallHumidity(a) { return "≈" + NBSP + percent(Math.min(a.wallHumidityPercent, 100)); }
 
   // ---- what it says (DAMP-SPEC.md §7) ------------------------------------
 
