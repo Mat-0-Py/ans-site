@@ -23,14 +23,15 @@ graph_appstore_url: "https://apps.apple.com/app/id6800265847"
 # with the URL above, exactly as appstore_id tracks appstore_url.
 graph_appstore_id: "6800265847"
 
-# Ans Damp's App Store listing: the launch switch for /damp/, the checker's
-# note about the app and the homepage's Damp third. LEAVE BOTH BLANK, with
-# nothing after the colon, until the listing is live. Not "": Liquid treats
-# an empty string as true, so `damp_appstore_url: ""` would publish an App
-# Store button that goes nowhere. Blank is nil, and nil is what says "coming
-# soon". render-preview.py refuses "" for every switch so the preview cannot
-# hide the difference. On release day paste the geo-neutral URL and the bare
-# numeric id, as for the two apps above.
+# Ans Damp's App Store listing: the launch switch for /damp/ and for the
+# notes about the app on the checker and the humidity guide. LEAVE BOTH
+# BLANK, with nothing after the colon, until the listing is live. Not "":
+# Liquid treats an empty string as true, so `damp_appstore_url: ""` would
+# publish an App Store button that goes nowhere. Blank is nil, and nil is
+# what says "coming soon". render-preview.py refuses "" for every switch so
+# the preview cannot hide the difference. On release day paste the
+# geo-neutral URL and the bare numeric id, as for the two apps above, in
+# the launch commit described below.
 #
 # Name, accent and mark were decided by the owner on 17 December 2026: Ans
 # Damp ("Ans Damp: Mould & Humidity" on the App Store), Dew Blue, and the
@@ -39,6 +40,19 @@ graph_appstore_id: "6800265847"
 # assets/css/style.css, and the mark's device is every class="damp-device".
 damp_appstore_url:
 damp_appstore_id:
+
+# Until Ans Damp is on sale its pages are live but unannounced. App Review
+# opens /damp/, /privacy and /support from the listing, so those are up from
+# submission; the sitemap, the homepage, the family menu, the footer and
+# llms.txt leave the Damp pages out until launch day. This block is the
+# sitemap's half. The launch commit removes it, fills in the two switches
+# above and puts Damp on the homepage, in both menus and in llms.txt, all
+# at once: tests/damp.test.js fails if any of them moves without the others.
+defaults:
+  - scope:
+      path: "damp"
+    values:
+      sitemap: false
 
 # Flip to true the moment the macOS build is approved and on sale. Until
 # then the site says Ans is coming to Mac rather than offering it — the Mac
