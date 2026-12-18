@@ -694,5 +694,85 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
     D.constants.MIN_TEMPERATURE === -40 && D.constants.MAX_TEMPERATURE === 60);
 }
 
+// ---- launch day ----------------------------------------------------------
+// Until Ans Damp is on sale its pages are live but unannounced. App Review
+// opens /damp/, /privacy and /support from the listing, so those go up at
+// submission; the homepage, the family menu, the footer, the sitemap and
+// llms.txt leave the Damp pages out until launch day (owner, 17 December
+// 2026). One fact decides all five, and it is the App Store switch: blank
+// means not on sale. Filling in the switch without the launch commit fails
+// here, and so does the launch commit without the switch.
+
+{
+  var config = read("_config.yml");
+  var setting = function (key) {
+    var m = new RegExp("^" + key + ":[ \\t]*(.*)$", "m").exec(config);
+    return m ? m[1].replace(/(^|\s)#.*$/, "").trim() : null;
+  };
+  var unquote = function (v) { return v.replace(/^"(.*)"$|^'(.*)'$/, "$1$2"); };
+  var rawUrl = setting("damp_appstore_url"), rawId = setting("damp_appstore_id");
+  ok("_config.yml has both Damp switches", rawUrl !== null && rawId !== null);
+  [["damp_appstore_url", rawUrl], ["damp_appstore_id", rawId]].forEach(function (pair) {
+    ok(pair[0] + " is blank rather than \"\", which Liquid reads as true", !/^(""|'')$/.test(pair[1] || ""), pair[1]);
+  });
+  var url = unquote(rawUrl || ""), id = unquote(rawId || "");
+  var launched = url !== "";
+  ok("the Damp URL and id are filled in together", (url === "") === (id === ""),
+    "url " + JSON.stringify(url) + ", id " + JSON.stringify(id));
+  if (launched) {
+    var listing = /^https:\/\/apps\.apple\.com\/app\/(?:[a-z0-9-]+\/)?id(\d+)$/.exec(url);
+    ok("the Damp URL is the geo-neutral App Store link", listing, url);
+    ok("the Damp id is the number in that link", listing && listing[1] === id, id);
+  }
+
+  var when = launched ? "on sale, " : "before launch, ";
+  var agrees = function (what, listsDamp) {
+    ok(when + what + (launched ? " lists Damp" : " leaves Damp out"), listsDamp === launched,
+      listsDamp ? "lists Damp" : "leaves Damp out");
+  };
+  var nav = function (layout, cls) {
+    var m = new RegExp('<nav class="' + cls + '"[\\s\\S]*?</nav>').exec(layout);
+    return m ? m[0] : "";
+  };
+  var layout = read("_layouts/default.html");
+  var familyMenu = nav(layout, "site-nav family-nav"), footer = nav(layout, "footer-nav");
+  ok("the layout has its family menu and footer", familyMenu && footer);
+
+  agrees("the sitemap", !/^defaults:[\s\S]*?path:[ \t]*"?damp"?[ \t]*\n[ \t]*values:[ \t]*\n[ \t]*sitemap:[ \t]*false/m.test(config));
+  agrees("the homepage", /href="\/damp\//.test(read("index.html")));
+  agrees("the family menu", /href="\/damp\/"/.test(familyMenu));
+  agrees("the footer", /href="\/damp\/"/.test(footer));
+  agrees("llms.txt", /https:\/\/anscalc\.com\/damp\//.test(read("llms.txt")));
+
+  if (!launched) {
+    ok("before launch, the homepage does not name Ans Damp", !/Ans Damp/.test(read("index.html")));
+    // Support is the one exception: App Review opens it, and its damp
+    // answer points at the free checker, which is live from submission.
+    var linking = [];
+    var walk = function (dir) {
+      fs.readdirSync(path.join(SITE, dir)).forEach(function (name) {
+        var rel = dir ? dir + "/" + name : name;
+        if (fs.statSync(path.join(SITE, rel)).isDirectory()) {
+          if (!/^(\.|_(?!layouts$|includes$)|damp$|tests$|tools$|node_modules$)/.test(name)) walk(rel);
+        } else if (/\.(html|md|txt|xml|json)$/.test(name) && rel !== "support.md" &&
+            /(href="|\]\()(https:\/\/anscalc\.com)?\/damp\//.test(fs.readFileSync(path.join(SITE, rel), "utf8"))) {
+          linking.push(rel);
+        }
+      });
+    };
+    walk("");
+    ok("before launch, nothing outside /damp/ links to it but support", linking.length === 0, linking.join(", "));
+  }
+
+  // Twelve links side by side crushed the footer's brand column to a word a
+  // line, even at 1440px; stacked, the links get the whole width.
+  var footerLinks = (footer.match(/<a /g) || []).length;
+  if (footerLinks >= 12) {
+    var footerRule = /(?:^|\n)\.footer-inner \{([^}]*display:[ \t]*grid[^}]*)\}/.exec(read("assets/css/style.css"));
+    ok("with " + footerLinks + " footer links the brand sits above them",
+      footerRule && !/grid-template-columns/.test(footerRule[1]), footerRule && footerRule[1].trim());
+  }
+}
+
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
