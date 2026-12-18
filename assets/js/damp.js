@@ -52,6 +52,9 @@
 
   var DRYING_THRESHOLD_TENTHS = 10;   // 1.0 g/m³: the owner's DRYING_THRESHOLD
   var DAMP_AIR_FROM = 60;             // a room at or above this needs drying
+  // Below this outdoor temperature an "open" verdict adds the open-wide,
+  // not-on-the-latch line: roughly the heating season (DAMP-SPEC.md §7).
+  var SHORT_AND_WIDE_BELOW_TENTHS = 100;   // 10.0°C
 
   // The coldest wall, as a temperature factor f (fRsi). 0.75 is the UK
   // design minimum at junctions and corners (BRE IP1/06).
@@ -222,7 +225,7 @@
       lines.push("Warmed to " + temperature(a.tInTenths) + ", outside air would be about " +
         percent(a.afterAiringPercent) + " humid in here.");
     }
-    if (a.verdict === "open" && a.tOutTenths < 100) {
+    if (a.verdict === "open" && a.tOutTenths < SHORT_AND_WIDE_BELOW_TENTHS) {
       lines.push("In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
     }
     if (a.verdict.indexOf("keepClosed") === 0 && needsDrying(a)) {
@@ -342,7 +345,8 @@
       AH_FACTOR: AH_FACTOR, KELVIN: KELVIN,
       MIN_TEMPERATURE: MIN_TEMPERATURE, MAX_TEMPERATURE: MAX_TEMPERATURE,
       WATCH_FROM: WATCH_FROM, HIGH_FROM: HIGH_FROM, CONDENSATION_FROM: CONDENSATION_FROM,
-      DRYING_THRESHOLD_TENTHS: DRYING_THRESHOLD_TENTHS, DAMP_AIR_FROM: DAMP_AIR_FROM
+      DRYING_THRESHOLD_TENTHS: DRYING_THRESHOLD_TENTHS, DAMP_AIR_FROM: DAMP_AIR_FROM,
+      SHORT_AND_WIDE_BELOW_TENTHS: SHORT_AND_WIDE_BELOW_TENTHS
     },
     WALL_PRESETS: WALL_PRESETS,
     HEADLINES: HEADLINES,

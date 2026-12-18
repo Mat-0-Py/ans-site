@@ -491,6 +491,13 @@ og_image_alt: Ans Damp — open the window when it helps.
     line-height: 1.5;
   }
 
+  .damp-bands-note {
+    margin: 18px 0 0;
+    max-width: 70ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
   .damp-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -807,9 +814,10 @@ og_image_alt: Ans Damp — open the window when it helps.
     <ul class="damp-bands">
       <li><strong data-band="low"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/></svg>Low</strong><span>Below 70%</span><p>The wall is fine.</p></li>
       <li><strong data-band="watch"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3z"/></svg>Watch</strong><span>70 to 79%</span><p>An early warning. Keep an eye on it.</p></li>
-      <li><strong data-band="high"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/></svg>High</strong><span>80 to 99%</span><p>Mould can grow if it stays this damp for days.</p></li>
+      <li><strong data-band="high"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/></svg>High</strong><span>80 to 99%</span><p>Mould can grow if it stays this damp for weeks.</p></li>
       <li><strong data-band="condensation"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6C9.5 6.3 5.6 10.8 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.8-3.9-8.3-6.4-12z"/></svg>Condensing</strong><span>100%</span><p>The wall is below the dew point and water forms on it.</p></li>
     </ul>
+    <p class="damp-bands-note">80% is the line for mould in the building standard BS EN ISO 13788, as a monthly average, and where laboratory studies find it starting on wood. Watch is our own early warning. <a href="/damp/ideal-humidity/#sources">See the sources</a>.</p>
   </section>
 
   <section class="damp-section damp-wide damp-split" aria-labelledby="widgets-title">

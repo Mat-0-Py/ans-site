@@ -65,7 +65,7 @@ og_image_alt: A free dew point and humidity calculator from Ans.
     <h2 id="how-title">How it works</h2>
     <p><strong>ONE QUANTITY, THREE NAMES.</strong> Air at a given temperature can hold only so much water vapour, its saturation vapour pressure. Relative humidity is how much of that the air holds now. The dew point is the temperature at which what it holds now would be the most it could hold. So any two of temperature, relative humidity and dew point fix the third.</p>
     <p><strong>ABSOLUTE HUMIDITY.</strong> The grams of water in each cubic metre of air. Unlike relative humidity it doesn't change when the same air warms or cools, so it is the figure to compare between a warm room and the cold air outside.</p>
-    <p><strong>A COLDER SURFACE.</strong> Air touching a cold window or wall cools to that surface's temperature while keeping its water, so its relative humidity rises. At 80% or more for days, mould can grow; at 100% the surface is at the dew point and water condenses on it.</p>
+    <p><strong>A COLDER SURFACE.</strong> Air touching a cold window or wall cools to that surface's temperature while keeping its water, so its relative humidity rises. At 80% or more for weeks, mould can grow; at 100% the surface is at the dew point and water condenses on it.</p>
   </section>
 
   <div class="formula" role="group" aria-label="The formulas the calculator uses">
@@ -80,9 +80,10 @@ og_image_alt: A free dew point and humidity calculator from Ans.
   <section class="assumptions" aria-label="Assumptions">
     <h2>Assumptions</h2>
     <ul>
-      <li>Saturation vapour pressure is Bolton's (1980) Magnus formula over liquid water, accurate to about 0.1% between −30 and 35°C. The same coefficients run in every direction, so each answer is the exact inverse of the others.</li>
+      <li data-claim="accuracy">Saturation vapour pressure is the Magnus formula of <a class="damp-cite" href="#src-bolton1980">Bolton (1980)</a>, over liquid water. Against the reference formula of <a class="damp-cite" href="#src-murphykoop2005">Murphy and Koop (2005)</a> it is within 0.2% from −30 to 35°C, which moves a dew point by less than 0.03°C, and the dew point stays within 0.2°C of the reference across the calculator's whole range, −40 to 60°C. The same coefficients run in every direction, so each answer is the exact inverse of the others.</li>
       <li>Below 0°C the dew point is still over liquid water, as weather services and most sensors report humidity. The frost point, where frost forms, is a little warmer.</li>
-      <li>Absolute humidity treats water vapour as an ideal gas. Air pressure doesn't enter: the dew point depends only on the vapour's own pressure.</li>
+      <li>Absolute humidity follows <a class="damp-cite" href="#src-idealgas">the ideal gas law</a> for water vapour: 216.7 is 100 × 1,000 ÷ 461.5, the gas constant of water vapour, so that a vapour pressure in hPa gives grams per cubic metre. Air pressure doesn't enter: the dew point depends only on the vapour's own pressure.</li>
+      <li>80% is the mould line of <a class="damp-cite" href="#src-iso13788">BS EN ISO 13788</a> for a surface, as a monthly average, and the least humidity <a class="damp-cite" href="#src-ojanen2010">Ojanen et al. (2010)</a> found mould needs on wood and other sensitive materials. Watch, from 70%, is our own early warning.</li>
       <li>Temperatures are shown to 0.1°C, humidity to 1% and absolute humidity to 0.1 g/m³, rounded half away from zero, the same rules as the Ans Damp app.</li>
     </ul>
   </section>
@@ -100,7 +101,7 @@ og_image_alt: A free dew point and humidity calculator from Ans.
     <p>Glass is usually the coldest surface in a room. When it falls below the room's dew point, water from the air condenses on it. At 20°C and 55% humidity the dew point is 10.7°C, so any glass colder than that will mist up.</p>
 
     <h3>How humid is the air against a cold wall?</h3>
-    <p>Enter the room's temperature and humidity, then the wall's surface temperature, measured with an infrared thermometer. The calculator works out the humidity of the air touching the wall: mould can grow where that stays at 80% or more for days. The free window checker estimates the coldest wall for you.</p>
+    <p>Enter the room's temperature and humidity, then the wall's surface temperature, measured with an infrared thermometer. The calculator works out the humidity of the air touching the wall: mould can grow where that stays at 80% or more for weeks. The free window checker estimates the coldest wall for you.</p>
 
     <h3>Does it work below freezing?</h3>
     <p>Yes, down to −40°C. Below 0°C it gives the dew point over liquid water, which is how weather services and most sensors report humidity. The frost point, where frost forms on a surface, is a little warmer than the dew point.</p>
@@ -110,9 +111,35 @@ og_image_alt: A free dew point and humidity calculator from Ans.
     {"@type":"Question","name":"What is the dew point?","acceptedAnswer":{"@type":"Answer","text":"The dew point is the temperature the air would have to cool to before its water vapour starts to condense. It measures how much water the air holds, whatever its temperature: any surface colder than the dew point gets wet, which is how dew forms on grass and condensation forms on windows."}},
     {"@type":"Question","name":"What is the difference between relative and absolute humidity?","acceptedAnswer":{"@type":"Answer","text":"Relative humidity compares the water in the air with the most it could hold at its temperature, so the same air reads differently as it warms or cools. Absolute humidity is the water itself, in grams per cubic metre, so it can be compared between a warm room and the cold air outside. That comparison is what decides whether opening a window will dry a room."}},
     {"@type":"Question","name":"Why do my windows get condensation?","acceptedAnswer":{"@type":"Answer","text":"Glass is usually the coldest surface in a room. When it falls below the room's dew point, water from the air condenses on it. At 20°C and 55% humidity the dew point is 10.7°C, so any glass colder than that will mist up."}},
-    {"@type":"Question","name":"How humid is the air against a cold wall?","acceptedAnswer":{"@type":"Answer","text":"Enter the room's temperature and humidity, then the wall's surface temperature, measured with an infrared thermometer. The calculator works out the humidity of the air touching the wall: mould can grow where that stays at 80% or more for days. The free window checker estimates the coldest wall for you."}},
+    {"@type":"Question","name":"How humid is the air against a cold wall?","acceptedAnswer":{"@type":"Answer","text":"Enter the room's temperature and humidity, then the wall's surface temperature, measured with an infrared thermometer. The calculator works out the humidity of the air touching the wall: mould can grow where that stays at 80% or more for weeks. The free window checker estimates the coldest wall for you."}},
     {"@type":"Question","name":"Does it work below freezing?","acceptedAnswer":{"@type":"Answer","text":"Yes, down to −40°C. Below 0°C it gives the dew point over liquid water, which is how weather services and most sensors report humidity. The frost point, where frost forms on a surface, is a little warmer than the dew point."}}
   ]}</script>
+
+  <section class="damp-sources" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <p>Every formula and threshold the calculator uses rests on one of these, or is listed after them as our own choice. The Ans Damp app cites the same work. Links checked on 18 December 2026.</p>
+    <!-- damp-sources: bolton1980 murphykoop2005 idealgas iso13788 ojanen2010 own:watch70 -->
+    <h3>The physics</h3>
+    <dl>
+      <div id="src-bolton1980"><dt>Bolton (1980)</dt><dd>Bolton, D. (1980). The computation of equivalent potential temperature. <i>Monthly Weather Review</i> 108, 1046–1053. <a href="https://doi.org/10.1175/1520-0493(1980)108%3C1046:TCOEPT%3E2.0.CO;2">doi:10.1175/1520-0493(1980)108&lt;1046:TCOEPT&gt;2.0.CO;2</a><span class="damp-source-use">The saturation vapour pressure over water, its equation 10: e<sub>s</sub> = 6.112·exp(17.67T ÷ (T + 243.5)). The dew point is its exact inverse.</span></dd></div>
+      <div id="src-murphykoop2005"><dt>Murphy and Koop (2005)</dt><dd>Murphy, D. M. and Koop, T. (2005). Review of the vapour pressures of ice and supercooled water for atmospheric applications. <i>Quarterly Journal of the Royal Meteorological Society</i> 131, 1539–1565. <a href="https://doi.org/10.1256/qj.04.94">doi:10.1256/qj.04.94</a><span class="damp-source-use">The reference formula for liquid water, down to well below freezing, that Bolton's formula is checked against.</span></dd></div>
+      <div id="src-idealgas"><dt>The ideal gas law</dt><dd>The ideal gas law for water vapour: AH = e ÷ (R<sub>v</sub>T), with R<sub>v</sub> = 461.5 J/(kg·K), the gas constant divided by the molar mass of water. Textbook physics; no paper is cited for it.<span class="damp-source-use">Absolute humidity. For e in hPa and AH in g/m³ it becomes 216.7·e ÷ (T + 273.15), with T in °C.</span></dd></div>
+    </dl>
+    <h3>Building standards</h3>
+    <dl>
+      <div id="src-iso13788"><dt>BS EN ISO 13788</dt><dd>ISO 13788:2012, published in the UK as BS EN ISO 13788. <i>Hygrothermal performance of building components and building elements — Internal surface temperature to avoid critical surface humidity and interstitial condensation — Calculation methods.</i> Reviewed and confirmed by ISO in 2023. <a href="https://www.iso.org/standard/51615.html">iso.org</a><span class="damp-source-use">The temperature factor f = (T<sub>wall</sub> − T<sub>out</sub>) ÷ (T<sub>in</sub> − T<sub>out</sub>) that places the coldest wall, and 80% humidity at a surface, as a monthly mean, as the line for mould growth.</span></dd></div>
+    </dl>
+    <h3>Mould research</h3>
+    <dl>
+      <div id="src-ojanen2010"><dt>Ojanen et al. (2010)</dt><dd>Ojanen, T., Viitanen, H., Peuhkuri, R., Lähdesmäki, K., Vinha, J. and Salminen, K. (2010). Mold growth modeling of building structures using sensitivity classes of materials. <i>Proceedings of Buildings XI</i>, ASHRAE. <a href="https://web.ornl.gov/sci/buildings/conf-archive/2010%20B11%20papers/104_Ojanen.pdf">web.ornl.gov</a><span class="damp-source-use">The Finnish mould model extended to other building materials: mould needs at least 80% on wood and other sensitive materials, and 85% on more resistant ones.</span></dd></div>
+    </dl>
+    <h3>Our own choices</h3>
+    <p class="damp-sources-own">These change the advice and come from no standard, so they are ours.</p>
+    <dl>
+      <div id="own-watch70" data-constant="WATCH_FROM"><dt>70% at the wall</dt><dd>Where Watch begins: an early warning, ten points below the 80% line.</dd></div>
+    </dl>
+    <!-- /damp-sources -->
+  </section>
 
   <p class="science-related">Related: <a href="/damp/checker/">Should I open the window? Damp and mould checker</a> · <a href="/damp/ideal-humidity/">What humidity should your home be?</a> · <a href="/damp/">Ans Damp, the app</a> · <a href="/convert/celsius-to-fahrenheit/">Celsius to Fahrenheit</a> · <a href="/science/ideal-gas/">Ideal gas law calculator</a></p>
   <ul class="tool-ownership" aria-label="Promise"><li><strong>Free</strong></li><li>No ads</li><li>No tracking</li><li>No account</li><li>Works offline once loaded</li></ul>
