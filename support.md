@@ -52,7 +52,7 @@ Group container and sends nothing. See [Privacy](/privacy).
 
 **Is there a subscription?** No. Ans and Ans Graph are separate products;
 each is bought once and owned. Ans Damp is free to try for 7 days, then a
-one-off £1.99 unlocks its advice for good.
+one-off £3.99 unlocks its advice for good.
 
 **Does Ans Damp work offline?** Your rooms' readings do, and so does advice
 from outdoor figures you type in. Fetching the weather outside needs a

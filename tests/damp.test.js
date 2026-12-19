@@ -719,6 +719,39 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
     D.constants.MIN_TEMPERATURE === -40 && D.constants.MAX_TEMPERATURE === 60);
 }
 
+// ---- the price -----------------------------------------------------------
+// Ans Damp is free to try for 7 days, then one price, once: £3.99 since the
+// owner's decision of 19 December 2026 (it was £1.99). Every place the site
+// names it must name this one, so a price change that misses a page fails
+// here. The /damp/ share card prints it too, and no test can read an image:
+// redraw assets/images/damp-social-card.png whenever this changes.
+
+{
+  var DAMP_PRICE = "£3.99";
+  var priced = [];
+  ["damp/index.html", "damp/checker/index.html", "damp/dew-point-calculator/index.html",
+    "damp/ideal-humidity/index.html"].forEach(function (relative) { priced.push([relative, read(relative)]); });
+  var privacySection = /\n## Ans Damp\n[\s\S]*?(?=\n## )/.exec(read("privacy.md"));
+  ok("privacy has an Ans Damp section", privacySection);
+  priced.push(["privacy.md, Ans Damp", privacySection ? privacySection[0] : ""]);
+  read("support.md").replace(/\s+/g, " ").split(/(?<=[.?!]) /).forEach(function (sentence) {
+    if (/Ans Damp/.test(sentence)) { priced.push(["support.md", sentence]); }
+  });
+  var homeDamp = /<article class="family-member family-damp">[\s\S]*?<\/article>/.exec(read("index.html"));
+  if (homeDamp) { priced.push(["the homepage's Damp third", homeDamp[0]]); }
+  read("llms.txt").split("\n").forEach(function (line) {
+    if (/Ans Damp|anscalc\.com\/damp\//.test(line)) { priced.push(["llms.txt", line]); }
+  });
+  var named = 0;
+  priced.forEach(function (place) {
+    (place[1].match(/£\d+(?:\.\d+)?/g) || []).forEach(function (price) {
+      named++;
+      equal(place[0] + " names Ans Damp's price", price, DAMP_PRICE);
+    });
+  });
+  ok("the app's page, privacy and support all name the price", named >= 9, named);
+}
+
 // ---- figures stay whole -------------------------------------------------
 // The engine's figures are held together above; this holds the pages' own
 // prose to the same rule, so no line on any damp page ends on "5.6" or

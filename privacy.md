@@ -91,7 +91,7 @@ nothing anywhere.
 
 ## Ans Damp
 
-Ans Damp is a separate app: free to try for 7 days, then a one-off £1.99
+Ans Damp is a separate app: free to try for 7 days, then a one-off £3.99
 unlock, with no subscription. It has no accounts, advertising, tracking,
 analytics SDK or third-party code, and Ans receives nothing from it.
 
