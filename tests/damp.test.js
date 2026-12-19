@@ -765,6 +765,95 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
   ok(relative + ": every figure is held to its unit and every g/m³ to its m³", !loose, loose && loose.join(" · "));
 });
 
+// ---- the mark --------------------------------------------------------------
+// Ans Damp's mark is the owner's choice of 19 December 2026: the family
+// wordmark over a house in outline with one drop inside it. Its geometry is
+// the app's (DampMarkGeometry in DampShared, and the brand addendum's "The
+// mark"): the house's centre line and wall, the drop's tip, centre and
+// radius. They are rebuilt here the way the app builds them, so every Damp
+// mark the site draws is checked against the numbers rather than against a
+// copy of itself, and a hand-edit to one page fails.
+
+{
+  var HOUSE_LINE = [[200, 340], [200, 285], [240, 250], [280, 285], [280, 340]];
+  var WALL = 9, DROP_TIP = [240, 286], DROP_CENTRE = [240, 317], DROP_RADIUS = 13;
+  // A convex polygon's edges moved outward by `distance` (inward when
+  // negative), each corner where its two moved edges meet: a mitre.
+  var offset = function (polygon, distance) {
+    var n = polygon.length, cx = 0, cy = 0;
+    polygon.forEach(function (p) { cx += p[0] / n; cy += p[1] / n; });
+    var edges = polygon.map(function (a, i) {
+      var b = polygon[(i + 1) % n], length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      var nx = (b[1] - a[1]) / length, ny = -(b[0] - a[0]) / length;
+      if (nx * ((a[0] + b[0]) / 2 - cx) + ny * ((a[1] + b[1]) / 2 - cy) < 0) { nx = -nx; ny = -ny; }
+      return { x: a[0] + nx * distance, y: a[1] + ny * distance, nx: nx, ny: ny };
+    });
+    return polygon.map(function (_, i) {
+      var p = edges[(i + n - 1) % n], q = edges[i];
+      var c1 = p.nx * p.x + p.ny * p.y, c2 = q.nx * q.x + q.ny * q.y;
+      var det = p.nx * q.ny - q.nx * p.ny;
+      return [(c1 * q.ny - c2 * p.ny) / det, (p.nx * c2 - q.nx * c1) / det];
+    });
+  };
+  var num = function (v) { return (Math.round(v * 1000) / 1000).toFixed(3).replace(/\.?0+$/, ""); };
+  var ring = function (points) {
+    return "M" + points.map(function (p) { return num(p[0]) + " " + num(p[1]); }).join(" L") + " Z";
+  };
+  var house = ring(offset(HOUSE_LINE, WALL / 2)) + " " + ring(offset(HOUSE_LINE, -WALL / 2));
+  // The drop's sides run from its tip, tangent to its circle; the arc goes
+  // the long way round, through the foot.
+  var reach = Math.hypot(DROP_TIP[0] - DROP_CENTRE[0], DROP_TIP[1] - DROP_CENTRE[1]);
+  var spread = Math.acos(DROP_RADIUS / reach);
+  var towardTip = Math.atan2(DROP_TIP[1] - DROP_CENTRE[1], DROP_TIP[0] - DROP_CENTRE[0]);
+  var tangent = function (angle) {
+    return num(DROP_CENTRE[0] + DROP_RADIUS * Math.cos(angle)) + " " + num(DROP_CENTRE[1] + DROP_RADIUS * Math.sin(angle));
+  };
+  var drop = "M" + num(DROP_TIP[0]) + " " + num(DROP_TIP[1]) + " L" + tangent(towardTip - spread) +
+    " A" + DROP_RADIUS + " " + DROP_RADIUS + " 0 1 0 " + tangent(towardTip + spread) + " Z";
+  var device = '<g class="damp-device"><path fill-rule="evenodd" d="' + house + '" /><path class="damp-drop" d="' + drop + '" /></g>';
+
+  equal("the house is the app's, outside then inside", house,
+    "M195.5 344.5 L195.5 282.958 L240 244.021 L284.5 282.958 L284.5 344.5 Z M204.5 335.5 L204.5 287.042 L240 255.979 L275.5 287.042 L275.5 335.5 Z");
+  equal("the drop is the app's", drop, "M240 286 L228.198 311.548 A13 13 0 1 0 251.802 311.548 Z");
+
+  // The wordmark is the family's, letter for letter: the calculator's.
+  var wordmark = /<div class="product-lockup"[\s\S]*?<path fill="currentColor" fill-rule="evenodd" d="([^"]+)"/.exec(read("calculator/index.html"));
+  ok("the calculator's page draws the family wordmark", wordmark);
+
+  var marks = [], pages = [];
+  var walkMarks = function (dir) {
+    fs.readdirSync(path.join(SITE, dir)).forEach(function (name) {
+      var rel = dir ? dir + "/" + name : name;
+      if (fs.statSync(path.join(SITE, rel)).isDirectory()) {
+        if (!/^(\.|_(?!layouts$|includes$)|tests$|tools$|node_modules$)/.test(name)) walkMarks(rel);
+      } else if (/\.html$/.test(name)) {
+        var html = fs.readFileSync(path.join(SITE, rel), "utf8");
+        pages.push([rel, html]);
+        (html.match(/<svg[^>]*>(?:(?!<\/svg>)[\s\S])*?class="damp-device"[\s\S]*?<\/svg>/g) || [])
+          .forEach(function (svg) { marks.push([rel, svg]); });
+      }
+    });
+  };
+  walkMarks("");
+  ["damp/index.html", "damp/checker/index.html", "damp/ideal-humidity/index.html"].forEach(function (relative) {
+    ok(relative + " draws the Damp mark", marks.some(function (m) { return m[0] === relative; }));
+  });
+  var homeDampThird = /<article class="family-member family-damp">[\s\S]*?<\/article>/.exec(read("index.html"));
+  if (homeDampThird) {
+    ok("the homepage's Damp third draws the Damp mark", homeDampThird[0].indexOf(device) >= 0);
+  }
+  marks.forEach(function (m) {
+    var devices = m[1].match(/<g class="damp-device">[\s\S]*?<\/g>/g) || [];
+    ok(m[0] + ": one house and drop in the mark", devices.length === 1, devices.length);
+    equal(m[0] + ": the house and drop are the app's", devices[0], device);
+    ok(m[0] + ": over the family wordmark", wordmark && m[1].indexOf('d="' + wordmark[1] + '"') >= 0);
+    ok(m[0] + ": in the 480 × 360 master's space", /<svg viewBox="0 0 480 360"/.test(m[1]));
+  });
+  var stale = pages.filter(function (page) { return /M228 266\.5 Q240 266\.5/.test(page[1]); });
+  ok("no page still draws the old mark's hanging drop", stale.length === 0,
+    stale.map(function (page) { return page[0]; }).join(", "));
+}
+
 // ---- launch day ----------------------------------------------------------
 // Until Ans Damp is on sale its pages are live but unannounced. App Review
 // opens /damp/, /privacy and /support from the listing, so those go up at

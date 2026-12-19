@@ -33,11 +33,14 @@ graph_appstore_id: "6800265847"
 # geo-neutral URL and the bare numeric id, as for the two apps above, in
 # the launch commit described below.
 #
-# Name, accent and mark were decided by the owner on 17 December 2026: Ans
-# Damp ("Ans Damp: Mould & Humidity" on the App Store), Dew Blue, and the
-# equals' upper bar with one drop hanging from it. Where they live: the name
-# is the literal text "Ans Damp", the accent is --damp and --damp-ink in
-# assets/css/style.css, and the mark's device is every class="damp-device".
+# Name and accent were decided by the owner on 17 December 2026: Ans Damp
+# ("Ans Damp: Mould & Humidity" on the App Store) and Dew Blue. The mark is
+# the owner's choice of 19 December 2026: the family wordmark over a house in
+# outline with one drop inside it, replacing the equals' bar with a drop
+# hanging from it. Where they live: the name is the literal text "Ans Damp",
+# the accent is --damp and --damp-ink in assets/css/style.css, and the mark's
+# house and drop are every class="damp-device", which tests/damp.test.js
+# checks against the app's geometry.
 damp_appstore_url:
 damp_appstore_id:
 

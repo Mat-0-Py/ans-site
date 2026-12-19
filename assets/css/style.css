@@ -546,8 +546,8 @@ a.button-secondary:hover {
 .tool-card-damp:hover { border-color: var(--damp); }
 .tool-card-damp .tool-card-ind { color: var(--damp-ink); }
 
-/* The device under the wordmark in Ans Damp's mark, here because the
-   homepage draws it too. A class rather than fill="var(--damp)", which not
+/* The house and drop under the wordmark in Ans Damp's mark, here because
+   the homepage draws them too. A class rather than fill="var(--damp)", which not
    every browser resolves in an SVG attribute. Everything else Damp draws is
    in damp.css, which only its own pages load. */
 .damp-device { fill: var(--damp); }
