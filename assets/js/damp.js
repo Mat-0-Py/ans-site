@@ -216,7 +216,7 @@
         }
         return "Outside air holds " + out + " of water, this room " + inside + ". Airing swaps damp air for drier air.";
       case "notNeeded":
-        return "The air in here is " + percent(a.rhInPercent) + " and your coldest wall is fine, so airing would mostly let heat out.";
+        return "The air in here is " + percent(a.rhInPercent) + " and your coldest wall should be fine, so airing would mostly let heat out.";
       case "keepClosed.outdoorWetter":
         return "Outside air holds " + out + " of water, more than the " + inside + " in here. Opening up would add moisture.";
       default:
@@ -240,12 +240,20 @@
     return lines;
   }
 
+  // The wall is worked out, never measured, so its sentences hedge, as the
+  // app's do (DampExplanation.wallLine; owner, 20 December 2026). A wall
+  // reads 100% when its humidity rounds there, which can leave its figure
+  // level with the dew point's or a tenth above it, so it is "below" the dew
+  // point only when its figure is lower, and "right at" it otherwise, again
+  // as the app says it.
   function wallWhy(a) {
-    var start = "Your coldest wall is about " + temperature(a.wallTemperatureTenths);
-    var air = ", where the air is " + percent(a.wallHumidityPercent) + " humid. ";
+    var start = "Your coldest wall is probably around " + temperature(a.wallTemperatureTenths);
+    var air = ", so the air right against it is about " + percent(a.wallHumidityPercent) + " humid. ";
+    var relation = a.wallTemperatureTenths < a.dewPointInTenths ? "below" : "right at";
     switch (a.risk) {
       case "condensation":
-        return start + ", below this room's dew point of " + temperature(a.dewPointInTenths) + ". Water will condense on it.";
+        return start + ", " + relation + " this room's dew point of " + temperature(a.dewPointInTenths) +
+          ". Water is likely to condense on it.";
       case "high":
         return start + air + "Mould can grow if it stays above " + HIGH_FROM + "%.";
       case "watch":
@@ -309,11 +317,14 @@
   }
 
   // What the dew point page says about a surface, in the app's own words for
-  // its bands. `s` is atSurface(); temperatures in tenths.
+  // its bands. `s` is atSurface(); temperatures in tenths. The surface is
+  // typed, not estimated, so the words are plain; but, as on the wall, a
+  // surface typed at the dew point is "right at" it, never below it.
   function surfaceWhy(surfaceTenths, s, dewPointTenths) {
     var at = temperature(surfaceTenths);
     if (s.risk === "condensation") {
-      return "A surface at " + at + " is below the dew point of " + temperature(dewPointTenths) +
+      var relation = surfaceTenths < dewPointTenths ? "below" : "right at";
+      return "A surface at " + at + " is " + relation + " the dew point of " + temperature(dewPointTenths) +
         ", so water condenses on it.";
     }
     var line = "Against a surface at " + at + ", this air is " + percent(s.percent) + " humid. ";
