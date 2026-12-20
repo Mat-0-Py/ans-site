@@ -216,7 +216,8 @@
         }
         return "Outside air holds " + out + " of water, this room " + inside + ". Airing swaps damp air for drier air.";
       case "notNeeded":
-        return "The air in here is " + percent(a.rhInPercent) + " and your coldest wall should be fine, so airing would mostly let heat out.";
+        return "The air in here is " + percent(a.rhInPercent) +
+          " and your coldest wall should be fine. Airing would make the room drier, but it would also let heat out.";
       case "keepClosed.outdoorWetter":
         return "Outside air holds " + out + " of water, more than the " + inside + " in here. Opening up would add moisture.";
       default:
