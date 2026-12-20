@@ -222,6 +222,21 @@ function read(relative) {
   return fs.readFileSync(path.join(SITE, relative), "utf8");
 }
 
+// Every page under /damp/, found rather than listed, so a new damp page is
+// held to the price and figure rules below the day it is written.
+var DAMP_PAGES = (function () {
+  var pages = [];
+  var walk = function (dir) {
+    fs.readdirSync(path.join(SITE, dir)).sort().forEach(function (name) {
+      var rel = dir + "/" + name;
+      if (fs.statSync(path.join(SITE, rel)).isDirectory()) { walk(rel); }
+      else if (name === "index.html") { pages.push(rel); }
+    });
+  };
+  walk("damp");
+  return pages;
+})();
+
 // The entities the damp pages write, as the characters a reader gets. The
 // no-break space and the word joiner hold a figure together (see the
 // formatting tests), so they are compared like any other character, never
@@ -729,8 +744,7 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
 {
   var DAMP_PRICE = "£3.99";
   var priced = [];
-  ["damp/index.html", "damp/checker/index.html", "damp/dew-point-calculator/index.html",
-    "damp/ideal-humidity/index.html"].forEach(function (relative) { priced.push([relative, read(relative)]); });
+  DAMP_PAGES.forEach(function (relative) { priced.push([relative, read(relative)]); });
   var privacySection = /\n## Ans Damp\n[\s\S]*?(?=\n## )/.exec(read("privacy.md"));
   ok("privacy has an Ans Damp section", privacySection);
   priced.push(["privacy.md, Ans Damp", privacySection ? privacySection[0] : ""]);
@@ -752,14 +766,65 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
   ok("the app's page, privacy and support all name the price", named >= 9, named);
 }
 
+// ---- what stays free ----------------------------------------------------
+// The owner's decision of 19 December 2026: Check is free for ever, and the
+// home (every room, HomeKit and Shortcuts readings, History and the
+// widgets' advice) waits on the trial or the unlock. Until 20 December the
+// site said a room's readings stayed free after the trial and that the app
+// kept no history; nothing may say either again.
+
+{
+  var places = DAMP_PAGES.map(function (relative) { return [relative, read(relative)]; })
+    .concat([["privacy.md", read("privacy.md")], ["support.md", read("support.md")], ["llms.txt", read("llms.txt")]]);
+  var homeThird = /<article class="family-member family-damp">[\s\S]*?<\/article>/.exec(read("index.html"));
+  if (homeThird) { places.push(["the homepage's Damp third", homeThird[0]]); }
+  places.forEach(function (place) {
+    var claim = /readings? (?:stays? |are |is )?free|keeps no history|has no charts/i.exec(plain(text(place[1])));
+    ok(place[0] + " leaves only Check free after the trial", !claim, claim && claim[0]);
+  });
+  ok("the app's page says Check stays free", /Check stays free/.test(text(read("damp/index.html"))));
+  ok("privacy says what History keeps", /30 days of each room's mould risk/.test(read("privacy.md").replace(/\s+/g, " ")));
+}
+
+// ---- the HomePod guide --------------------------------------------------
+// /damp/homepod/ is the app's own HomePod guide (ShortcutsGuideView), in the
+// same order and words, with room to explain. The two links it shares with
+// the app are the app's (DampLinks.homePodShortcut and DampLinks.updateHomePod,
+// 20 December 2026): change one there and change it here.
+
+{
+  var homepod = read("damp/homepod/index.html");
+  faqMatchesThePage("HomePod guide", homepod);
+  ok("the HomePod guide hands over the app's shortcut",
+    homepod.indexOf('href="https://www.icloud.com/shortcuts/71a354b482dd420b96e0e39bb2794d95"') >= 0);
+  ok("and sends people to Apple's own update steps",
+    homepod.indexOf('href="https://support.apple.com/105005"') >= 0);
+  var rungs = homepod.match(/<span class="example-rung-label">Step \d+<\/span>/g) || [];
+  equal("the guide has the app's five steps", rungs.length, 5);
+  var shortVersion = /<ol class="damp-short-steps">([\s\S]*?)<\/ol>/.exec(homepod);
+  equal("and the short version has one line for each", shortVersion ? (shortVersion[1].match(/<li>/g) || []).length : 0, 5);
+  // The picture's size attributes are its real size, so the page never
+  // jumps when it arrives, and it is described for anyone who can't see it.
+  var shot = /<img src="\/(assets\/images\/screenshots\/damp-homepod-shortcut\.png)" width="(\d+)" height="(\d+)"[^>]*\balt="([^"]{40,})"/.exec(homepod);
+  ok("the guide shows the finished shortcut, described", shot);
+  if (shot) {
+    var png = fs.readFileSync(path.join(SITE, shot[1]));
+    equal("the picture's width is its own", png.readUInt32BE(16), +shot[2]);
+    equal("the picture's height is its own", png.readUInt32BE(20), +shot[3]);
+  }
+  var card = /^og_image: \/(.+)$/m.exec(homepod);
+  ok("the guide has its own share image", card && /homepod/.test(card[1]) && fs.existsSync(path.join(SITE, card[1])), card && card[1]);
+  ok("the app's page points to the guide", /href="\/damp\/homepod\/"/.test(read("damp/index.html")));
+  ok("support points to the guide", /\]\(\/damp\/homepod\/\)/.test(read("support.md")));
+}
+
 // ---- figures stay whole -------------------------------------------------
 // The engine's figures are held together above; this holds the pages' own
 // prose to the same rule, so no line on any damp page ends on "5.6" or
 // "g/" with the rest of the figure on the next. Structured data is left
 // plain: it is never laid out.
 
-["damp/index.html", "damp/checker/index.html", "damp/dew-point-calculator/index.html",
-  "damp/ideal-humidity/index.html"].forEach(function (relative) {
+DAMP_PAGES.forEach(function (relative) {
   var visible = text(read(relative).replace(/^---\n[\s\S]*?\n---\n/, ""));
   var loose = visible.match(/\d (?:g\b|hPa\b|J\/)|≈ |g\/m³/g);
   ok(relative + ": every figure is held to its unit and every g/m³ to its m³", !loose, loose && loose.join(" · "));
