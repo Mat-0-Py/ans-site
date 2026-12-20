@@ -135,17 +135,17 @@ equal("rain-soaked air still dries the room", D.verdictWhy(evening),
 equal("open, after airing and short and wide", D.verdictDetails(evening).join(" | "),
   "Warmed to 20.0°C, outside air would be about 34% humid in here. | In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
 equal("watch, explained", D.wallWhy(evening),
-  "Your coldest wall is about 16.3°C, where the air is 70% humid. Mould needs about 80%, so keep an eye on it.");
+  "Your coldest wall is probably around 16.3°C, so the air right against it is about 70% humid. Mould needs about 80%, so keep an eye on it.");
 
 var damp = D.assess(21, 70, 10, 40, 0.75);
 equal("open", D.verdictWhy(damp),
   asTheAppWrites("Outside air holds 3.8 g/m³ of water, this room 12.8 g/m³. Airing swaps damp air for drier air."));
 equal("not cold enough for short-and-wide", D.verdictDetails(damp).length, 1);
 equal("high, explained", D.wallWhy(damp),
-  "Your coldest wall is about 18.3°C, where the air is 83% humid. Mould can grow if it stays above 80%.");
+  "Your coldest wall is probably around 18.3°C, so the air right against it is about 83% humid. Mould can grow if it stays above 80%.");
 
 equal("not needed", D.verdictWhy(D.assess(20, 45, 10, 40, 0.75)),
-  "The air in here is 45% and your coldest wall is fine, so airing would mostly let heat out.");
+  "The air in here is 45% and your coldest wall should be fine, so airing would mostly let heat out.");
 equal("outdoor wetter", D.verdictWhy(D.assess(22, 60, 25, 70, 0.75)),
   asTheAppWrites("Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture."));
 equal("outdoor wetter and the room needs drying: say what to do instead",
@@ -154,9 +154,44 @@ equal("outdoor wetter and the room needs drying: say what to do instead",
 equal("little difference", D.verdictWhy(D.assess(20, 52, 12, 78, 0.75)),
   asTheAppWrites("Outside air holds about as much water as this room (8.3 g/m³ against 9.0 g/m³), so airing won't dry it much."));
 equal("condensation, explained", D.wallWhy(condensing),
-  "Your coldest wall is about 11.6°C, below this room's dew point of 13.5°C. Water will condense on it.");
+  "Your coldest wall is probably around 11.6°C, below this room's dew point of 13.5°C. Water is likely to condense on it.");
 equal("low, explained", D.wallWhy(D.assess(20, 45, 10, 40, 0.75)),
-  "Your coldest wall is about 17.5°C, where the air is 53% humid. Mould needs about 80%.");
+  "Your coldest wall is probably around 17.5°C, so the air right against it is about 53% humid. Mould needs about 80%.");
+
+// The wall is estimated, so the sentences hedge, as the app's do (owner,
+// 20 December 2026), and a condensing wall is "below" the dew point only
+// when its figure is lower: it reads 100% when its humidity rounds there,
+// which can leave the two figures level, or the wall's a tenth higher.
+// Until 20 December the checker said "8.8°C, below this room's dew point of
+// 8.7°C", and the dew point page "A surface at 10.7°C is below the dew point
+// of 10.7°C" to anyone who typed in the dew point it had just given them.
+var levelWall = D.assess(15, 67, -9.5, 80, 0.75);
+equal("a wall level with the dew point condenses", levelWall.risk, "condensation");
+equal("and is right at it", D.wallWhy(levelWall),
+  "Your coldest wall is probably around 8.9°C, right at this room's dew point of 8.9°C. Water is likely to condense on it.");
+(function () {
+  var checked = 0, wrong = [];
+  for (var tIn = 10; tIn <= 25; tIn += 0.5) {
+    for (var rhIn = 50; rhIn <= 100; rhIn += 1) {
+      for (var tOut = -15; tOut <= 15; tOut += 0.5) {
+        var a = D.assess(tIn, rhIn, tOut, 80, 0.75);
+        if (a.risk !== "condensation") { continue; }
+        checked++;
+        var below = a.wallTemperatureTenths < a.dewPointInTenths;
+        var says = D.wallWhy(a).indexOf(below ? ", below this room's dew point" : ", right at this room's dew point") >= 0;
+        if (!says && wrong.length < 3) { wrong.push([tIn, rhIn, tOut, D.wallWhy(a)]); }
+      }
+    }
+  }
+  ok("every condensing wall's sentence agrees with its own figures (" + checked + " rooms)",
+    checked > 1000 && wrong.length === 0, JSON.stringify(wrong));
+})();
+var dewAir = D.solveAir(20, 55, null);
+equal("a surface typed at the dew point is right at it",
+  D.surfaceWhy(dewAir.dewPointTenths, D.atSurface(dewAir, dewAir.dewPointTenths / 10), dewAir.dewPointTenths),
+  "A surface at 10.7°C is right at the dew point of 10.7°C, so water condenses on it.");
+equal("and one colder is below it", D.surfaceWhy(100, D.atSurface(dewAir, 10), dewAir.dewPointTenths),
+  "A surface at 10.0°C is below the dew point of 10.7°C, so water condenses on it.");
 
 equal("headline", D.HEADLINES[evening.verdict], "Open a window");
 equal("risk label", D.RISK_LABELS[condensing.risk], "Condensing");
