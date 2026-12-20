@@ -51,16 +51,21 @@ graphs locally; its widget reads a small file from the app's own private App
 Group container and sends nothing. See [Privacy](/privacy).
 
 **Is there a subscription?** No. Ans and Ans Graph are separate products;
-each is bought once and owned. Ans Damp is free to try for 7 days, then a
-one-off £3.99 unlocks its advice for good.
+each is bought once and owned. In Ans Damp, Check is free, always; your home
+is free to try for 7 days, then a one-off £3.99 keeps it for good.
 
 **Does Ans Damp work offline?** Your rooms' readings do, and so does advice
 from outdoor figures you type in. Fetching the weather outside needs a
 connection.
 
-**Ans Damp shows no rooms.** It lists rooms that have both a temperature and a
-humidity reading in Apple's Home app. If a room has only one, or you have no
-sensors, add the room in Ans Damp and type in a reading from any hygrometer.
+**A room in Ans Damp has no reading.** Ans Damp brings in every room in
+Apple's Home app, but only a sensor that reports both temperature and
+humidity gives a room its reading. A room without one takes a reading you
+type in from any hygrometer, or a HomePod's, as below.
+
+**Ans Damp doesn't show my HomePod's readings.** Apple doesn't share a
+HomePod's sensors with other apps, so a ready-made shortcut brings them in.
+The [HomePod guide](/damp/homepod/) shows how, step by step.
 
 **Is Ans Damp's advice right for my home?** The window advice compares the
 water in the air inside and out, and the wall risk is an estimate from how

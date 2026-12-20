@@ -8,7 +8,7 @@ permalink: /privacy
 
 # Privacy
 
-*Last updated: 17 December 2026*
+*Last updated: 20 December 2026*
 
 Ans, Ans Graph and Ans Damp are built to be private. The short version:
 **the calculators collect nothing, Ans Damp sends only an approximate
@@ -91,9 +91,10 @@ nothing anywhere.
 
 ## Ans Damp
 
-Ans Damp is a separate app: free to try for 7 days, then a one-off £3.99
-unlock, with no subscription. It has no accounts, advertising, tracking,
-analytics SDK or third-party code, and Ans receives nothing from it.
+Ans Damp is a separate app. Its Check is free, always; your home is free to
+try for 7 days, then a one-off £3.99 unlock, with no subscription. It has no
+accounts, advertising, tracking, analytics SDK or third-party code, and Ans
+receives nothing from it.
 
 One thing leaves your device. To show the weather outside, Ans Damp sends an
 approximate location (never your precise position) to Apple's weather
@@ -101,9 +102,11 @@ service, WeatherKit. You can decline location and type the outdoor
 temperature and humidity in instead.
 
 Room readings come from the temperature and humidity sensors in Apple's Home
-app, read on your device while Ans Damp is open, or from readings you type
-in. The app keeps only the last reading for each room, with the time it was
-taken, in its own container on your device; it keeps no history. Its widgets
+app, read on your device while Ans Damp is open; from a shortcut of your own,
+such as the one that brings in a HomePod's readings, which runs on your
+device; or from readings you type in. The app keeps the last reading for
+each room, with the time it was taken, and 30 days of each room's mould risk
+for History, in its own container on your device. Its widgets
 read a small snapshot (each room's last reading, the outdoor forecast and an
 approximate location) from the app's private App Group container, and when
 that forecast runs out a widget may fetch a new one from Apple's weather
