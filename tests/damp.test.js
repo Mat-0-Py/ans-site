@@ -145,7 +145,7 @@ equal("high, explained", D.wallWhy(damp),
   "Your coldest wall is probably around 18.3°C, so the air right against it is about 83% humid. Mould can grow if it stays above 80%.");
 
 equal("not needed", D.verdictWhy(D.assess(20, 45, 10, 40, 0.75)),
-  "The air in here is 45% and your coldest wall should be fine, so airing would mostly let heat out.");
+  "The air in here is 45% and your coldest wall should be fine. Airing would make the room drier, but it would also let heat out.");
 equal("outdoor wetter", D.verdictWhy(D.assess(22, 60, 25, 70, 0.75)),
   asTheAppWrites("Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture."));
 equal("outdoor wetter and the room needs drying: say what to do instead",
