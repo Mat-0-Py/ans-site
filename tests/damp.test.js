@@ -851,6 +851,27 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
   ok("the guide has its own share image", card && /homepod/.test(card[1]) && fs.existsSync(path.join(SITE, card[1])), card && card[1]);
   ok("the app's page points to the guide", /href="\/damp\/homepod\/"/.test(read("damp/index.html")));
   ok("support points to the guide", /\]\(\/damp\/homepod\/\)/.test(read("support.md")));
+
+  // The shared shortcut's import questions ask for the sensors but not the
+  // readings beside them, and a changed sensor can leave its reading tied to
+  // the old one: the owner's Kitchen shortcut logged Front Bedroom's figures
+  // until Current Temperature and Current Relative Humidity were picked again
+  // (22 December 2026; inferred from his tests, not confirmed by Apple). The
+  // app's guide says to pick both again after every import and every change,
+  // and so does this one: in the step that imports, the step that adds
+  // rooms, and the answer for two rooms that read the same.
+  var rung = function (id) {
+    var m = new RegExp('<section class="example-rung example-rung-damp" id="' + id + '"[\\s\\S]*?</section>').exec(homepod);
+    return m ? text(m[0]) : "";
+  };
+  [["get", "the step that imports"], ["rooms", "the step that adds rooms"]].forEach(function (step) {
+    var said = rung(step[0]);
+    ok(step[1] + " says to pick both readings again",
+      /Current Temperature/.test(said) && /Current Relative Humidity/.test(said) && /again/.test(said), said.slice(0, 80));
+  });
+  ok("the guide answers two rooms that read the same", /<h3>Two rooms show the same reading\. What now\?<\/h3>/.test(homepod));
+  ok("and says where to check what arrived", /What Shortcuts Sent/.test(rung("open")));
+  ok("support says it too", /Two rooms in Ans Damp show the same HomePod reading/.test(read("support.md")));
 }
 
 // ---- figures stay whole -------------------------------------------------

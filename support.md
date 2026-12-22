@@ -67,6 +67,12 @@ type in from any hygrometer, or a HomePod's, as below.
 HomePod's sensors with other apps, so a ready-made shortcut brings them in.
 The [HomePod guide](/damp/homepod/) shows how, step by step.
 
+**Two rooms in Ans Damp show the same HomePod reading.** Open each room's
+shortcut and pick its two readings, Current Temperature and Current Relative
+Humidity, again. After an import, a copy or a changed sensor, a reading can
+stay tied to another HomePod while the shortcut looks right. Ans Damp's
+Settings, What Shortcuts Sent, shows what arrived for each room.
+
 **Is Ans Damp's advice right for my home?** The window advice compares the
 water in the air inside and out, and the wall risk is an estimate from how
 well your walls hold heat, which you can change. It is about condensation:
