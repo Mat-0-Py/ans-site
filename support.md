@@ -64,14 +64,12 @@ humidity gives a room its reading. A room without one takes a reading you
 type in from any hygrometer, or a HomePod's, as below.
 
 **Ans Damp doesn't show my HomePod's readings.** Apple doesn't share a
-HomePod's sensors with other apps, so a ready-made shortcut brings them in.
-The [HomePod guide](/damp/homepod/) shows how, step by step.
+HomePod's sensors with other apps. Type its reading in from the Home app, or
+set up the optional shortcut in the [HomePod guide](/damp/homepod/).
 
-**Two rooms in Ans Damp show the same HomePod reading.** Open each room's
-shortcut and pick its two readings, Current Temperature and Current Relative
-Humidity, again. After an import, a copy or a changed sensor, a reading can
-stay tied to another HomePod while the shortcut looks right. Ans Damp's
-Settings, What Shortcuts Sent, shows what arrived for each room.
+**Two rooms in Ans Damp show the same HomePod reading.** In each room's
+shortcut, pick Current Temperature and Current Relative Humidity again. The
+guide's [troubleshooting](/damp/homepod/#troubleshooting) covers the rest.
 
 **Is Ans Damp's advice right for my home?** The window advice compares the
 water in the air inside and out, and the wall risk is an estimate from how
