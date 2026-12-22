@@ -44,12 +44,20 @@
         the branch below serves that instead. One tag, one id, the right one
         for the page it is on.
 
+      Ans Damp's page gets the same treatment once site.damp_appstore_id is
+      set, and only its own page: the free checker and dew point calculator
+      are tools, under the same promise as the science pages. The id is in
+      the condition because Liquid would otherwise print "app-id=" while
+      the switch is blank.
+
       Do not add app-argument until the app has a verified deep-link route.
     {% endcomment %}
     {% if page.url == '/' or page.body_class contains 'calculator-page' or page.body_class contains 'examples-page' %}
     <meta name="apple-itunes-app" content="app-id={{ site.appstore_id }}">
     {% elsif page.body_class contains 'graph-page' %}
     <meta name="apple-itunes-app" content="app-id={{ site.graph_appstore_id }}">
+    {% elsif page.body_class contains 'damp-app-page' and site.damp_appstore_id %}
+    <meta name="apple-itunes-app" content="app-id={{ site.damp_appstore_id }}">
     {% endif %}
 
     {% comment %}
@@ -66,6 +74,9 @@
     {% elsif page.body_class contains 'examples-page' %}
       {% assign crumb_name = 'Examples' %}
       {% assign crumb_url = '/examples/' %}
+    {% elsif page.body_class contains 'damp-page' %}
+      {% assign crumb_name = 'Damp' %}
+      {% assign crumb_url = '/damp/' %}
     {% endif %}
     {% if crumb_name %}
     <script type="application/ld+json" data-schema="family-breadcrumbs">
@@ -87,6 +98,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/style.css">
+    {% if page.body_class contains 'damp-page' %}<link rel="stylesheet" href="/assets/css/damp.css">{% endif %}
   </head>
   <body class="{{ page.body_class | default: 'prose-page' }}">
     <a class="skip-link" href="#main-content">Skip to content</a>

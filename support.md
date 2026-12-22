@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Support — Ans and Ans Graph
-description: Get personal support for Ans and Ans Graph, report a calculation or graphing issue, or suggest a feature.
+title: Support — Ans, Ans Graph and Ans Damp
+description: Get personal support for Ans, Ans Graph and Ans Damp, report a calculation, graphing or damp advice issue, or suggest a feature.
 body_class: prose-page
 permalink: /support
 ---
 
 # Support
 
-Thanks for using Ans or Ans Graph. Support is handled personally — you'll be
-talking to the person who built the apps.
+Thanks for using Ans, Ans Graph or Ans Damp. Support is handled personally —
+you'll be talking to the person who built the apps.
 
 ## Contact
 
@@ -51,7 +51,31 @@ graphs locally; its widget reads a small file from the app's own private App
 Group container and sends nothing. See [Privacy](/privacy).
 
 **Is there a subscription?** No. Ans and Ans Graph are separate products;
-each is bought once and owned.
+each is bought once and owned. In Ans Damp, Check is free, always; your home
+is free to try for 7 days, then a one-off £3.99 keeps it for good.
+
+**Does Ans Damp work offline?** Your rooms' readings do, and so does advice
+from outdoor figures you type in. Fetching the weather outside needs a
+connection.
+
+**A room in Ans Damp has no reading.** Ans Damp brings in every room in
+Apple's Home app, but only a sensor that reports both temperature and
+humidity gives a room its reading. A room without one takes a reading you
+type in from any hygrometer, or a HomePod's through a shortcut, as below.
+
+**Ans Damp doesn't show my HomePod's readings.** Apple doesn't share a
+HomePod's sensors with other apps, so a ready-made shortcut brings them in.
+The [HomePod guide](/damp/homepod/) shows how.
+
+**Two rooms in Ans Damp show the same HomePod reading.** In each room's
+shortcut, pick Current Temperature and Current Relative Humidity again. The
+guide's [troubleshooting](/damp/homepod/#troubleshooting) covers the rest.
+
+**Is Ans Damp's advice right for my home?** The window advice compares the
+water in the air inside and out, and the wall risk is an estimate from how
+well your walls hold heat, which you can change. It is about condensation:
+rising damp and leaks need a surveyor. The [free checker](/damp/checker/)
+shows the rules at work.
 
 ---
 

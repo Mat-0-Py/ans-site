@@ -1,0 +1,605 @@
+/*
+  Ans Damp's pages: /damp/, the checker, the dew point calculator and the
+  guides.
+
+  Loaded only by pages whose body_class contains `damp-page` (see
+  _layouts/default.html), after style.css. It is its own file because every
+  page on the site downloads style.css and the converters hold themselves to
+  a 100 KiB page budget that counts it (tests/convert-pages.test.js); eight
+  kilobytes that only three pages use do not belong there. The accent itself,
+  --damp and --damp-ink, stays in style.css's :root with the family's other
+  colours, as does the mark's device, which the homepage draws.
+*/
+
+/* ---- Ans Damp (the app page, the checker and the dew point page) -------
+   Damp is the third product, so its pages carry its own accent the way the
+   graph page carries Graph Orchid: --damp on dark surfaces, --damp-ink on
+   LCD Sage. Both are defined once in :root above. A damp page carries
+   `tool-page damp-page` for the shared tool anatomy plus the accent swap;
+   the components below are the checker's own. */
+
+.damp-page .family-nav a.is-active { text-decoration-color: var(--damp); }
+.damp-page :focus-visible { outline-color: var(--damp); }
+.damp-page .site-main a { text-decoration-color: color-mix(in srgb, var(--damp) 70%, transparent); }
+.damp-page .site-main a:hover { text-decoration-color: var(--damp); }
+.damp-page .tool-shell .eyebrow,
+.damp-page .assumptions h2 { color: var(--damp); }
+.damp-page .tool-lcd-indicators .is-active { color: var(--damp-ink); }
+.damp-page .phys-control input:focus,
+.damp-page .phys-control select:focus { outline-color: var(--damp); }
+
+.damp-page .science-related a { color: var(--damp); }
+
+.tool-crosslink a.is-damp-link {
+  color: var(--damp);
+  text-decoration-color: color-mix(in srgb, var(--damp) 65%, transparent);
+}
+
+/* The checker is two readings and a wall, so it is a little wider than a
+   single-formula science page: two LCDs sit side by side above 640px. */
+.damp-shell {
+  max-width: 820px;
+}
+
+.damp-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.damp-group {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--body);
+}
+
+.damp-group legend {
+  padding: 0 6px;
+  margin-left: -6px;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.damp-group .phys-control input {
+  width: 96px;
+}
+
+/* A unit that never changes is printed, not offered as a menu. */
+.damp-unit {
+  min-width: 2.6em;
+  padding: 9px 0;
+  color: var(--muted);
+  font: 600 15px var(--mono);
+}
+
+/* The keypad iOS gives a decimal field has no minus key, and a UK winter
+   needs one. This is the calculator's own (−) key, for the outdoor reading. */
+.damp-sign {
+  min-width: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--key-dark);
+  color: var(--white);
+  font: 600 16px var(--mono);
+  cursor: pointer;
+}
+
+.damp-sign:hover { border-color: var(--damp); }
+
+/* The family keycap's press: down to 0.92 and 8% brighter over 60 ms, the
+   calculator's own numbers. Reduce Motion keeps the brightening. */
+.damp-sign {
+  transition: transform 60ms ease-out, filter 60ms ease-out;
+}
+
+.damp-sign:active {
+  transform: scale(0.92);
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damp-sign:active { transform: none; }
+}
+
+.damp-hint {
+  margin: -2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.damp-wall {
+  margin: 0 0 26px;
+}
+
+.damp-wall .phys-control select {
+  max-width: 100%;
+}
+
+.damp-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.damp-reading {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+
+.damp-lcd {
+  padding: 16px 20px 18px;
+}
+
+/* A verdict is words, so it reads from the left, and the panel reserves two
+   lines whatever it says: a register that changes height as you type moves
+   everything under it. */
+.damp-lcd .tool-lcd-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 2.3em;
+  margin-top: 8px;
+  font-size: clamp(25px, 3.6vw, 31px);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-align: left;
+  white-space: normal;
+}
+
+.damp-shape {
+  flex: 0 0 auto;
+  width: 0.95em;
+  height: 0.95em;
+  fill: currentColor;
+}
+
+/* A second line that wraps on a phone wraps evenly, not with one word
+   left over. Balancing never changes how many lines there are, so the
+   rulers that reserve this line's height still measure it. */
+.damp-page .tool-lcd-sub {
+  text-wrap: balance;
+}
+
+/* Here the second line is the answer's reason and the right-hand label
+   names what the display shows, so both are read, not glanced at. The
+   family's fainter inks (0.75 and 0.55) come to 4.3:1 and 2.8:1 on Sage;
+   0.8 is 4.9:1, past WCAG's 4.5:1 for text this size. */
+.damp-page .tool-lcd-sub,
+.damp-page .tool-lcd-indicators span:not(.is-active) {
+  color: rgba(46, 52, 64, 0.8);
+}
+
+.damp-lcd .tool-lcd-sub {
+  min-height: 1.4em;
+  margin-top: 6px;
+  font-size: 15px;
+  text-align: left;
+}
+
+.damp-why {
+  margin: 0;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.damp-details p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.damp-readouts.is-blank .damp-shape { visibility: hidden; }
+
+/* A cell that never changes height: the live text and a hidden ruler with
+   the widest thing the cell can say share one grid area, so the cell is the
+   taller of the two at whatever width and text size it is drawn. */
+.damp-text {
+  display: grid;
+}
+
+.damp-text > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.damp-ruler {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* An answer held while the readings are incomplete: dimmed, never blanked,
+   with what is needed in place of its reason. */
+.damp-readouts .tool-lcd-main,
+.damp-readouts .tool-lcd-sub,
+.damp-readouts .damp-details,
+.damp-readouts .damp-why,
+.damp-page .phys-results dd {
+  transition: opacity 140ms ease;
+}
+
+.damp-readouts.is-stale .tool-lcd-main,
+.damp-readouts.is-stale .tool-lcd-sub,
+.damp-readouts.is-stale .damp-details,
+.damp-readouts.is-stale .damp-why:not(.is-message),
+.damp-page .phys-results.is-stale dd,
+.damp-page .tool-lcd.is-stale .tool-lcd-main {
+  opacity: 0.38;
+}
+
+/* The field being solved for on the dew point page, as on the science
+   pages: its answer is on the display, so the empty box steps back. */
+.damp-page .phys-control input.is-result {
+  border-color: var(--damp);
+  opacity: 0.65;
+}
+
+.damp-surface {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--body);
+}
+
+.damp-optional {
+  margin-left: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.damp-surface .damp-why {
+  color: var(--muted);
+  transition: opacity 140ms ease;
+}
+
+.damp-page .tool-lcd.is-stale ~ .damp-surface .damp-why:not(.damp-ruler) {
+  opacity: 0.38;
+}
+
+.damp-page .phys-results {
+  margin-top: 26px;
+}
+
+/* The app, beside the free tool that shows what it does. A first-party note,
+   not an advert: no banner, no price badge, one link. */
+.damp-app {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin: 34px 0 0;
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--damp) 45%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--body);
+}
+
+.damp-app svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--white);
+}
+
+.damp-app h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.damp-app p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.damp-app p + p {
+  margin-top: 8px;
+}
+
+.damp-app a {
+  color: var(--damp);
+  font-weight: 680;
+}
+
+.damp-faq {
+  margin-top: 44px;
+}
+
+.damp-faq > h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+
+.damp-faq h3 {
+  margin: 26px 0 8px;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+
+.damp-faq p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.damp-page .tool-notes {
+  max-width: 62ch;
+}
+
+/* The formulas fit a phone without a sideways scroll: one relation to a
+   line, set smaller as the screen narrows. */
+@media (max-width: 480px) {
+  .damp-page .formula {
+    padding-inline: 12px;
+  }
+
+  .damp-page .formula math {
+    font-size: 1.25em;
+  }
+}
+
+@media (max-width: 360px) {
+  .damp-page .formula math {
+    font-size: 1.08em;
+  }
+}
+
+@media (max-width: 640px) {
+  .damp-inputs,
+  .damp-readouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .damp-app {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* On a phone the note stacks, mark above words: beside them, the mark's
+   column left the paragraph a word or two a line. */
+@media (max-width: 480px) {
+  .damp-app {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .damp-app > a {
+    width: 76px;
+  }
+}
+
+@media (max-width: 420px) {
+  .damp-group .phys-field,
+  .damp-fields .phys-field,
+  .damp-surface .phys-field {
+    grid-template-columns: 1fr auto;
+  }
+
+  .damp-group .phys-control input,
+  .damp-fields .phys-control input,
+  .damp-surface .phys-control input {
+    width: 84px;
+    flex: 0 0 auto;
+  }
+}
+
+/* ---- Guides ------------------------------------------------------------
+   A guide borrows the worked examples' article, standfirst and table, which
+   style.css does not scope to the examples. What changes is the accent: the
+   short answer sits on a Dew Blue rail, the way an example's step sits on its
+   instrument's colour. */
+
+.damp-page .example-article .eyebrow { color: var(--damp); }
+
+.damp-answer {
+  margin: 34px 0 0;
+  padding: 18px 20px 20px;
+  border-left: 2px solid var(--damp);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--damp) 7%, transparent);
+}
+
+.damp-answer h2 {
+  margin: 0 0 10px;
+  color: var(--damp);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.damp-answer p { margin: 0; color: var(--muted); }
+.damp-answer p + p { margin-top: 10px; }
+.damp-answer strong { color: var(--white); }
+
+.damp-guide-section { margin: 46px 0 0; }
+
+.damp-guide-section h2 {
+  margin: 0 0 14px;
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.14;
+}
+
+.damp-guide-section p { color: var(--muted); }
+
+.damp-ceilings td { color: var(--white); }
+
+/* The examples' table lets a cell break anywhere so a long expression can
+   never widen the page. These headers are words, so they break between
+   words; on a phone the padding and tracking give way instead. */
+.damp-ceilings th { overflow-wrap: normal; }
+.damp-ceilings tbody tr:last-child th { border-bottom: 0; }
+
+@media (max-width: 480px) {
+  .damp-ceilings th,
+  .damp-ceilings td { padding-left: 6px; padding-right: 6px; }
+  .damp-ceilings thead th { letter-spacing: 0.02em; }
+}
+
+.damp-guide-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+}
+
+.damp-guide-list strong { color: var(--white); }
+
+.damp-guide .damp-app,
+.damp-guide .assumptions,
+.damp-guide .damp-faq { margin-top: 46px; }
+
+/* The HomePod guide. Its steps are the worked examples' rungs on a Dew Blue
+   rail, its one button is the app page's, and the finished shortcut is a
+   phone's screenshot at a phone's width, so its words are read at the size
+   the phone shows them. */
+.example-rung-damp { --rung: var(--damp); }
+
+.damp-short-steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.3em;
+  color: var(--muted);
+}
+
+.damp-short-steps strong { color: var(--white); }
+
+.damp-guide .button-primary {
+  background: var(--damp);
+  color: var(--desk);
+}
+
+.damp-howto-get { margin: 0 0 16px; }
+
+.damp-shot {
+  max-width: 322px;
+  margin: 26px 0;
+}
+
+.damp-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+}
+
+.damp-shot figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Sources ------------------------------------------------------------
+   The reference list each explanatory damp page ends with, generated by
+   tools/damp-sources.js. A citation in the text is a link to its entry; the
+   entry gives the full reference, where to read it, and what the page rests
+   on it for, on a line of its own. Long DOIs break anywhere rather than
+   widen a phone's page. */
+
+.damp-sources { margin-top: 46px; }
+
+.damp-sources > h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+
+.damp-sources > p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.damp-sources h3 {
+  margin: 28px 0 4px;
+  color: var(--damp);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.damp-sources .damp-sources-own {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+}
+
+.damp-sources dl { margin: 0; max-width: 42rem; }
+
+.damp-sources dl > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 88px;
+}
+
+.damp-sources dl > div:last-child { border-bottom: 0; }
+
+.damp-sources dt {
+  color: var(--white);
+  font-weight: 650;
+}
+
+.damp-sources dd {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.damp-sources dd a { overflow-wrap: anywhere; }
+
+.damp-source-use {
+  display: block;
+  margin-top: 4px;
+  color: var(--white);
+}
+
+/* Arriving from a citation, the entry is marked for a moment so the eye
+   lands on it; with reduced motion it is simply marked. */
+.damp-sources dl > div:target {
+  animation: damp-source-arrive 3s ease-out;
+}
+
+/* Held, then faded: the page scrolls smoothly, so the entry can take a
+   second to arrive, and it should still be marked when it does. */
+@keyframes damp-source-arrive {
+  0%, 45% { background: color-mix(in srgb, var(--damp) 16%, transparent); }
+  100% { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damp-sources dl > div:target {
+    animation: none;
+    background: color-mix(in srgb, var(--damp) 10%, transparent);
+  }
+}

@@ -12,6 +12,13 @@
   --teal-dark: #1d5f58;
   --violet: #9b8cc9;
   --violet-dark: #4a3d6e;
+  /* Ans Damp's accent, Dew Blue, and Deep Dew, its ink on LCD Sage: chosen
+     by the owner on 17 December 2026. Every Damp surface on the site — the
+     pages, the homepage third, the mark's drop — reads these two lines and
+     nothing else. Never use either to signal a risk level: the levels are
+     words and shapes. */
+  --damp: #7fb0e3;
+  --damp-ink: #1d5389;
   --white: #f2f4f7;
   --muted: #aeb6c1;
   --line: rgba(242, 244, 247, 0.11);
@@ -536,6 +543,14 @@ a.button-secondary:hover {
 
 .tool-card-science:hover { border-color: var(--violet); }
 .tool-card-science .tool-card-ind { color: var(--violet-dark); }
+.tool-card-damp:hover { border-color: var(--damp); }
+.tool-card-damp .tool-card-ind { color: var(--damp-ink); }
+
+/* The house and drop under the wordmark in Ans Damp's mark, here because
+   the homepage draws them too. A class rather than fill="var(--damp)", which not
+   every browser resolves in an SVG attribute. Everything else Damp draws is
+   in damp.css, which only its own pages load. */
+.damp-device { fill: var(--damp); }
 
 .product-media {
   border-bottom: 1px solid var(--line);

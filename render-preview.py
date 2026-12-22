@@ -53,10 +53,22 @@ def check_front_matter(path, front):
 
 
 def config_value(key, default=""):
-    m = re.search(rf"^{key}:\s*(.*)$", CONFIG, re.M)
+    # [ \t]*, not \s*: a blank value (`damp_appstore_url:`) must not let the
+    # match run on to the next line and read that line as the value.
+    m = re.search(rf"^{key}:[ \t]*(.*)$", CONFIG, re.M)
     if not m:
         return default
-    value = m.group(1).strip().strip('"').strip("'")
+    raw = m.group(1).strip()
+    if raw.startswith("#"):
+        raw = ""
+    # Liquid treats "" as true, so a switch written `key: ""` renders its
+    # launched branch with an empty link on the real site, while this
+    # renderer, stripping the quotes, would show "coming soon". A preview
+    # more forgiving than the build is the 18 August mistake again, so refuse.
+    if raw in ('""', "''"):
+        sys.exit(f"_config.yml: {key} is an empty string, which Liquid treats "
+                 f"as true. Leave it blank (`{key}:`) until it has a value.")
+    value = raw.strip('"').strip("'")
     if value in ("true", "false"):
         return value == "true"
     return value
@@ -72,6 +84,9 @@ SITE_VARS = {
     # here in the same change that adds the switch to the pages.
     "graph_appstore_url": config_value("graph_appstore_url"),
     "graph_appstore_id": config_value("graph_appstore_id"),
+    # Ans Damp's launch switch, for the same reason.
+    "damp_appstore_url": config_value("damp_appstore_url"),
+    "damp_appstore_id": config_value("damp_appstore_id"),
 }
 
 SITE_IF = re.compile(
@@ -200,6 +215,14 @@ for example_source in sorted((SITE / "examples").glob("*/index.html")):
     route = "/" + example_source.parent.relative_to(SITE).as_posix() + "/"
     PAGES.append((relative, relative, route))
 
+# Ans Damp's pages: the app page and the free tools beneath it.
+if (SITE / "damp" / "index.html").exists():
+    PAGES.append(("damp/index.html", "damp/index.html", "/damp/"))
+for damp_source in sorted((SITE / "damp").glob("*/index.html")):
+    relative = damp_source.relative_to(SITE).as_posix()
+    route = "/" + damp_source.parent.relative_to(SITE).as_posix() + "/"
+    PAGES.append((relative, relative, route))
+
 if HTML_ONLY:
     PAGES = [page for page in PAGES if not page[0].endswith(".md")]
 elif markdown is None:
@@ -266,6 +289,8 @@ for src, dest, url in PAGES:
         r"(    <meta name=\"apple-itunes-app\" content=\"app-id={{ site\.appstore_id }}\">)\n"
         r"    {% elsif page\.body_class contains 'graph-page' %}\n"
         r"(    <meta name=\"apple-itunes-app\" content=\"app-id={{ site\.graph_appstore_id }}\">)\n"
+        r"    {% elsif page\.body_class contains 'damp-app-page' and site\.damp_appstore_id %}\n"
+        r"(    <meta name=\"apple-itunes-app\" content=\"app-id={{ site\.damp_appstore_id }}\">)\n"
         r"    {% endif %}\n",
         re.S)
     smart_banner_match = smart_banner_pattern.search(doc)
@@ -279,6 +304,8 @@ for src, dest, url in PAGES:
         replacement = smart_banner_match.group(1) + "\n"
     elif "graph-page" in body_class and SITE_VARS.get("graph_appstore_id"):
         replacement = smart_banner_match.group(2) + "\n"
+    elif "damp-app-page" in body_class and SITE_VARS.get("damp_appstore_id"):
+        replacement = smart_banner_match.group(3) + "\n"
     else:
         replacement = ""
     doc = smart_banner_pattern.sub(replacement, doc)
@@ -302,6 +329,8 @@ for src, dest, url in PAGES:
         crumb_name, crumb_url = "Convert", "/convert/"
     elif "examples-page" in body_class:
         crumb_name, crumb_url = "Examples", "/examples/"
+    elif "damp-page" in body_class:
+        crumb_name, crumb_url = "Damp", "/damp/"
     else:
         crumb_name = crumb_url = None
     if crumb_name:
@@ -355,6 +384,11 @@ for src, dest, url in PAGES:
                       ' class="is-active" aria-current="page"' if url == "/clock/" else "")
     doc = doc.replace("{% if page.body_class contains 'graph-page' %} class=\"is-active\" aria-current=\"page\"{% endif %}",
                       ' class="is-active" aria-current="page"' if "graph-page" in body_class else "")
+    doc = doc.replace("{% if page.body_class contains 'damp-page' %} class=\"is-active\" aria-current=\"page\"{% endif %}",
+                      ' class="is-active" aria-current="page"' if "damp-page" in body_class else "")
+    # Damp's own stylesheet, on its own pages only (the layout says why).
+    doc = doc.replace("{% if page.body_class contains 'damp-page' %}<link rel=\"stylesheet\" href=\"/assets/css/damp.css\">{% endif %}",
+                      '<link rel="stylesheet" href="/assets/css/damp.css">' if "damp-page" in body_class else "")
     doc = doc.replace("{% if page.body_class contains 'science-page' %} class=\"is-active\" aria-current=\"page\"{% endif %}",
                       ' class="is-active" aria-current="page"' if "science-page" in body_class else "")
     doc = doc.replace("{% if page.body_class contains 'convert-page' %} class=\"is-active\" aria-current=\"page\"{% endif %}",

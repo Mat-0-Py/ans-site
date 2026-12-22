@@ -1,18 +1,19 @@
 ---
 layout: default
-title: Privacy — Ans and Ans Graph
-description: The Ans and Ans Graph privacy policy. The apps collect nothing; this website uses only Cloudflare's cookieless, privacy-first analytics — no tracking cookies, no cross-web tracking, no personal data.
+title: Privacy — Ans, Ans Graph and Ans Damp
+description: The privacy policy for Ans, Ans Graph and Ans Damp. The calculators collect nothing, Ans Damp sends only an approximate location to Apple's weather service, and this website uses only cookieless analytics.
 body_class: prose-page
 permalink: /privacy
 ---
 
 # Privacy
 
-*Last updated: 21 August 2026*
+*Last updated: 22 December 2026*
 
-Ans and Ans Graph are built to be private. The short version: **the apps
-collect nothing, and this website uses only privacy-first, cookieless
-analytics.**
+Ans, Ans Graph and Ans Damp are built to be private. The short version:
+**the calculators collect nothing, Ans Damp sends only an approximate
+location to Apple's weather service to get the weather outside, and this
+website uses only privacy-first, cookieless analytics.**
 
 ## This website
 
@@ -25,14 +26,17 @@ pixels, data brokers, or surveillance-style analytics; those are not welcome
 here. The count is anonymous and aggregate.
 
 On the home page, the Ans Calculator page and the worked examples, Safari may
-show Apple's native Smart App Banner for Ans Calculator. It is deliberately
-kept off the free science tools and unit converters. This is our own
-product link, not a paid placement or third-party advertisement. Safari may
-contact Apple to retrieve the App Store information it displays; Ans receives
-no personal data from that lookup.
+show Apple's native Smart App Banner for Ans Calculator, and on the Ans Graph
+and Ans Damp pages, the banner for that app. It is deliberately kept off the
+free science tools, unit converters and damp tools. This is our own product
+link, not a paid placement or third-party advertisement. Safari may contact
+Apple to retrieve the App Store information it displays; Ans receives no
+personal data from that lookup.
 
-Everything below is about the apps, which go further still and collect
-nothing at all.
+The damp checker and the dew point calculator work entirely in your browser.
+The temperatures and humidity you type into them are never sent anywhere.
+
+Everything below is about the apps, which go further still.
 
 ## What Ans stores
 
@@ -84,6 +88,32 @@ Ans Graph widget reads a small snapshot file from the app's own private App
 Group container so it can draw your graph on the Home Screen. That file is
 available only to Ans Graph and its widget extension. The widget sends
 nothing anywhere.
+
+## Ans Damp
+
+Ans Damp is a separate app. Its Check is free, always; your home is free to
+try for 7 days, then a one-off £3.99 unlock, with no subscription. It has no
+accounts, advertising, tracking, analytics SDK or third-party code, and Ans
+receives nothing from it.
+
+One thing leaves your device. To show the weather outside, Ans Damp sends an
+approximate location (never your precise position) to Apple's weather
+service, WeatherKit. You can decline location and type the outdoor
+temperature and humidity in instead.
+
+Room readings come from the temperature and humidity sensors in Apple's Home
+app, read on your device while Ans Damp is open; from a shortcut of your own,
+such as the one that brings in a HomePod's readings, which runs on your
+device; or from readings you type in. For History, the app keeps each
+room's readings for 400 days, with the time of each and the mould risk
+worked out from it, in its own container on your device. Its widgets
+read a small snapshot (each room's last reading, the outdoor forecast and an
+approximate location) from the app's private App Group container, and when
+that forecast runs out a widget may fetch a new one from Apple's weather
+service in the same way.
+
+The free trial and the unlock are App Store purchases handled by Apple. Ans
+never sees your payment details.
 
 ## Contact
 

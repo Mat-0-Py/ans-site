@@ -265,7 +265,10 @@ check(stated("science hub", fs.readFileSync(path.join(SCIENCE, "index.html"), "u
 // The app ships on three platforms; anything naming only two is stale.
 [["layout", path.join(ROOT, "_layouts", "default.html")],
  ["llms.txt", path.join(ROOT, "llms.txt")]].forEach(function (entry) {
-  var text = fs.readFileSync(entry[1], "utf8");
+  // Ans Damp is for iPhone and iPad by design (HomeKit is not available to
+  // a native Mac app), so lines about it say exactly that and are exempt.
+  var text = fs.readFileSync(entry[1], "utf8").split("\n")
+    .filter(function (line) { return !/Ans Damp|\/damp\//.test(line); }).join("\n");
   // The homepage's mac_available conditional legitimately carries the
   // two-platform wording in its else branch; these two files have no such
   // guard, so a bare "iPhone and iPad" there is simply out of date.

@@ -1,0 +1,925 @@
+---
+layout: default
+title: Ans Damp — Damp, Mould & Humidity App for iPhone and iPad
+description: Ans Damp checks each room's humidity against the weather outside, says when opening a window will dry it, and shows the mould risk on your coldest wall.
+body_class: tool-page damp-page damp-app-page
+permalink: /damp/
+og_image: /assets/images/damp-social-card.png
+og_image_alt: Ans Damp — open the window when it helps.
+---
+
+<!-- Every figure on this page comes from assets/js/damp.js, the same rules
+     as the app, and tests/damp.test.js recomputes each room card from its
+     data-* reading. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Ans Damp: Mould & Humidity",
+  "url": "https://anscalc.com/damp/",
+  "applicationCategory": "HomeApplication",
+  "operatingSystem": "iOS, iPadOS",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP",
+    "description": "Free to download. Check is free, always; your home, with every room, History and the widgets' advice, is free for 7 days, then a one-off £3.99 unlock."{% if site.damp_appstore_url %},
+    "url": "{{ site.damp_appstore_url }}"{% endif %}
+  },
+  "description": "A damp and mould app for iPhone and iPad. It reads each room's temperature and humidity from Apple's Home app, HomePods included, or from readings you type in, compares the water in the air with the weather outside, and says whether opening a window will dry the room, with the condensation and mould risk on the coldest wall. No subscription, ads, account or tracking.",
+  "featureList": "Open-a-window verdict for every room with a one-line reason, coldest-wall mould risk in four levels with shapes as well as words, dew point and absolute humidity, HomeKit temperature and humidity sensors, HomePod readings through a ready-made shortcut, or typed readings, outdoor weather for an approximate location or typed in, History of every reading for 400 days, over any range from 24 hours to a year, Check for one room free for ever, Home Screen and Lock Screen widgets",
+  "publisher": { "@type": "Organization", "name": "Ans", "url": "https://anscalc.com" }
+}
+</script>
+
+<style>
+  .damp-wide {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .damp-app-page .site-main {
+    overflow: clip;
+  }
+
+  .damp-app-page .eyebrow {
+    color: var(--damp);
+  }
+
+  .damp-app-page .button-primary {
+    background: var(--damp);
+    color: var(--desk);
+  }
+
+  .damp-app-page a.button-secondary:hover {
+    border-color: var(--damp);
+    background: color-mix(in srgb, var(--damp) 8%, transparent);
+  }
+
+  /* Switched by site.damp_appstore_url, exactly as .graph-soon was: no
+     date and no notify-me form, because a page that promises no accounts
+     and no data collection cannot ask for an email address. */
+  .damp-soon {
+    width: min(1180px, calc(100% - 48px));
+    margin: 28px auto 0;
+    padding: clamp(16px, 2.4vw, 22px) clamp(20px, 3vw, 30px);
+    border: 1px solid color-mix(in srgb, var(--damp) 50%, transparent);
+    border-radius: 18px;
+    background: var(--body-raised);
+  }
+
+  .damp-soon p {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+    line-height: 1.5;
+  }
+
+  .damp-soon strong {
+    color: var(--damp);
+  }
+
+  .damp-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 88px);
+    padding-block: 56px 80px;
+  }
+
+  .damp-hero > * {
+    min-width: 0;
+  }
+
+  .damp-lockup {
+    width: clamp(150px, 17vw, 196px);
+    margin: 0 0 22px;
+    color: var(--white);
+    text-align: center;
+  }
+
+  .damp-lockup svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The house reaches 344.5 of the mark's 360, 36.5 lower than Graph's wave,
+     so the label starts that much lower again: it sits as far under the
+     floor as GRAPH does under its wave, at every width the lockup takes. A
+     percentage margin is a share of the lockup's own width. */
+  .damp-lockup span {
+    display: block;
+    margin-top: calc(36.5 / 480 * 100% - 10px);
+    color: var(--white);
+    font-size: 0.86rem;
+    font-weight: 690;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  /* The drop forms inside the house once, as the page opens, growing from
+     its tip as it does on the app's first launch: the one piece of motion on
+     this page, and none at all under Reduce Motion. The keyframes are the
+     app's spring (DampMotion.condense: 0.7 s response, 0.72 damping) read
+     every tenth of a second, so it settles with the same small overshoot.
+     Scaling keeps the drop's shape, so a page that stops mid-way still shows
+     a drop, and the house never moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    .damp-lockup .damp-drop {
+      transform-box: fill-box;
+      transform-origin: 50% 0;
+      animation: damp-condense 1000ms linear 350ms both;
+    }
+  }
+
+  @keyframes damp-condense {
+    0% { transform: scale(0.001); }
+    10% { transform: scale(0.257); }
+    20% { transform: scale(0.642); }
+    30% { transform: scale(0.9); }
+    40% { transform: scale(1.013); }
+    50% { transform: scale(1.038); }
+    60% { transform: scale(1.029); }
+    70% { transform: scale(1.014); }
+    80% { transform: scale(1.004); }
+    100% { transform: none; }
+  }
+
+  .damp-hero h1 {
+    max-width: 12ch;
+    margin-bottom: 24px;
+    font-size: clamp(3rem, 6vw, 5.6rem);
+  }
+
+  .damp-hero h1 span {
+    color: var(--damp);
+  }
+
+  .damp-lede {
+    max-width: 600px;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.08rem, 1.7vw, 1.26rem);
+  }
+
+  .damp-ownership {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 0;
+    margin: 30px 0 0;
+    list-style: none;
+  }
+
+  .damp-ownership li {
+    padding: 7px 12px;
+    border: 1px solid color-mix(in srgb, var(--damp) 42%, transparent);
+    border-radius: 999px;
+    color: var(--white);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+
+  .damp-hero .hero-actions {
+    margin-top: 28px;
+  }
+
+  /* The instrument: the app's own example home, drawn the way the app
+     draws it (Apps/iOS/RoomCardView.swift in the app): Desk Black behind
+     Graphite cards, the reading on Sage, then the coldest wall's risk in its
+     own colour and the window verdict, in Dew Blue only when it asks you to
+     act. The rooms are three of the example home's four, readings and all,
+     and tests/damp.test.js works every figure and word out again. The tour
+     lesson applies here too: whatever this draws is a claim about the app,
+     so it draws only what the app has. */
+  .damp-instrument {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: clamp(14px, 2.2vw, 20px);
+    border: 1px solid rgba(242, 244, 247, 0.14);
+    border-radius: 30px;
+    background: var(--desk);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.38);
+  }
+
+  /* The app's risk colours (Brand/DAMP-BRAND-ADDENDUM.md in the app).
+     They mean risk and nothing else, and never stand alone: each band also
+     has its word and a glyph with its own outline. */
+  .damp-app-page {
+    --risk-low: #86c08a;
+    --risk-watch: #e8b54d;
+    --risk-high: #e8705f;
+  }
+
+  .damp-app-page [data-band="low"] { color: var(--risk-low); }
+  .damp-app-page [data-band="watch"] { color: var(--risk-watch); }
+  .damp-app-page [data-band="high"],
+  .damp-app-page [data-band="condensation"] { color: var(--risk-high); }
+
+  .damp-glyph {
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+
+  .damp-glyph.is-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .damp-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 11px;
+    align-items: center;
+    margin: 2px 4px;
+  }
+
+  .damp-summary .damp-glyph {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .damp-summary strong {
+    color: var(--white);
+    font-size: clamp(1.2rem, 1.9vw, 1.42rem);
+    letter-spacing: -0.01em;
+  }
+
+  .damp-summary span {
+    grid-column: 2;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* The app's own measures (DampTheme, RoomCardView): 14 corner radius,
+     14 padding, 10 between an outdoor panel's rows and 12 between a room
+     card's, 6 on the register. */
+  .damp-card {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--body);
+  }
+
+  .damp-room {
+    gap: 12px;
+  }
+
+  /* Risk and verdict are one group in the app, 8 apart. */
+  .damp-room .damp-risk + .damp-verdict {
+    margin-top: -4px;
+  }
+
+  .damp-card p {
+    margin: 0;
+  }
+
+  .damp-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .damp-card-head strong {
+    font-size: 1.12rem;
+    font-weight: 650;
+  }
+
+  .damp-card-head span,
+  .damp-card-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  /* The family's register: the reading on Sage, in the display face. */
+  .damp-register {
+    display: grid;
+    gap: 2px;
+    padding: 9px 12px 10px;
+    border-radius: 6px;
+    background: var(--lcd);
+    color: var(--lcd-text);
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .damp-register-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .damp-register-main small,
+  .damp-register-sub {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .damp-risk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 9px;
+    font-size: 0.92rem;
+  }
+
+  .damp-risk b {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 650;
+  }
+
+  .damp-risk .damp-glyph {
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  .damp-risk span {
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+
+  .damp-verdict {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .damp-verdict.is-open {
+    color: var(--damp);
+  }
+
+  .damp-verdict .damp-glyph {
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  .damp-instrument figcaption {
+    margin: 0 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .damp-app-page .promise-strip div {
+    padding-inline: 14px;
+  }
+
+  .damp-app-page .promise-strip strong,
+  .damp-app-page .promise-strip span {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .damp-app-page .promise-strip strong {
+    color: var(--damp);
+  }
+
+  .damp-section {
+    padding-block: clamp(64px, 9vw, 112px);
+  }
+
+  .damp-section + .damp-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .damp-section h2 {
+    max-width: 20ch;
+    font-size: clamp(2.1rem, 4vw, 3.6rem);
+  }
+
+  .damp-intro {
+    max-width: 680px;
+    margin: 0 0 44px;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  }
+
+  .damp-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: damp-step;
+  }
+
+  .damp-steps li {
+    padding: 22px 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--body);
+    counter-increment: damp-step;
+  }
+
+  .damp-steps li::before {
+    content: "0" counter(damp-step);
+    display: block;
+    margin-bottom: 14px;
+    color: var(--damp);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .damp-steps h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .damp-steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .damp-bands {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each level as the app shows it: its glyph and word in its own colour
+     on Graphite. The glyph's outline and the word carry the level without
+     the colour. */
+  .damp-bands li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 20px 20px 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--body);
+  }
+
+  .damp-bands strong {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.18rem;
+    font-weight: 650;
+  }
+
+  .damp-bands .damp-glyph {
+    width: 0.85em;
+    height: 0.85em;
+  }
+
+  .damp-bands span {
+    color: var(--white);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .damp-bands p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .damp-bands-note {
+    margin: 18px 0 0;
+    max-width: 70ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .damp-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
+  }
+
+  .damp-split > * {
+    min-width: 0;
+  }
+
+  .damp-split p {
+    color: var(--muted);
+  }
+
+  .damp-limits {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .damp-limits li {
+    padding: 16px 18px;
+    border-left: 3px solid var(--line-strong);
+    background: var(--body);
+    border-radius: 0 12px 12px 0;
+    color: var(--muted);
+  }
+
+  .damp-limits strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--white);
+  }
+
+  .damp-price {
+    padding: clamp(24px, 3.4vw, 38px);
+    border: 1px solid color-mix(in srgb, var(--damp) 45%, transparent);
+    border-radius: var(--radius-lg);
+    background: var(--body);
+  }
+
+  .damp-price h2 {
+    margin-bottom: 14px;
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  }
+
+  .damp-price p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .damp-price p + p {
+    margin-top: 12px;
+  }
+
+  .damp-free-more {
+    margin: 18px 0 0;
+    color: var(--muted);
+  }
+
+  .damp-free {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .damp-free a {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--body);
+    text-decoration: none;
+  }
+
+  .damp-free a {
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .damp-free a:hover {
+    border-color: var(--damp);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .damp-free a:hover { transform: none; }
+  }
+
+  .damp-free-lcd {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--lcd);
+    color: var(--lcd-text);
+    font-family: var(--mono);
+  }
+
+  .damp-free-lcd small {
+    color: var(--damp-ink);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .damp-free-lcd b {
+    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+    font-weight: 600;
+  }
+
+  .damp-free a > strong {
+    color: var(--white);
+    font-size: 1.1rem;
+  }
+
+  .damp-free a > span:last-child {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .damp-app-page .damp-faq {
+    max-width: 760px;
+    margin-top: 0;
+  }
+
+  .damp-app-page .damp-faq > h2 {
+    margin-bottom: 8px;
+    font-size: clamp(2.1rem, 4vw, 3.6rem);
+    letter-spacing: -0.035em;
+  }
+
+  .damp-app-page .damp-faq h3 {
+    font-size: 1.16rem;
+  }
+
+  .damp-app-page .damp-faq p {
+    font-size: 1rem;
+  }
+
+  .damp-app-page .damp-faq a {
+    color: var(--damp);
+  }
+
+  .damp-trust {
+    text-align: center;
+  }
+
+  .damp-trust h2,
+  .damp-trust p {
+    margin-inline: auto;
+  }
+
+  .damp-trust p {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1.12rem;
+  }
+
+  .damp-trust a {
+    color: var(--damp);
+    font-weight: 680;
+  }
+
+  @media (max-width: 1020px) {
+    .damp-steps,
+    .damp-bands {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .damp-hero,
+    .damp-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .damp-lockup {
+      width: 150px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .damp-wide,
+    .damp-soon {
+      width: min(100% - 32px, 1180px);
+    }
+
+    .damp-hero h1 {
+      font-size: clamp(2.6rem, 12vw, 3.4rem);
+    }
+
+    .damp-steps,
+    .damp-bands,
+    .damp-free {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .damp-instrument {
+      border-radius: 24px;
+    }
+  }
+</style>
+
+<div class="damp-product">
+  <!-- Switched by site.damp_appstore_url in _config.yml. While it is blank
+       this note stands and the hero offers the free checker; once it is set
+       the note goes and the hero carries the App Store link. -->
+  {% if site.damp_appstore_url %}{% else %}
+  <aside class="damp-soon" role="note">
+    <p><strong>Coming soon to the App Store.</strong> Ans Damp is being made for iPhone and iPad, and this page describes the app as it will ship. Until then, the <a href="/damp/checker/">free checker</a> gives the same verdict for one room.</p>
+  </aside>
+  {% endif %}
+
+  <section class="damp-hero damp-wide" aria-labelledby="damp-title">
+    <div>
+      <div class="damp-lockup">
+        <svg viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="damp-mark-title">
+          <title id="damp-mark-title">Ans Damp</title>
+          <path fill="currentColor" fill-rule="evenodd" d="M117.966 70.739 L103.171 135.773 L132.867 135.773 Z M98.807 42 L137.231 42 L180.126 200.913 L148.727 200.913 L138.934 161.637 L96.891 161.637 L87.311 200.913 L55.912 200.913 Z M295.455 123.532 L295.455 200.913 L264.481 200.913 L264.481 128.322 Q264.481 115.336 260.809 109.748 Q257.137 104.16 248.834 104.16 Q240.426 104.16 235.583 111.717 Q230.74 119.275 230.74 132.686 L230.74 200.913 L199.766 200.913 L199.766 81.702 L230.74 81.702 L230.74 99.583 Q234.039 89.685 242.022 84.256 Q250.005 78.828 261.288 78.828 Q278.212 78.828 286.833 90.057 Q295.455 101.286 295.455 123.532 Z M415.999 85.427 L415.999 112.675 Q407.377 107.141 398.064 104.32 Q388.75 101.499 379.384 101.499 Q368.953 101.499 363.631 104.533 Q358.309 107.566 358.309 113.527 Q358.309 122.042 381.087 127.364 L382.258 127.683 L391.199 129.812 Q408.229 133.857 416.159 142.851 Q424.088 151.845 424.088 167.172 Q424.088 185.586 412.007 194.793 Q399.927 204 375.659 204 Q364.908 204 353.626 202.137 Q342.343 200.275 330.741 196.549 L330.741 169.301 Q341.066 175.155 351.763 178.242 Q362.46 181.329 372.465 181.329 Q383.429 181.329 389.07 178.135 Q394.711 174.942 394.711 168.875 Q394.711 162.915 390.72 159.721 Q386.728 156.528 371.72 152.909 L363.099 150.993 Q345.217 146.949 337.021 138.327 Q328.825 129.706 328.825 115.23 Q328.825 97.987 341.279 88.407 Q353.732 78.828 376.297 78.828 Q386.409 78.828 396.467 80.478 Q406.526 82.127 415.999 85.427 Z" />
+          <g class="damp-device"><path fill-rule="evenodd" d="M195.5 344.5 L195.5 282.958 L240 244.021 L284.5 282.958 L284.5 344.5 Z M204.5 335.5 L204.5 287.042 L240 255.979 L275.5 287.042 L275.5 335.5 Z" /><path class="damp-drop" d="M240 286 L228.198 311.548 A13 13 0 1 0 251.802 311.548 Z" /></g>
+        </svg>
+        <span>Damp</span>
+      </div>
+      <p class="eyebrow">Damp and mould app for iPhone and iPad</p>
+      <h1 id="damp-title">Open the window <span>when it helps.</span></h1>
+      <p class="damp-lede">Ans Damp compares the water in each room's air with the air outside, then tells you whether opening a window will dry the room or make it damper, and how close its coldest wall is to condensation and mould.</p>
+      <ul class="damp-ownership" aria-label="Price">
+        <li>7 days free</li>
+        <li>Then £3.99 once</li>
+        <li>No subscription</li>
+      </ul>
+      <p class="hero-actions">{% if site.damp_appstore_url %}<a class="button button-primary" href="{{ site.damp_appstore_url }}">Get Ans Damp on the App Store</a> <a class="button button-secondary" href="/damp/checker/">Try the free checker</a>{% else %}<a class="button button-primary" href="/damp/checker/">Try the free checker</a>{% endif %}</p>
+    </div>
+
+    <!-- The app's example home (DampInput/ExampleHome.swift in the app):
+         outdoors 6.0°C at 92% on a wet winter evening, and two of its four
+         rooms stamped as the app stamps them. Two, not four: one room the
+         window would help and one it would not is the whole point of the
+         headline, and every extra card is another screen of scrolling on a
+         phone before the page says anything else. The summary is the app's
+         HomeSummary for the rooms shown. tests/damp.test.js recomputes every
+         figure, word and glyph from the data-* readings. -->
+    <figure class="damp-instrument" aria-label="Ans Damp's example home">
+      <div class="damp-summary" data-band="condensation">
+        <svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6C9.5 6.3 5.6 10.8 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.8-3.9-8.3-6.4-12z"/></svg>
+        <strong>Open a window in 1 room</strong>
+        <span>Bathroom</span>
+      </div>
+      <section class="damp-card" aria-label="Outdoors">
+        <p class="damp-card-head"><strong>Outdoors</strong></p>
+        <p class="damp-register damp-register-main damp-outdoors" data-t-out="6" data-rh-out="92"><span>6.0°C 92%</span><small>6.7&nbsp;g/&#8288;m³</small></p>
+        <p class="damp-card-foot">Example · as of 18:30</p>
+      </section>
+      <article class="damp-card damp-room" data-t-in="20" data-rh-in="82" data-f="0.75">
+        <p class="damp-card-head"><strong>Bathroom</strong><span>Example</span></p>
+        <div class="damp-register"><p class="damp-register-main"><span>20.0°C</span><span>82%</span></p><p class="damp-register-sub">Dew point 16.8°C</p></div>
+        <p class="damp-risk"><b data-band="condensation"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6C9.5 6.3 5.6 10.8 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.8-3.9-8.3-6.4-12z"/></svg>Condensing</b><span>coldest wall ≈&nbsp;16.5°C</span></p>
+        <p class="damp-verdict is-open"><svg class="damp-glyph is-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h10a2.6 2.6 0 1 0-2.6-2.6M3.5 12.5h14.2a2.6 2.6 0 1 1-2.6 2.6M3.5 16.5h7.5"/></svg>Open a window</p>
+        <p class="damp-card-foot"><svg class="damp-glyph is-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l2.8 1.8"/></svg>as of 18:38</p>
+      </article>
+      <article class="damp-card damp-room" data-t-in="20.5" data-rh-in="47" data-f="0.75">
+        <p class="damp-card-head"><strong>Living room</strong><span>Example</span></p>
+        <div class="damp-register"><p class="damp-register-main"><span>20.5°C</span><span>47%</span></p><p class="damp-register-sub">Dew point 8.8°C</p></div>
+        <p class="damp-risk"><b data-band="low"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/></svg>Low</b><span>coldest wall ≈&nbsp;16.9°C</span></p>
+        <p class="damp-verdict"><svg class="damp-glyph is-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>No need to open a window</p>
+        <p class="damp-card-foot"><svg class="damp-glyph is-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l2.8 1.8"/></svg>as of 18:35</p>
+      </article>
+      <figcaption>From the app's example home: made-up readings, worked out for real.</figcaption>
+    </figure>
+  </section>
+
+  <section class="promise-strip" aria-label="Ans Damp price and promises">
+    <div><strong>7 days free</strong><span>Every feature</span></div>
+    <div><strong>£3.99 once</strong><span>No subscription</span></div>
+    <div><strong>Check free</strong><span>Always, after the trial too</span></div>
+    <div><strong>No tracking</strong><span>No ads, no account</span></div>
+  </section>
+
+  <section class="damp-section damp-wide" aria-labelledby="how-title">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">How it decides whether to open a window.</h2>
+    <p class="damp-intro">Relative humidity can't tell you whether airing will help, because cold air holds far less water than warm air. Ans Damp compares the actual water in the air, inside and out, and then looks where mould starts: the coldest wall.</p>
+    <ol class="damp-steps">
+      <li>
+        <h3>Humidity inside, from Apple's Home app</h3>
+        <p>Ans Damp reads the temperature and humidity sensors you already have in the Home app, and a ready-made shortcut brings in your HomePods' readings: <a href="/damp/homepod/">see how</a>. No sensors? Type in a reading from any hygrometer, or start with the example rooms.</p>
+      </li>
+      <li>
+        <h3>The weather outside</h3>
+        <p>The outdoor temperature and humidity come from Apple's weather service, for your approximate location. You can type them in instead.</p>
+      </li>
+      <li>
+        <h3>Open a window, or keep it closed</h3>
+        <p>Each room gets a plain verdict and a one-line reason, worked out from the figures on screen, so the advice can never disagree with the numbers beside it.</p>
+      </li>
+      <li>
+        <h3>Mould risk on the coldest wall</h3>
+        <p>Walls are colder than the room, so the air against them is more humid. The app estimates your coldest wall's temperature and the humidity there.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="damp-section damp-wide" aria-labelledby="bands-title">
+    <p class="eyebrow">Mould risk</p>
+    <h2 id="bands-title">Four levels, each with its own shape.</h2>
+    <p class="damp-intro">The level comes from the humidity of the air against your coldest wall. Every level has a word and a shape, so none of it depends on telling colours apart.</p>
+    <ul class="damp-bands">
+      <li><strong data-band="low"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/></svg>Low</strong><span>Below 70%</span><p>The wall should be fine.</p></li>
+      <li><strong data-band="watch"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3z"/></svg>Watch</strong><span>70 to 79%</span><p>An early warning. Keep an eye on it.</p></li>
+      <li><strong data-band="high"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/></svg>High</strong><span>80 to 99%</span><p>Mould can grow if it stays this damp for weeks.</p></li>
+      <li><strong data-band="condensation"><svg class="damp-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6C9.5 6.3 5.6 10.8 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.8-3.9-8.3-6.4-12z"/></svg>Condensing</strong><span>100%</span><p>The wall is probably at or below the dew point. Water is likely to condense on it.</p></li>
+    </ul>
+    <p class="damp-bands-note">80% is the line for mould in the building standard BS EN ISO 13788, as a monthly average, and where laboratory studies find it starting on wood. Watch is our own early warning. <a href="/damp/ideal-humidity/#sources">See the sources</a>.</p>
+  </section>
+
+  <section class="damp-section damp-wide damp-split" aria-labelledby="widgets-title">
+    <div>
+      <p class="eyebrow">Widgets</p>
+      <h2 id="widgets-title">The last reading, where you'll see it.</h2>
+      <p>Home Screen and Lock Screen widgets show the room most at risk, or up to three rooms beside the weather outside. The weather keeps up with the forecast, and each room shows when it was read, so an old reading never passes for a new one.</p>
+    </div>
+    <div>
+      <p class="eyebrow">What it can't do</p>
+      <ul class="damp-limits">
+        <li><strong>Your iPhone can't measure humidity.</strong>It has no humidity sensor, so the readings come from sensors in the Home app or from a hygrometer.</li>
+        <li><strong>Rooms are read while the app is open.</strong>iOS gives apps no background access to the Home app and no sensor history, so History shows only the times a reading came in.</li>
+        <li><strong>The wall is an estimate.</strong>It rests on how well your walls hold heat. A corner behind a wardrobe can be colder still.</li>
+        <li><strong>It's about condensation.</strong>Rising damp and leaks have other causes, and a surveyor needs to look at them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="damp-section damp-wide" aria-labelledby="price-title">
+    <div class="damp-price">
+      <h2 id="price-title">Free for a week. Then £3.99, once.</h2>
+      <p>Ans Damp is free to download, with everything included for seven days. After that, Check stays free, always: dial in one room's temperature and humidity and it gives the same verdict, wall risk and reason. A one-off £3.99 keeps your home for good: every room, read from your sensors and HomePods, History and the widgets' advice.</p>
+      <p>No subscription, no ads, no account and no tracking.</p>
+    </div>
+  </section>
+
+  <section class="damp-section damp-wide" aria-labelledby="free-title">
+    <p class="eyebrow">Free, in your browser</p>
+    <h2 id="free-title">Check one room now.</h2>
+    <p class="damp-intro">The same rules as the app, for one room at a time, with nothing to install.</p>
+    <div class="damp-free">
+      <a href="/damp/checker/">
+        <span class="damp-free-lcd" aria-hidden="true"><small>Window</small><b>Open a window</b></span>
+        <strong>Should I open the window?</strong>
+        <span>Type in the temperature and humidity inside and outside for a verdict and your coldest wall's mould risk.</span>
+      </a>
+      <a href="/damp/dew-point-calculator/">
+        <span class="damp-free-lcd" aria-hidden="true"><small>Dew point</small><b>10.7°C</b></span>
+        <strong>Dew point and humidity calculator</strong>
+        <span>Dew point, absolute humidity and the humidity against a colder surface, from any temperature and humidity.</span>
+      </a>
+    </div>
+    <p class="damp-free-more">How humid is too humid? <a href="/damp/ideal-humidity/">The highest humidity your rooms can hold before mould</a>, by the weather and your walls.</p>
+  </section>
+
+  <section class="damp-section damp-wide damp-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about Ans Damp</h2>
+
+    <h3>Do I need HomeKit sensors?</h3>
+    <p>No. You can type in a reading from any hygrometer and get the same advice. Sensors in Apple's Home app save the typing: Ans Damp reads every room with a sensor that reports both temperature and humidity.</p>
+
+    <h3>Does it work with a HomePod?</h3>
+    <p>Yes. HomePod mini and HomePod (2nd generation) measure temperature and humidity, and a ready-made shortcut brings their readings into Ans Damp: <a href="/damp/homepod/">use your HomePod to check for damp</a>.</p>
+
+    <h3>Can my iPhone measure the humidity itself?</h3>
+    <p>No. iPhones and iPads have no humidity sensor, so the readings come from a sensor in the Home app or from a hygrometer. The weather outside comes from Apple's weather service.</p>
+
+    <h3>Why does it say open a window when it's raining?</h3>
+    <p>Cold air holds very little water, even in the rain. Warmed to room temperature it becomes dry air, so swapping it for a room's damp air dries the room. The <a href="/damp/checker/">free checker</a> works through an example.</p>
+
+    <h3>Is there a subscription?</h3>
+    <p>No. Your home is free to try for 7 days, then £3.99 once to keep it. Check stays free either way, and there are no ads.</p>
+
+    <h3>Does it work without an internet connection?</h3>
+    <p>Your rooms' readings work offline, and so does advice from outdoor figures you type in. Fetching the weather outside needs a connection.</p>
+
+    <h3>Is there a Mac version?</h3>
+    <p>Not yet. Apple's Home sensors aren't available to Mac apps built the way the Ans apps are, so the first version is for iPhone and iPad.</p>
+
+    <h3>What happens to my data?</h3>
+    <p>It stays on your device. The only thing Ans Damp sends anywhere is an approximate location, to Apple's weather service, for the weather outside. There is no account, no analytics and no tracking.</p>
+  </section>
+
+  <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Do I need HomeKit sensors?","acceptedAnswer":{"@type":"Answer","text":"No. You can type in a reading from any hygrometer and get the same advice. Sensors in Apple's Home app save the typing: Ans Damp reads every room with a sensor that reports both temperature and humidity."}},
+    {"@type":"Question","name":"Does it work with a HomePod?","acceptedAnswer":{"@type":"Answer","text":"Yes. HomePod mini and HomePod (2nd generation) measure temperature and humidity, and a ready-made shortcut brings their readings into Ans Damp: use your HomePod to check for damp."}},
+    {"@type":"Question","name":"Can my iPhone measure the humidity itself?","acceptedAnswer":{"@type":"Answer","text":"No. iPhones and iPads have no humidity sensor, so the readings come from a sensor in the Home app or from a hygrometer. The weather outside comes from Apple's weather service."}},
+    {"@type":"Question","name":"Why does it say open a window when it's raining?","acceptedAnswer":{"@type":"Answer","text":"Cold air holds very little water, even in the rain. Warmed to room temperature it becomes dry air, so swapping it for a room's damp air dries the room. The free checker works through an example."}},
+    {"@type":"Question","name":"Is there a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Your home is free to try for 7 days, then £3.99 once to keep it. Check stays free either way, and there are no ads."}},
+    {"@type":"Question","name":"Does it work without an internet connection?","acceptedAnswer":{"@type":"Answer","text":"Your rooms' readings work offline, and so does advice from outdoor figures you type in. Fetching the weather outside needs a connection."}},
+    {"@type":"Question","name":"Is there a Mac version?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Apple's Home sensors aren't available to Mac apps built the way the Ans apps are, so the first version is for iPhone and iPad."}},
+    {"@type":"Question","name":"What happens to my data?","acceptedAnswer":{"@type":"Answer","text":"It stays on your device. The only thing Ans Damp sends anywhere is an approximate location, to Apple's weather service, for the weather outside. There is no account, no analytics and no tracking."}}
+  ]}</script>
+
+  <section class="damp-section damp-wide damp-trust" aria-labelledby="trust-title">
+    <p class="eyebrow">Owned, not rented</p>
+    <h2 id="trust-title">Your home stays yours.</h2>
+    <p>Your rooms and readings stay on your iPhone or iPad. The only thing that leaves it is an approximate location, sent to Apple's weather service for the weather outside. No accounts, adverts, analytics, trackers or third-party code. <a href="/privacy">Read the privacy promise</a>.</p>
+  </section>
+</div>

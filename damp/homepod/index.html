@@ -1,0 +1,137 @@
+---
+layout: default
+title: "HomePod Humidity Sensor: Check Your Rooms for Damp — Ans"
+description: "HomePod mini and HomePod (2nd generation) measure each room's temperature and humidity. One ready-made shortcut brings both into Ans Damp. Step by step."
+body_class: tool-page damp-page damp-guide-page
+permalink: /damp/homepod/
+og_image: /assets/images/homepod-social-card.png
+og_image_alt: Check for damp with your HomePod. A step-by-step guide from Ans.
+---
+<!-- The steps are the app's own HomePod guide (ShortcutsGuideView in the
+     app's repository), in the same order and words. Change one and change
+     the other. The owner asked on 22 December 2026 for it short ("people
+     don't have attention spans"): a sentence or two a step, and a
+     troubleshooting list in place of explanations. It never mentions
+     typing a reading in: someone here is setting up a HomePod, and the
+     owner asked the same day why the steps talked about typing while they
+     did. tests/damp.test.js checks the two links shared with the app, that
+     the FAQ's structured data repeats the page, and that nothing here turns
+     to typing a reading. -->
+<article class="example-article damp-guide">
+  <p class="eyebrow">HomePod guide</p>
+  <h1>Use your HomePod to check for damp</h1>
+  <p class="example-standfirst">HomePod mini and HomePod (2nd generation) measure their room's temperature and humidity. A ready-made shortcut hands both to Ans Damp each time you open it, and the app tells you whether to open a window and how close the coldest wall is to mould.</p>
+
+  <section class="damp-answer" aria-labelledby="short-title">
+    <h2 id="short-title">The short version</h2>
+    <ol class="damp-short-steps">
+      <li><strong>Update your HomePods</strong> in the Home app.</li>
+      <li><strong>Get the shortcut,</strong> answer its questions, then pick its two readings again.</li>
+      <li><strong>Turn it on.</strong> It arrives switched off.</li>
+      <li><strong>Repeat for each room,</strong> tapping Keep Both.</li>
+      <li><strong>Open Ans Damp</strong> and check the first readings.</li>
+    </ol>
+  </section>
+
+  <section class="damp-guide-section" aria-labelledby="need-title">
+    <h2 id="need-title">What you need</h2>
+    <ul class="damp-guide-list">
+      <li><strong>A HomePod mini or HomePod (2nd generation).</strong> The original HomePod has no sensors.</li>
+      <li><strong>Ans Damp and Shortcuts</strong> on your iPhone or iPad.</li>
+    </ul>
+  </section>
+
+  <section class="example-rung example-rung-damp" id="update" aria-labelledby="update-title">
+    <span class="example-rung-label">Step 1</span>
+    <h2 id="update-title">Update your HomePods</h2>
+    <p>In the Home app, tap •••, then <strong>Home Settings</strong>, then <strong>Software Update</strong>. An out-of-date HomePod can send a blank reading. Apple's steps: <a href="https://support.apple.com/105005">Update HomePod</a>.</p>
+  </section>
+
+  <section class="example-rung example-rung-damp" id="get" aria-labelledby="get-title">
+    <span class="example-rung-label">Step 2</span>
+    <h2 id="get-title">Get the shortcut and answer its questions</h2>
+    <p class="damp-howto-get"><a class="button button-primary" href="https://www.icloud.com/shortcuts/71a354b482dd420b96e0e39bb2794d95">Get the Log A Room Reading shortcut</a></p>
+    <p>Pick the <strong>Temperature Sensor</strong> and <strong>Humidity Sensor</strong> listed under this room, and type its name.</p>
+    <p><strong>Then, always, pick the two readings again.</strong> Open the shortcut, tap <strong>Current Temperature</strong> and choose it again, then the same for <strong>Current Relative Humidity</strong>. Skip this and it can read the wrong room, even when it looks right.</p>
+  </section>
+
+  <section class="example-rung example-rung-damp" id="turn-on" aria-labelledby="on-title">
+    <span class="example-rung-label">Step 3</span>
+    <h2 id="on-title">Turn it on. It arrives switched off</h2>
+    <p>In the shortcut, tap the arrow beside <strong>Opened</strong>, then switch <strong>Enabled</strong> on and <strong>Notify</strong> off.</p>
+    <figure class="damp-shot">
+      <img src="/assets/images/screenshots/damp-homepod-shortcut.png" width="644" height="1055" loading="lazy" decoding="async"
+           alt="The shortcut in the Shortcuts app. At the top, When Ans Damp is Opened, with Enabled switched on and Notify off. Below it, Get Temperature Sensor Current Temperature in My Home, Get Humidity Sensor Current Relative Humidity in My Home, and Log Current Temperature °C and Current Relative Humidity % humidity for Kitchen.">
+      <figcaption>Switched on. Shortcuts names a second copy Log A Room Reading 2.</figcaption>
+    </figure>
+    <p>No <strong>When Ans Damp is Opened</strong> at the top? Make it in the <strong>Automation</strong> tab: <strong>App</strong>, <strong>Ans Damp</strong>, <strong>Is Opened</strong>, <strong>Run Immediately</strong>, then run this shortcut.</p>
+  </section>
+
+  <section class="example-rung example-rung-damp" id="rooms" aria-labelledby="rooms-title">
+    <span class="example-rung-label">Step 4</span>
+    <h2 id="rooms-title">One shortcut for each room</h2>
+    <p>For each room with a HomePod, open the link again and repeat steps 2 and 3. Tap <strong>Keep Both</strong>, and name the copy after the room.</p>
+  </section>
+
+  <section class="example-rung example-rung-damp" id="open" aria-labelledby="open-title">
+    <span class="example-rung-label">Step 5</span>
+    <h2 id="open-title">Open Ans Damp</h2>
+    <p>Your shortcuts run each time you open it. <strong>Settings</strong>, <strong>What Shortcuts Sent</strong> shows each run: check each room's first one against the Home app.</p>
+  </section>
+
+  <section class="damp-guide-section" id="troubleshooting" aria-labelledby="trouble-title">
+    <h2 id="trouble-title">Troubleshooting</h2>
+    <ul class="damp-guide-list">
+      <li><strong>Two rooms show the same reading?</strong> Pick both readings again in each shortcut, as in step 2. Ans Damp warns you when this happens.</li>
+      <li><strong>Copied a shortcut or changed a sensor?</strong> Pick the reading beside each changed sensor again.</li>
+      <li><strong>A blank reading?</strong> Update the HomePod, then get the shortcut again.</li>
+      <li><strong>Nothing arrives?</strong> Check the shortcut is switched on, as in step 3.</li>
+    </ul>
+  </section>
+
+  <aside class="damp-app" aria-labelledby="damp-app-title">
+    <a href="/damp/" aria-hidden="true" tabindex="-1">
+      <!-- The Ans Damp mark: the family wordmark over a house in outline
+           with one drop inside it. The same geometry is on /damp/ and the
+           homepage, and tests/damp.test.js checks it against the app's. -->
+      <svg viewBox="0 0 480 360" role="img" focusable="false">
+        <path fill="currentColor" fill-rule="evenodd" d="M117.966 70.739 L103.171 135.773 L132.867 135.773 Z M98.807 42 L137.231 42 L180.126 200.913 L148.727 200.913 L138.934 161.637 L96.891 161.637 L87.311 200.913 L55.912 200.913 Z M295.455 123.532 L295.455 200.913 L264.481 200.913 L264.481 128.322 Q264.481 115.336 260.809 109.748 Q257.137 104.16 248.834 104.16 Q240.426 104.16 235.583 111.717 Q230.74 119.275 230.74 132.686 L230.74 200.913 L199.766 200.913 L199.766 81.702 L230.74 81.702 L230.74 99.583 Q234.039 89.685 242.022 84.256 Q250.005 78.828 261.288 78.828 Q278.212 78.828 286.833 90.057 Q295.455 101.286 295.455 123.532 Z M415.999 85.427 L415.999 112.675 Q407.377 107.141 398.064 104.32 Q388.75 101.499 379.384 101.499 Q368.953 101.499 363.631 104.533 Q358.309 107.566 358.309 113.527 Q358.309 122.042 381.087 127.364 L382.258 127.683 L391.199 129.812 Q408.229 133.857 416.159 142.851 Q424.088 151.845 424.088 167.172 Q424.088 185.586 412.007 194.793 Q399.927 204 375.659 204 Q364.908 204 353.626 202.137 Q342.343 200.275 330.741 196.549 L330.741 169.301 Q341.066 175.155 351.763 178.242 Q362.46 181.329 372.465 181.329 Q383.429 181.329 389.07 178.135 Q394.711 174.942 394.711 168.875 Q394.711 162.915 390.72 159.721 Q386.728 156.528 371.72 152.909 L363.099 150.993 Q345.217 146.949 337.021 138.327 Q328.825 129.706 328.825 115.23 Q328.825 97.987 341.279 88.407 Q353.732 78.828 376.297 78.828 Q386.409 78.828 396.467 80.478 Q406.526 82.127 415.999 85.427 Z" />
+        <g class="damp-device"><path fill-rule="evenodd" d="M195.5 344.5 L195.5 282.958 L240 244.021 L284.5 282.958 L284.5 344.5 Z M204.5 335.5 L204.5 287.042 L240 255.979 L275.5 287.042 L275.5 335.5 Z" /><path class="damp-drop" d="M240 286 L228.198 311.548 A13 13 0 1 0 251.802 311.548 Z" /></g>
+      </svg>
+    </a>
+    <div>
+      <h2 id="damp-app-title">Your HomePod's readings, turned into advice: Ans Damp</h2>
+      <p>Ans Damp compares each room's reading with the weather outside, then says whether to open a window and how close the coldest wall is to mould.</p>
+      <p>{% if site.damp_appstore_url %}<a href="{{ site.damp_appstore_url }}">Get Ans Damp on the App Store</a> · free to try for 7 days, then £3.99 once{% else %}Coming soon for iPhone and iPad · <a href="/damp/">See what Ans Damp does</a>{% endif %}</p>
+    </div>
+  </aside>
+
+  <section class="damp-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about HomePods and damp</h2>
+
+    <h3>Does a HomePod measure humidity?</h3>
+    <p>Yes. HomePod mini and HomePod (2nd generation) measure their room's temperature and humidity, and the Home app shows both. The original HomePod doesn't.</p>
+
+    <h3>How accurate is a HomePod's humidity sensor?</h3>
+    <p><a href="https://www.apple.com/uk/homepod-mini/specs/">Apple's specifications</a> say HomePod mini's sensing is optimised for about 15 to 30°C and 30 to 70% humidity, can be less accurate during long, loud playback, and needs time to calibrate after starting up. Check a high reading against a hygrometer before acting on it.</p>
+
+    <h3>Why does a HomePod need a shortcut?</h3>
+    <p>Apple doesn't let apps read a HomePod's sensors, but Shortcuts can. Other sensors in the Home app need no shortcut.</p>
+
+    <h3>How often does the reading update?</h3>
+    <p>Each time you open Ans Damp. In between, each room keeps its last reading and when it was taken.</p>
+
+    <h3>Is the shortcut safe to add?</h3>
+    <p>You can read its three steps before you add it: two read your HomePod's temperature and humidity, and one hands them to Ans Damp, on your device. It changes nothing in your home, and Ans never sees your data.</p>
+  </section>
+
+  <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Does a HomePod measure humidity?","acceptedAnswer":{"@type":"Answer","text":"Yes. HomePod mini and HomePod (2nd generation) measure their room's temperature and humidity, and the Home app shows both. The original HomePod doesn't."}},
+    {"@type":"Question","name":"How accurate is a HomePod's humidity sensor?","acceptedAnswer":{"@type":"Answer","text":"Apple's specifications say HomePod mini's sensing is optimised for about 15 to 30°C and 30 to 70% humidity, can be less accurate during long, loud playback, and needs time to calibrate after starting up. Check a high reading against a hygrometer before acting on it."}},
+    {"@type":"Question","name":"Why does a HomePod need a shortcut?","acceptedAnswer":{"@type":"Answer","text":"Apple doesn't let apps read a HomePod's sensors, but Shortcuts can. Other sensors in the Home app need no shortcut."}},
+    {"@type":"Question","name":"How often does the reading update?","acceptedAnswer":{"@type":"Answer","text":"Each time you open Ans Damp. In between, each room keeps its last reading and when it was taken."}},
+    {"@type":"Question","name":"Is the shortcut safe to add?","acceptedAnswer":{"@type":"Answer","text":"You can read its three steps before you add it: two read your HomePod's temperature and humidity, and one hands them to Ans Damp, on your device. It changes nothing in your home, and Ans never sees your data."}}
+  ]}</script>
+
+  <p class="science-related">Related: <a href="/damp/">Ans Damp, the app</a> · <a href="/damp/checker/">Should I open the window? Damp and mould checker</a> · <a href="/damp/ideal-humidity/">What humidity should your home be?</a></p>
+</article>
