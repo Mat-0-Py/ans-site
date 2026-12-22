@@ -11,16 +11,16 @@ og_image_alt: Check for damp with your HomePod. A step-by-step guide from Ans.
      app's repository), in the same order and words. Change one and change
      the other. The owner asked on 22 December 2026 for it short ("people
      don't have attention spans"): a sentence or two a step, and a
-     troubleshooting list in place of explanations. The optional-extra line
-     is the coordinator's wording, not yet confirmed by the owner, so it is
-     one paragraph here, one sentence on /damp/ and one in support.
-     tests/damp.test.js checks the two links shared with the app and that the
-     FAQ's structured data repeats the page. -->
+     troubleshooting list in place of explanations. It never mentions
+     typing a reading in: someone here is setting up a HomePod, and the
+     owner asked the same day why the steps talked about typing while they
+     did. tests/damp.test.js checks the two links shared with the app, that
+     the FAQ's structured data repeats the page, and that nothing here turns
+     to typing a reading. -->
 <article class="example-article damp-guide">
   <p class="eyebrow">HomePod guide</p>
   <h1>Use your HomePod to check for damp</h1>
   <p class="example-standfirst">HomePod mini and HomePod (2nd generation) measure their room's temperature and humidity. A ready-made shortcut hands both to Ans Damp each time you open it, and the app tells you whether to open a window and how close the coldest wall is to mould.</p>
-  <p class="damp-guide-note" id="optional"><strong>Optional.</strong> Typing readings in works too. The shortcut just saves the typing for rooms with a HomePod.</p>
 
   <section class="damp-answer" aria-labelledby="short-title">
     <h2 id="short-title">The short version</h2>
@@ -116,7 +116,7 @@ og_image_alt: Check for damp with your HomePod. A step-by-step guide from Ans.
     <p><a href="https://www.apple.com/uk/homepod-mini/specs/">Apple's specifications</a> say HomePod mini's sensing is optimised for about 15 to 30°C and 30 to 70% humidity, can be less accurate during long, loud playback, and needs time to calibrate after starting up. Check a high reading against a hygrometer before acting on it.</p>
 
     <h3>Why does a HomePod need a shortcut?</h3>
-    <p>Apple doesn't let apps read a HomePod's sensors, but Shortcuts can. Other sensors in the Home app need no shortcut, and you can always type a reading in.</p>
+    <p>Apple doesn't let apps read a HomePod's sensors, but Shortcuts can. Other sensors in the Home app need no shortcut.</p>
 
     <h3>How often does the reading update?</h3>
     <p>Each time you open Ans Damp. In between, each room keeps its last reading and when it was taken.</p>
@@ -128,7 +128,7 @@ og_image_alt: Check for damp with your HomePod. A step-by-step guide from Ans.
   <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Does a HomePod measure humidity?","acceptedAnswer":{"@type":"Answer","text":"Yes. HomePod mini and HomePod (2nd generation) measure their room's temperature and humidity, and the Home app shows both. The original HomePod doesn't."}},
     {"@type":"Question","name":"How accurate is a HomePod's humidity sensor?","acceptedAnswer":{"@type":"Answer","text":"Apple's specifications say HomePod mini's sensing is optimised for about 15 to 30°C and 30 to 70% humidity, can be less accurate during long, loud playback, and needs time to calibrate after starting up. Check a high reading against a hygrometer before acting on it."}},
-    {"@type":"Question","name":"Why does a HomePod need a shortcut?","acceptedAnswer":{"@type":"Answer","text":"Apple doesn't let apps read a HomePod's sensors, but Shortcuts can. Other sensors in the Home app need no shortcut, and you can always type a reading in."}},
+    {"@type":"Question","name":"Why does a HomePod need a shortcut?","acceptedAnswer":{"@type":"Answer","text":"Apple doesn't let apps read a HomePod's sensors, but Shortcuts can. Other sensors in the Home app need no shortcut."}},
     {"@type":"Question","name":"How often does the reading update?","acceptedAnswer":{"@type":"Answer","text":"Each time you open Ans Damp. In between, each room keeps its last reading and when it was taken."}},
     {"@type":"Question","name":"Is the shortcut safe to add?","acceptedAnswer":{"@type":"Answer","text":"You can read its three steps before you add it: two read your HomePod's temperature and humidity, and one hands them to Ans Damp, on your device. It changes nothing in your home, and Ans never sees your data."}}
   ]}</script>

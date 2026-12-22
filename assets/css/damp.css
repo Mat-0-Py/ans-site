@@ -500,20 +500,6 @@
 
 .damp-howto-get { margin: 0 0 16px; }
 
-/* "Optional": one line under the guide's standfirst, on the Dew Blue rail
-   the steps use, so it reads as a note rather than a step. Not
-   .damp-optional, which is the dew point form's small "optional" label. */
-.damp-guide-note {
-  margin: 18px 0 0;
-  padding: 12px 16px;
-  border-left: 3px solid var(--damp);
-  border-radius: 0 10px 10px 0;
-  background: color-mix(in srgb, var(--damp) 8%, transparent);
-  color: var(--muted);
-}
-
-.damp-guide-note strong { color: var(--white); }
-
 .damp-shot {
   max-width: 322px;
   margin: 26px 0;
