@@ -8,7 +8,7 @@ permalink: /privacy
 
 # Privacy
 
-*Last updated: 20 December 2026*
+*Last updated: 22 December 2026*
 
 Ans, Ans Graph and Ans Damp are built to be private. The short version:
 **the calculators collect nothing, Ans Damp sends only an approximate
@@ -104,9 +104,9 @@ temperature and humidity in instead.
 Room readings come from the temperature and humidity sensors in Apple's Home
 app, read on your device while Ans Damp is open; from a shortcut of your own,
 such as the one that brings in a HomePod's readings, which runs on your
-device; or from readings you type in. The app keeps the last reading for
-each room, with the time it was taken, and 30 days of each room's mould risk
-for History, in its own container on your device. Its widgets
+device; or from readings you type in. For History, the app keeps each
+room's readings for 400 days, with the time of each and the mould risk
+worked out from it, in its own container on your device. Its widgets
 read a small snapshot (each room's last reading, the outdoor forecast and an
 approximate location) from the app's private App Group container, and when
 that forecast runs out a widget may fetch a new one from Apple's weather
