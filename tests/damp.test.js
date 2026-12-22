@@ -852,26 +852,47 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
   ok("the app's page points to the guide", /href="\/damp\/homepod\/"/.test(read("damp/index.html")));
   ok("support points to the guide", /\]\(\/damp\/homepod\/\)/.test(read("support.md")));
 
-  // The shared shortcut's import questions ask for the sensors but not the
-  // readings beside them, and a changed sensor can leave its reading tied to
-  // the old one: the owner's Kitchen shortcut logged Front Bedroom's figures
-  // until Current Temperature and Current Relative Humidity were picked again
-  // (22 December 2026; inferred from his tests, not confirmed by Apple). The
-  // app's guide says to pick both again after every import and every change,
-  // and so does this one: in the step that imports, the step that adds
-  // rooms, and the answer for two rooms that read the same.
-  var rung = function (id) {
-    var m = new RegExp('<section class="example-rung example-rung-damp" id="' + id + '"[\\s\\S]*?</section>').exec(homepod);
-    return m ? text(m[0]) : "";
+  // Picking the readings again. The shared shortcut's import questions ask
+  // for the sensors but not the readings beside them, and the owner's
+  // Kitchen shortcut logged Front Bedroom's figures until Current
+  // Temperature and Current Relative Humidity were picked again (22 December
+  // 2026; inferred from his tests, not confirmed by Apple). A shared copy
+  // with questions for the readings did not help, so the original link
+  // stays and picking them again is a step of its own, as in the app's
+  // guide. The troubleshooting says it again, beside the app's warning.
+  var section = function (id) {
+    var m = new RegExp('<section[^>]*\\bid="' + id + '"[\\s\\S]*?</section>').exec(homepod);
+    return m ? text(m[0]).trim() : "";
   };
-  [["get", "the step that imports"], ["rooms", "the step that adds rooms"]].forEach(function (step) {
-    var said = rung(step[0]);
-    ok(step[1] + " says to pick both readings again",
-      /Current Temperature/.test(said) && /Current Relative Humidity/.test(said) && /again/.test(said), said.slice(0, 80));
+  var importing = section("get");
+  ok("step 2 says to pick both readings again, always",
+    /Current Temperature/.test(importing) && /Current Relative Humidity/.test(importing) && /always/i.test(importing),
+    importing.slice(0, 80));
+  ok("step 4 repeats steps 2 and 3 for every room", /repeat steps 2 and 3/.test(section("rooms")));
+  ok("step 5 says where to check what arrived", /What Shortcuts Sent/.test(section("open")));
+  var trouble = section("troubleshooting");
+  ok("the guide has a troubleshooting list", trouble.length > 0);
+  [["two rooms with one reading", /Two rooms show the same reading\?[^?]*readings again/],
+   ["a copied shortcut or changed sensor", /changed a sensor\?[^?]*again/],
+   ["a blank reading", /A blank reading\?[^?]*Update the HomePod/],
+   ["nothing arriving", /Nothing arrives\?[^?]*switched on/]].forEach(function (line) {
+    ok("troubleshooting covers " + line[0], line[1].test(trouble), trouble);
   });
-  ok("the guide answers two rooms that read the same", /<h3>Two rooms show the same reading\. What now\?<\/h3>/.test(homepod));
-  ok("and says where to check what arrived", /What Shortcuts Sent/.test(rung("open")));
-  ok("support says it too", /Two rooms in Ans Damp show the same HomePod reading/.test(read("support.md")));
+
+  // Short, because people skim (owner, 22 December 2026: "Make sure it's
+  // not too wordy again"). A step that needs more than this is two steps,
+  // or a troubleshooting line.
+  ["update", "get", "turn-on", "rooms", "open"].forEach(function (id) {
+    var words = section(id).split(/\s+/).length;
+    ok("step " + id + " stays short (" + words + " words)", words <= 80, words);
+  });
+  var troubleBlock = /<section[^>]*\bid="troubleshooting"[\s\S]*?<\/section>/.exec(homepod);
+  ((troubleBlock && troubleBlock[0].match(/<li>[\s\S]*?<\/li>/g)) || []).forEach(function (li) {
+    var words = text(li).trim().split(/\s+/).length;
+    ok("a troubleshooting line stays short (" + words + " words)", words <= 25, text(li));
+  });
+  ok("the guide says the shortcut is optional", /<p class="damp-guide-note" id="optional">/.test(homepod));
+  ok("support answers two rooms with one reading", /Two rooms in Ans Damp show the same HomePod reading/.test(read("support.md")));
 }
 
 // ---- figures stay whole -------------------------------------------------
