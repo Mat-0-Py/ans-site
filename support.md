@@ -61,11 +61,11 @@ connection.
 **A room in Ans Damp has no reading.** Ans Damp brings in every room in
 Apple's Home app, but only a sensor that reports both temperature and
 humidity gives a room its reading. A room without one takes a reading you
-type in from any hygrometer, or a HomePod's, as below.
+type in from any hygrometer, or a HomePod's through a shortcut, as below.
 
 **Ans Damp doesn't show my HomePod's readings.** Apple doesn't share a
-HomePod's sensors with other apps. Type its reading in from the Home app, or
-set up the optional shortcut in the [HomePod guide](/damp/homepod/).
+HomePod's sensors with other apps, so a ready-made shortcut brings them in.
+The [HomePod guide](/damp/homepod/) shows how.
 
 **Two rooms in Ans Damp show the same HomePod reading.** In each room's
 shortcut, pick Current Temperature and Current Relative Humidity again. The

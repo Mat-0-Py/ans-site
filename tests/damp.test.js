@@ -891,7 +891,34 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
     var words = text(li).trim().split(/\s+/).length;
     ok("a troubleshooting line stays short (" + words + " words)", words <= 25, text(li));
   });
-  ok("the guide says the shortcut is optional", /<p class="damp-guide-note" id="optional">/.test(homepod));
+  // Someone here is setting up a HomePod, so nothing turns them to typing a
+  // reading in (owner, 22 December 2026: "why are they talking about
+  // manually typing in readings while we're setting a home pod up???"). The
+  // same holds for the HomePod answers on the app page and in support. A
+  // step may still say to type the room's name, and the FAQ to check a high
+  // reading against a hygrometer: neither is typing a reading in. The
+  // shortcut's own name has "Reading" in it, so it is set aside first, and
+  // every heading, paragraph and list item ends a sentence.
+  var turnsToTyping = function (label, s) {
+    var found = s.replace(/Log A Room Reading/g, "the shortcut").split(/[.?!]/).filter(function (sentence) {
+      return /\b(?:typ(?:e|es|ed|ing)|enter(?:s|ed|ing)?|by hand|manual(?:ly)?)\b/i.test(sentence) &&
+        /\breadings?\b/i.test(sentence);
+    });
+    ok(label + " never turns to typing a reading in", s.trim().length > 0 && found.length === 0,
+      found.join(" | ") || "(nothing to check)");
+  };
+  var sentences = function (html) {
+    return text(html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<\/(?:h[1-6]|p|li|dt|dd|figcaption|summary)>/g, ".$&"));
+  };
+  turnsToTyping("the HomePod guide", sentences(homepod));
+  ok("the guide still says to type the room's name", /type its name/.test(section("get")));
+  var answer = /<h3>Does it work with a HomePod\?<\/h3>\s*<p>([\s\S]*?)<\/p>/.exec(read("damp/index.html"));
+  turnsToTyping("the app page's HomePod answer", answer ? sentences(answer[1]) : "");
+  var support = read("support.md");
+  ["Ans Damp doesn't show my HomePod's readings.", "Two rooms in Ans Damp show the same HomePod reading."].forEach(function (title) {
+    var at = support.indexOf("**" + title + "**");
+    turnsToTyping("support's \"" + title + "\"", at < 0 ? "" : support.slice(at).split(/\n\s*\n/)[0]);
+  });
   ok("support answers two rooms with one reading", /Two rooms in Ans Damp show the same HomePod reading/.test(read("support.md")));
 }
 
