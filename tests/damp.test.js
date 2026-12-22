@@ -818,7 +818,12 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
     ok(place[0] + " leaves only Check free after the trial", !claim, claim && claim[0]);
   });
   ok("the app's page says Check stays free", /Check stays free/.test(text(read("damp/index.html"))));
-  ok("privacy says what History keeps", /30 days of each room's mould risk/.test(read("privacy.md").replace(/\s+/g, " ")));
+  // History keeps every reading for 400 days since build 16, and draws any
+  // range from 24 hours to a year since build 17 (the app's UnlockView says
+  // "Every reading kept for 400 days").
+  ok("privacy says what History keeps", /keeps each room's readings for 400 days/.test(read("privacy.md").replace(/\s+/g, " ")));
+  ok("the app page says what History keeps", /History of every reading for 400 days/.test(read("damp/index.html")) &&
+    !/a week of each room/.test(read("damp/index.html")));
 }
 
 // ---- the HomePod guide --------------------------------------------------
