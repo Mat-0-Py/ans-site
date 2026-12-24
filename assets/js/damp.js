@@ -235,8 +235,12 @@
     if (a.verdict === "open" && a.tOutTenths < SHORT_AND_WIDE_BELOW_TENTHS) {
       lines.push("In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
     }
+    // Not an extractor fan: the air it pulls in to replace what it removes
+    // comes from outside, so it can't dry a room that a window can't. It
+    // helps only at the source, while steam is being made (Mat, 24
+    // December 2026; the app's DampExplanation says the same from 1.0.1).
     if (a.verdict.indexOf("keepClosed") === 0 && needsDrying(a)) {
-      lines.push("An extractor fan or a dehumidifier will dry this room better.");
+      lines.push("A dehumidifier will dry this room better. Showering or cooking? Run the extractor fan until the steam clears.");
     }
     return lines;
   }

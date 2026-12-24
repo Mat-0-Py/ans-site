@@ -150,7 +150,7 @@ equal("outdoor wetter", D.verdictWhy(D.assess(22, 60, 25, 70, 0.75)),
   asTheAppWrites("Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture."));
 equal("outdoor wetter and the room needs drying: say what to do instead",
   D.verdictDetails(D.assess(22, 60, 25, 70, 0.75)).join(" | "),
-  "An extractor fan or a dehumidifier will dry this room better.");
+  "A dehumidifier will dry this room better. Showering or cooking? Run the extractor fan until the steam clears.");
 equal("little difference", D.verdictWhy(D.assess(20, 52, 12, 78, 0.75)),
   asTheAppWrites("Outside air holds about as much water as this room (8.3 g/m³ against 9.0 g/m³), so airing won't dry it much."));
 equal("condensation, explained", D.wallWhy(condensing),
@@ -926,6 +926,15 @@ if (fs.existsSync(path.join(SITE, "damp/ideal-humidity/index.html"))) {
   });
   ok("support answers two rooms with one reading", /Two rooms in Ans Damp show the same HomePod reading/.test(read("support.md")));
 }
+
+// An extractor fan replaces the air it removes with air from outside, so it
+// can't dry a room a window can't (Mat, 24 December 2026). It helps only
+// while steam is being made, so no page or sentence may offer it as the
+// better way to dry a room.
+ok("nothing offers an extractor fan as the better way to dry a room",
+  [read("assets/js/damp.js")].concat(DAMP_PAGES.map(read)).every(function (s) {
+    return !/extractor fan or a dehumidifier/i.test(s) && !/extractor fan[^.]*(?:dry|do) (?:this|the) room better/i.test(s);
+  }));
 
 // ---- figures stay whole -------------------------------------------------
 // The engine's figures are held together above; this holds the pages' own
