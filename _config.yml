@@ -40,8 +40,8 @@ graph_appstore_id: "6800265847"
 # the accent is --damp and --damp-ink in assets/css/style.css, and the mark's
 # house and drop are every class="damp-device", which tests/damp.test.js
 # checks against the app's geometry.
-damp_appstore_url:
-damp_appstore_id:
+damp_appstore_url: "https://apps.apple.com/app/id6850728718"
+damp_appstore_id: "6850728718"
 
 # Flip to true the moment the macOS build is approved and on sale. Until
 # then the site says Ans is coming to Mac rather than offering it — the Mac
