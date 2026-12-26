@@ -107,8 +107,8 @@ so that a new iPhone or iPad signed in to your Apple Account opens with it
 already in place: your rooms' names, their walls, order and which are hidden,
 which sensor speaks for a room, and your home's approximate location, rounded
 to about a kilometre. Your readings and their History are not part of it. It
-is stored in your iCloud account, and Ans has no access to it. To turn it off,
-switch Ans Damp off in your device's iCloud settings.
+is stored in your iCloud account, and Ans has no access to it. On a device
+that is not signed in to iCloud, nothing is kept there.
 
 Room readings come from the temperature and humidity sensors in Apple's Home
 app, read on your device while Ans Damp is open; from a shortcut of your own,
