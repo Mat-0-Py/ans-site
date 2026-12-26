@@ -1,19 +1,20 @@
 ---
 layout: default
 title: Privacy — Ans, Ans Graph and Ans Damp
-description: The privacy policy for Ans, Ans Graph and Ans Damp. The calculators collect nothing, Ans Damp sends only an approximate location to Apple's weather service, and this website uses only cookieless analytics.
+description: The privacy policy for Ans, Ans Graph and Ans Damp. The calculators collect nothing, Ans Damp sends an approximate location to Apple's weather service and keeps your rooms and settings in your own iCloud, and this website uses only cookieless analytics.
 body_class: prose-page
 permalink: /privacy
 ---
 
 # Privacy
 
-*Last updated: 22 December 2026*
+*Last updated: 26 December 2026*
 
 Ans, Ans Graph and Ans Damp are built to be private. The short version:
-**the calculators collect nothing, Ans Damp sends only an approximate
-location to Apple's weather service to get the weather outside, and this
-website uses only privacy-first, cookieless analytics.**
+**the calculators collect nothing, Ans Damp sends an approximate location to
+Apple's weather service to get the weather outside and keeps your rooms and
+settings in your own iCloud, which Ans cannot see, and this website uses only
+privacy-first, cookieless analytics.**
 
 ## This website
 
@@ -96,10 +97,18 @@ try for 7 days, then a one-off £3.99 unlock, with no subscription. It has no
 accounts, advertising, tracking, analytics SDK or third-party code, and Ans
 receives nothing from it.
 
-One thing leaves your device. To show the weather outside, Ans Damp sends an
-approximate location (never your precise position) to Apple's weather
-service, WeatherKit. You can decline location and type the outdoor
-temperature and humidity in instead.
+Two things leave your device, and both go only to Apple. To show the weather
+outside, Ans Damp sends an approximate location (never your precise position)
+to Apple's weather service, WeatherKit. You can decline location and type the
+outdoor temperature and humidity in instead.
+
+From version 1.0.2, Ans Damp also keeps your home's setup in your own iCloud,
+so that a new iPhone or iPad signed in to your Apple Account opens with it
+already in place: your rooms' names, their walls, order and which are hidden,
+which sensor speaks for a room, and your home's approximate location, rounded
+to about a kilometre. Your readings and their History are not part of it. It
+is stored in your iCloud account, and Ans has no access to it. To turn it off,
+switch Ans Damp off in your device's iCloud settings.
 
 Room readings come from the temperature and humidity sensors in Apple's Home
 app, read on your device while Ans Damp is open; from a shortcut of your own,
