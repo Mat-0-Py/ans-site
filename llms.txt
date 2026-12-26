@@ -70,7 +70,7 @@ https://anscalc.com/science/double-slit/ — Solve exact double-slit maxima or s
 https://anscalc.com/science/braggs-law/ — Solve Bragg diffraction order, wavelength, plane spacing or angle from nλ = 2d sin θ.
 https://anscalc.com/science/gaussian-spot-size/ — Estimate focused Gaussian waist, spot diameter, Rayleigh range and depth of focus from a beam and lens.
 https://anscalc.com/science/lensmakers-equation/ — Calculate thin-lens focal length and optical power from refractive index and signed surface curvatures.
-https://anscalc.com/privacy — Read how Ans, Ans Graph, Ans Damp and this website handle data, including the approximate location Ans Damp sends to Apple for the weather and the cookieless web measurement.
+https://anscalc.com/privacy — Read how Ans, Ans Graph, Ans Damp and this website handle data, including the approximate location Ans Damp sends to Apple for the weather, the rooms and settings it keeps in your own iCloud, and the cookieless web measurement.
 https://anscalc.com/support — Find concise help and the support contact for Ans, Ans Graph and Ans Damp.
 https://anscalc.com/releases — Read the public Ans release notes and update history.
 
