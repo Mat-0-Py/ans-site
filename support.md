@@ -65,7 +65,8 @@ type in from any hygrometer, or a HomePod's through a shortcut, as below.
 
 **Ans Damp doesn't show my HomePod's readings.** Apple doesn't share a
 HomePod's sensors with other apps, so a ready-made shortcut brings them in.
-The [HomePod guide](/damp/homepod/) shows how.
+Setting it up needs iOS 27 or iPadOS 27. The [HomePod guide](/damp/homepod/)
+shows how.
 
 **Two rooms in Ans Damp show the same HomePod reading.** In each room's
 shortcut, pick Current Temperature and Current Relative Humidity again. The
