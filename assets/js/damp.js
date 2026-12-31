@@ -6,8 +6,9 @@
   truth, and its reference implementation (Tools/damp_reference.py) prints the
   fourteen test vectors that both the app and this file must reproduce —
   tests/damp.test.js pins them. The free checker and the app therefore give
-  the same answer to the same reading, digit for digit. Change a rule here
-  only by changing the spec first.
+  the same answer to the same reading, digit for digit; the sentences around
+  the figures are worded for each. Change a rule here only by changing the
+  spec first.
 
   No external requests and no dependencies: the same file loads in the
   browser (global AnsDamp) and in Node for the headless tests.
@@ -121,6 +122,33 @@
     return "low";
   }
 
+  // A surface with a dew point to stand it against condenses exactly while
+  // its figure is at or below the dew point's, because the two stand on the
+  // same screen; otherwise its band follows the humidity shown, which then
+  // reads 99% at most (DAMP-SPEC.md §5, as the app decides it from build 21).
+  function surfaceBand(surfaceTenths, dewPointTenths, surfaceRHDisplay) {
+    if (surfaceTenths <= dewPointTenths) { return "condensation"; }
+    return band(Math.min(surfaceRHDisplay, CONDENSATION_FROM - 1));
+  }
+
+  // What the page prints for it: 100% on a condensing surface, because air
+  // can't hold more than that, and never 100% on any other.
+  function shownSurfaceHumidity(surfaceRHDisplay, risk) {
+    return risk === "condensation" ? CONDENSATION_FROM : Math.min(surfaceRHDisplay, CONDENSATION_FROM - 1);
+  }
+
+  // Where the air against the wall reaches 80%: the dew point's own formula
+  // at 80% rather than 100%. The band is decided on the rounded humidity, so
+  // at the boundary the wall's figure can sit a tenth either side of this
+  // one; there this figure moves to agree with the band, never the reverse.
+  function mouldFigure(eIn, surfaceTenths, risk) {
+    var shown = roundTo(dewPointFromVapourPressure(eIn / (HIGH_FROM / 100)), 1);
+    var atRisk = risk === "high" || risk === "condensation";
+    if (atRisk && surfaceTenths > shown) { return surfaceTenths; }
+    if (!atRisk && surfaceTenths <= shown) { return surfaceTenths - 1; }
+    return shown;
+  }
+
   function verdict(ahInTenths, ahOutTenths, rhInDisplay, risk) {
     var difference = ahInTenths - ahOutTenths;
     var needsDrying = rhInDisplay >= DAMP_AIR_FROM || risk !== "low";
@@ -144,18 +172,22 @@
     var ahIn1 = roundTo(absoluteHumidity(tIn, rhIn), 1);
     var ahOut1 = roundTo(absoluteHumidity(tOut, rhOut), 1);
     var surfaceRH0 = roundTo(surfaceRH, 0);
-    var risk = band(surfaceRH0);
+    var surfaceT1 = roundTo(surfaceT, 1);
+    var dewPoint1 = roundTo(dewPoint(tIn, rhIn), 1);
+    var risk = surfaceBand(surfaceT1, dewPoint1, surfaceRH0);
 
     return {
       tInTenths: roundTo(tIn, 1),
       tOutTenths: roundTo(tOut, 1),
       rhInPercent: rhIn0,
       rhOutPercent: roundTo(rhOut, 0),
-      dewPointInTenths: roundTo(dewPoint(tIn, rhIn), 1),
+      dewPointInTenths: dewPoint1,
       absoluteHumidityInTenths: ahIn1,
       absoluteHumidityOutTenths: ahOut1,
-      wallTemperatureTenths: roundTo(surfaceT, 1),
-      wallHumidityPercent: surfaceRH0,
+      wallTemperatureTenths: surfaceT1,
+      wallHumidityPercent: surfaceRH0,           // unclamped
+      wallHumidityShownPercent: shownSurfaceHumidity(surfaceRH0, risk),
+      mouldRiskFromTenths: mouldFigure(eIn, surfaceT1, risk),
       risk: risk,
       verdict: verdict(ahIn1, ahOut1, rhIn0, risk),
       afterAiringPercent: roundTo(afterAiring, 0),
@@ -183,10 +215,11 @@
   function percent(p) { return p + "%"; }
   function grams(tenthsOfGram) { return tenths(tenthsOfGram) + NBSP + "g/" + WORD_JOINER + "m³"; }
   function hectopascals(tenthsOfHPa) { return tenths(tenthsOfHPa) + NBSP + "hPa"; }
-  // Wall figures rest on an assumed factor, so they carry ≈; a condensing
-  // wall reads ≈ 100% while the band keeps the true figure.
+  // A wall figure standing alone, as on the app page's room cards, carries ≈
+  // because it rests on an assumed factor. The checker lists the wall's
+  // figures in one column whose note says once that they are estimated, so
+  // none there does (the app's build 23).
   function wallTemperature(a) { return "≈" + NBSP + temperature(a.wallTemperatureTenths); }
-  function wallHumidity(a) { return "≈" + NBSP + percent(Math.min(a.wallHumidityPercent, 100)); }
 
   // ---- what it says (DAMP-SPEC.md §7) ------------------------------------
 
@@ -205,33 +238,37 @@
     return a.rhInPercent >= DAMP_AIR_FROM || a.risk !== "low";
   }
 
+  // The reason under the headline. The water inside and out, and the outside
+  // air's humidity once warmed, stand above it as the page's largest figures,
+  // so the sentence says the one thing they leave to be worked out: how far
+  // apart they are, in the tenths shown, which is what the verdict is
+  // decided on. (The app's Check keeps both figures in its sentence, having
+  // no registers above it.)
   function verdictWhy(a) {
-    var out = grams(a.absoluteHumidityOutTenths);
-    var inside = grams(a.absoluteHumidityInTenths);
+    var difference = a.absoluteHumidityInTenths - a.absoluteHumidityOutTenths;
+    var apart = grams(Math.abs(difference));
     switch (a.verdict) {
       case "open":
         if (a.rhOutPercent >= 90 && a.tOutTenths < a.tInTenths) {
           return "It's " + percent(a.rhOutPercent) + " humid outside, but cold air holds little water: " +
-            out + " against " + inside + " in here. Airing still dries the room.";
+            apart + " less than this room. Airing still dries the room.";
         }
-        return "Outside air holds " + out + " of water, this room " + inside + ". Airing swaps damp air for drier air.";
+        return "Outside air holds " + apart + " less water than this room. Airing swaps damp air for drier air.";
       case "notNeeded":
-        return "The air in here is " + percent(a.rhInPercent) +
-          " and your coldest wall should be fine. Airing would make the room drier, but it would also let heat out.";
+        return "The air in here is dry enough and your coldest wall should be fine. " +
+          "Airing would make the room drier, but it would also let heat out.";
       case "keepClosed.outdoorWetter":
-        return "Outside air holds " + out + " of water, more than the " + inside + " in here. Opening up would add moisture.";
+        return "Outside air holds " + apart + " more water than this room. Opening up would add moisture.";
       default:
-        return "Outside air holds about as much water as this room (" + out + " against " + inside + "), so airing won't dry it much.";
+        if (difference === 0) { return "Outside air holds as much water as this room, so airing won't dry it."; }
+        return "Outside air holds only " + apart + " less water than this room, so airing won't dry it much.";
     }
   }
 
-  // The detail lines beneath the "why", in the order the app shows them.
+  // What to do about it, beneath the reason. The app's own lines, without
+  // the one about outside air once warmed: that is a figure on the page.
   function verdictDetails(a) {
     var lines = [];
-    if (a.verdict === "open" || a.verdict === "notNeeded") {
-      lines.push("Warmed to " + temperature(a.tInTenths) + ", outside air would be about " +
-        percent(a.afterAiringPercent) + " humid in here.");
-    }
     if (a.verdict === "open" && a.tOutTenths < SHORT_AND_WIDE_BELOW_TENTHS) {
       lines.push("In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
     }
@@ -245,26 +282,26 @@
     return lines;
   }
 
-  // The wall is worked out, never measured, so its sentences hedge, as the
-  // app's do (DampExplanation.wallLine; owner, 20 December 2026). A wall
-  // reads 100% when its humidity rounds there, which can leave its figure
-  // level with the dew point's or a tenth above it, so it is "below" the dew
-  // point only when its figure is lower, and "right at" it otherwise, again
-  // as the app says it.
+  // What the outside air's second figure is: its humidity once it has come
+  // to the room's temperature. Compared in the tenths shown, so it never
+  // says "warmed to" the temperature it already has.
+  function indoorsLabel(a) {
+    var room = temperature(a.tInTenths);
+    if (a.tOutTenths < a.tInTenths) { return "Humidity once warmed to " + room; }
+    if (a.tOutTenths > a.tInTenths) { return "Humidity once cooled to " + room; }
+    return "Humidity at " + room;
+  }
+
+  // Air cooled past its dew point sheds the rest as water, so it reads 100%.
+  function shownAfterAiring(a) { return Math.min(a.afterAiringPercent, 100); }
+
+  // The wall's band in a few words; its figures are listed under it.
   function wallWhy(a) {
-    var start = "Your coldest wall is probably around " + temperature(a.wallTemperatureTenths);
-    var air = ", so the air right against it is about " + percent(a.wallHumidityPercent) + " humid. ";
-    var relation = a.wallTemperatureTenths < a.dewPointInTenths ? "below" : "right at";
     switch (a.risk) {
-      case "condensation":
-        return start + ", " + relation + " this room's dew point of " + temperature(a.dewPointInTenths) +
-          ". Water is likely to condense on it.";
-      case "high":
-        return start + air + "Mould can grow if it stays above " + HIGH_FROM + "%.";
-      case "watch":
-        return start + air + "Mould needs about " + HIGH_FROM + "%, so keep an eye on it.";
-      default:
-        return start + air + "Mould needs about " + HIGH_FROM + "%.";
+      case "condensation": return "Water is likely to condense on it.";
+      case "high": return "Mould can grow if it stays above " + HIGH_FROM + "%.";
+      case "watch": return "Mould needs about " + HIGH_FROM + "%, so keep an eye on it.";
+      default: return "Mould needs about " + HIGH_FROM + "%.";
     }
   }
 
@@ -315,10 +352,11 @@
   }
 
   // The humidity of this air against a surface at `surfaceT`: the window,
-  // the wall, the pipe. Unclamped, with the band the app would give it.
+  // the wall, the pipe, as shown, with the band the app would give it.
   function atSurface(a, surfaceT) {
     var percentAtSurface = roundTo(relativeHumidity(a.e, surfaceT), 0);
-    return { percent: percentAtSurface, risk: band(percentAtSurface) };
+    var risk = surfaceBand(roundTo(surfaceT, 1), a.dewPointTenths, percentAtSurface);
+    return { percent: shownSurfaceHumidity(percentAtSurface, risk), risk: risk };
   }
 
   // What the dew point page says about a surface, in the app's own words for
@@ -389,6 +427,8 @@
     verdictWhy: verdictWhy,
     verdictDetails: verdictDetails,
     wallWhy: wallWhy,
+    indoorsLabel: indoorsLabel,
+    shownAfterAiring: shownAfterAiring,
     solveAir: solveAir,
     atSurface: atSurface,
     surfaceWhy: surfaceWhy,
@@ -397,8 +437,7 @@
       percent: percent,
       grams: grams,
       hectopascals: hectopascals,
-      wallTemperature: wallTemperature,
-      wallHumidity: wallHumidity
+      wallTemperature: wallTemperature
     },
     parse: parse,
     validTemperature: validTemperature,

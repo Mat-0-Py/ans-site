@@ -81,6 +81,27 @@ VECTORS.forEach(function (v, i) {
   equal(name + "after airing", a.afterAiringPercent, v[12]);
 });
 
+// Where the wall's bands start (DAMP-SPEC.md §14's second table, printed by
+// `damp_reference.py --thresholds`): the owner's Back Bedroom, the example's
+// bathroom, a dry room, then the three rounding edges.
+// tIn, rhIn, tOut, f → wall °C, wall % as shown, mould risk at, dew point, risk.
+[
+  [19.2, 72, 12.0, 0.75, 174, 81, 175, 140, "high"],
+  [20.0, 82, 6.0, 0.75, 165, 100, 204, 168, "condensation"],
+  [20.0, 45, 10.0, 0.75, 175, 53, 110, 77, "low"],
+  [16.0, 66, 4.2, 0.75, 131, 80, 131, 97, "high"],
+  [16.0, 82, 4.0, 0.75, 130, 99, 164, 129, "high"],
+  [16.0, 72, 3.6, 0.6, 110, 100, 144, 110, "condensation"]
+].forEach(function (v, i) {
+  var a = D.assess(v[0], v[1], v[2], 80, v[3]);
+  var name = "threshold " + (i + 1) + " ";
+  equal(name + "wall °C", a.wallTemperatureTenths, v[4]);
+  equal(name + "wall % shown", a.wallHumidityShownPercent, v[5]);
+  equal(name + "mould risk at", a.mouldRiskFromTenths, v[6]);
+  equal(name + "dew point", a.dewPointInTenths, v[7]);
+  equal(name + "risk", a.risk, v[8]);
+});
+
 // ---- the curve against published values --------------------------------
 // Saturation vapour pressure over water at 20 °C is 23.39 hPa (IAPWS); a
 // Magnus form is good to well under 1 %. Dew point tables give 9.3 °C for
@@ -118,73 +139,72 @@ equal("zero", D.format.temperature(0), "0.0°C");
 equal("grams", D.format.grams(104), "10.4\u00A0g/\u2060m³");
 equal("hectopascals", D.format.hectopascals(129), "12.9\u00A0hPa");
 var condensing = D.assess(18, 75, 2, 100, 0.6);
-equal("a condensing wall reads ≈ 100%", D.format.wallHumidity(condensing), "≈\u00A0100%");
+equal("a condensing wall reads 100%", condensing.wallHumidityShownPercent, 100);
 equal("the wall is approximate", D.format.wallTemperature(condensing), "≈\u00A011.6°C");
 
-// The spec's sentences as the app writes them: its §7 is printed with
-// plain spaces, and §4 says how the figures in them are held together.
-function asTheAppWrites(sentence) {
-  return sentence.replace(/(\d) g\/m³/g, "$1\u00A0g/\u2060m³").replace(/≈ /g, "≈\u00A0");
+// Sentences are written here with plain spaces; the page holds a figure to
+// its unit.
+function held(sentence) {
+  return sentence.replace(/(\d) g\/m³/g, "$1\u00A0g/\u2060m³");
 }
 
-// ---- the words (DAMP-SPEC.md §7) ---------------------------------------
+// ---- the words ----------------------------------------------------------
+// The figures stand above them, so each reason says only how far apart the
+// two are.
 
 var evening = D.assess(20, 55, 5, 90, 0.75);
 equal("rain-soaked air still dries the room", D.verdictWhy(evening),
-  asTheAppWrites("It's 90% humid outside, but cold air holds little water: 6.1 g/m³ against 9.5 g/m³ in here. Airing still dries the room."));
-equal("open, after airing and short and wide", D.verdictDetails(evening).join(" | "),
-  "Warmed to 20.0°C, outside air would be about 34% humid in here. | In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
-equal("watch, explained", D.wallWhy(evening),
-  "Your coldest wall is probably around 16.3°C, so the air right against it is about 70% humid. Mould needs about 80%, so keep an eye on it.");
+  held("It's 90% humid outside, but cold air holds little water: 3.4 g/m³ less than this room. Airing still dries the room."));
+equal("open in the cold: short and wide", D.verdictDetails(evening).join(" | "),
+  "In cold weather, open wide for 5 to 10 minutes rather than leaving a window on the latch.");
+equal("watch, explained", D.wallWhy(evening), "Mould needs about 80%, so keep an eye on it.");
+equal("outside air, once warmed", D.indoorsLabel(evening), "Humidity once warmed to 20.0°C");
 
 var damp = D.assess(21, 70, 10, 40, 0.75);
 equal("open", D.verdictWhy(damp),
-  asTheAppWrites("Outside air holds 3.8 g/m³ of water, this room 12.8 g/m³. Airing swaps damp air for drier air."));
-equal("not cold enough for short-and-wide", D.verdictDetails(damp).length, 1);
-equal("high, explained", D.wallWhy(damp),
-  "Your coldest wall is probably around 18.3°C, so the air right against it is about 83% humid. Mould can grow if it stays above 80%.");
+  held("Outside air holds 9.0 g/m³ less water than this room. Airing swaps damp air for drier air."));
+equal("not cold enough for short-and-wide", D.verdictDetails(damp).length, 0);
+equal("high, explained", D.wallWhy(damp), "Mould can grow if it stays above 80%.");
 
 equal("not needed", D.verdictWhy(D.assess(20, 45, 10, 40, 0.75)),
-  "The air in here is 45% and your coldest wall should be fine. Airing would make the room drier, but it would also let heat out.");
-equal("outdoor wetter", D.verdictWhy(D.assess(22, 60, 25, 70, 0.75)),
-  asTheAppWrites("Outside air holds 16.1 g/m³ of water, more than the 11.6 g/m³ in here. Opening up would add moisture."));
+  "The air in here is dry enough and your coldest wall should be fine. Airing would make the room drier, but it would also let heat out.");
+var muggy = D.assess(22, 60, 25, 70, 0.75);
+equal("outdoor wetter", D.verdictWhy(muggy),
+  held("Outside air holds 4.5 g/m³ more water than this room. Opening up would add moisture."));
 equal("outdoor wetter and the room needs drying: say what to do instead",
-  D.verdictDetails(D.assess(22, 60, 25, 70, 0.75)).join(" | "),
+  D.verdictDetails(muggy).join(" | "),
   "A dehumidifier will dry this room better. Showering or cooking? Run the extractor fan until the steam clears.");
+equal("outside air, once cooled", D.indoorsLabel(muggy), "Humidity once cooled to 22.0°C");
+equal("air cooled past saturation reads 100%", D.shownAfterAiring(D.assess(20, 55, 30, 80, 0.75)), 100);
 equal("little difference", D.verdictWhy(D.assess(20, 52, 12, 78, 0.75)),
-  asTheAppWrites("Outside air holds about as much water as this room (8.3 g/m³ against 9.0 g/m³), so airing won't dry it much."));
-equal("condensation, explained", D.wallWhy(condensing),
-  "Your coldest wall is probably around 11.6°C, below this room's dew point of 13.5°C. Water is likely to condense on it.");
-equal("low, explained", D.wallWhy(D.assess(20, 45, 10, 40, 0.75)),
-  "Your coldest wall is probably around 17.5°C, so the air right against it is about 53% humid. Mould needs about 80%.");
+  held("Outside air holds only 0.7 g/m³ less water than this room, so airing won't dry it much."));
+var same = D.assess(21.5, 48, 21.5, 48, 0.75);
+equal("no difference", D.verdictWhy(same), "Outside air holds as much water as this room, so airing won't dry it.");
+equal("the same temperature is neither warmed nor cooled", D.indoorsLabel(same), "Humidity at 21.5°C");
+equal("condensation, explained", D.wallWhy(condensing), "Water is likely to condense on it.");
+equal("low, explained", D.wallWhy(D.assess(20, 45, 10, 40, 0.75)), "Mould needs about 80%.");
 
-// The wall is estimated, so the sentences hedge, as the app's do (owner,
-// 20 December 2026), and a condensing wall is "below" the dew point only
-// when its figure is lower: it reads 100% when its humidity rounds there,
-// which can leave the two figures level, or the wall's a tenth higher.
-// Until 20 December the checker said "8.8°C, below this room's dew point of
-// 8.7°C", and the dew point page "A surface at 10.7°C is below the dew point
-// of 10.7°C" to anyone who typed in the dew point it had just given them.
-var levelWall = D.assess(15, 67, -9.5, 80, 0.75);
-equal("a wall level with the dew point condenses", levelWall.risk, "condensation");
-equal("and is right at it", D.wallWhy(levelWall),
-  "Your coldest wall is probably around 8.9°C, right at this room's dew point of 8.9°C. Water is likely to condense on it.");
+// The band is read beside the figures that decide it, so on every screen it
+// is Condensing exactly while the wall's figure is at or below the dew
+// point's, and High or worse exactly while it is at or below the mould
+// figure; and 100% is said only of a condensing wall.
 (function () {
   var checked = 0, wrong = [];
   for (var tIn = 10; tIn <= 25; tIn += 0.5) {
-    for (var rhIn = 50; rhIn <= 100; rhIn += 1) {
-      for (var tOut = -15; tOut <= 15; tOut += 0.5) {
+    for (var rhIn = 40; rhIn <= 100; rhIn += 1) {
+      for (var tOut = -15; tOut <= 25; tOut += 0.5) {
         var a = D.assess(tIn, rhIn, tOut, 80, 0.75);
-        if (a.risk !== "condensation") { continue; }
         checked++;
-        var below = a.wallTemperatureTenths < a.dewPointInTenths;
-        var says = D.wallWhy(a).indexOf(below ? ", below this room's dew point" : ", right at this room's dew point") >= 0;
-        if (!says && wrong.length < 3) { wrong.push([tIn, rhIn, tOut, D.wallWhy(a)]); }
+        var condenses = a.risk === "condensation", risky = condenses || a.risk === "high";
+        var good = condenses === (a.wallTemperatureTenths <= a.dewPointInTenths) &&
+          risky === (a.wallTemperatureTenths <= a.mouldRiskFromTenths) &&
+          condenses === (a.wallHumidityShownPercent === 100);
+        if (!good && wrong.length < 3) { wrong.push([tIn, rhIn, tOut, a.risk]); }
       }
     }
   }
-  ok("every condensing wall's sentence agrees with its own figures (" + checked + " rooms)",
-    checked > 1000 && wrong.length === 0, JSON.stringify(wrong));
+  ok("every band agrees with the figures beside it (" + checked + " rooms)",
+    checked > 100000 && wrong.length === 0, JSON.stringify(wrong));
 })();
 var dewAir = D.solveAir(20, 55, null);
 equal("a surface typed at the dew point is right at it",
@@ -337,7 +357,8 @@ function faqMatchesThePage(label, html) {
 function widest(verdict, risk) {
   return { verdict: verdict, risk: risk, rhInPercent: 100, rhOutPercent: 100,
     tInTenths: -399, tOutTenths: -400,
-    absoluteHumidityInTenths: 1300, absoluteHumidityOutTenths: 1300,
+    // 129.9 apart, which no two airs reach, whichever way round.
+    absoluteHumidityInTenths: 1300, absoluteHumidityOutTenths: verdict === "keepClosed.outdoorWetter" ? 2599 : 1,
     afterAiringPercent: 100, wallTemperatureTenths: -400, wallHumidityPercent: 100,
     dewPointInTenths: -400 };
 }
@@ -396,12 +417,25 @@ if (fs.existsSync(path.join(SITE, "damp/checker/index.html"))) {
   equal("pre-rendered risk", inner(checker, "wall-main"), D.RISK_LABELS[a.risk]);
   equal("pre-rendered risk shape", attr(checker, "wall-shape", "data-shape"), D.RISK_SHAPES[a.risk]);
   equal("pre-rendered wall why", inner(checker, "wall-why"), D.wallWhy(a));
-  equal("pre-rendered wall temperature", inner(checker, "wall-t"), D.format.wallTemperature(a));
-  equal("pre-rendered wall humidity", inner(checker, "wall-rh"), D.format.wallHumidity(a));
+  equal("pre-rendered risk colour", attr(checker, "wall-band", "data-band"), a.risk);
+  equal("pre-rendered verdict colour", attr(checker, "call", "data-verdict"), a.verdict.split(".")[0]);
+  equal("pre-rendered wall temperature", inner(checker, "wall-t"), D.format.temperature(a.wallTemperatureTenths));
+  equal("pre-rendered wall humidity", inner(checker, "wall-rh"), D.format.percent(a.wallHumidityShownPercent));
+  equal("pre-rendered mould figure", inner(checker, "out-mould"), D.format.temperature(a.mouldRiskFromTenths));
   equal("pre-rendered dew point", inner(checker, "out-dew"), D.format.temperature(a.dewPointInTenths));
+
+  // The two registers: the water on each side, and both airs' humidity at
+  // the room's temperature, which is also each one's bar.
+  var room = D.format.temperature(a.tInTenths);
   equal("pre-rendered water inside", inner(checker, "out-ah-in"), D.format.grams(a.absoluteHumidityInTenths));
   equal("pre-rendered water outside", inner(checker, "out-ah-out"), D.format.grams(a.absoluteHumidityOutTenths));
-  equal("pre-rendered after airing", inner(checker, "out-after"), D.format.percent(a.afterAiringPercent));
+  equal("pre-rendered humidity inside", inner(checker, "out-rh-in"), D.format.percent(a.rhInPercent));
+  equal("pre-rendered humidity inside, named", inner(checker, "label-rh-in"), "Humidity at " + room);
+  equal("pre-rendered outside air, warmed", inner(checker, "out-after"), D.format.percent(D.shownAfterAiring(a)));
+  equal("pre-rendered outside air, named", inner(checker, "label-after"), D.indoorsLabel(a));
+  equal("pre-rendered bar inside", attr(checker, "meter-in", "style"), "width:" + a.rhInPercent + "%");
+  equal("pre-rendered bar outside", attr(checker, "meter-out", "style"), "width:" + D.shownAfterAiring(a) + "%");
+  equal("pre-rendered full bar", inner(checker, "full-bar"), room);
 
   // The rules, as the copy states them.
   ok("copy states the drying threshold", checkerText.indexOf("more than 1.0\u00A0g") >= 0);

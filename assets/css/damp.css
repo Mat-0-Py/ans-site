@@ -35,8 +35,8 @@
   text-decoration-color: color-mix(in srgb, var(--damp) 65%, transparent);
 }
 
-/* The checker is two readings and a wall, so it is a little wider than a
-   single-formula science page: two LCDs sit side by side above 640px. */
+/* The checker sets inside beside outside, so it is a little wider than a
+   single-formula science page. */
 .damp-shell {
   max-width: 820px;
 }
@@ -45,16 +45,16 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin: 6px 0 14px;
+  margin: 6px 0 0;
 }
 
 .damp-group {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   align-content: start;
   min-width: 0;
   margin: 0;
-  padding: 16px 18px 18px;
+  padding: 12px 18px 18px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--body);
@@ -71,8 +71,107 @@
   text-transform: uppercase;
 }
 
-.damp-group .phys-control input {
-  width: 96px;
+/* The two readings side by side, in the same shares on both cards, so the
+   registers under them stay high enough on a phone to see while typing. */
+.damp-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 14px;
+}
+
+.damp-entry label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.damp-entry .phys-control { display: flex; }
+
+.damp-entry .phys-control input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+
+.damp-entry .damp-unit { min-width: 0; }
+
+/* What the air holds. Two figures, each over its own name, in the same
+   columns inside and outside so one reads against the other; the names keep
+   two lines whichever they need, so the bars stay level. */
+.damp-air {
+  padding: 13px 16px 16px;
+  border-radius: 8px;
+}
+
+.damp-air { container-type: inline-size; }
+
+.damp-air dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.damp-air dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.damp-air dd {
+  margin: 0;
+  font-size: 27px;                  /* before container units */
+  font-size: clamp(20px, 8.5cqi, 31px);   /* 13.5 g/m³ in half the register */
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.damp-air dt {
+  min-height: 2.6em;
+  margin-top: 2px;
+  color: var(--lcd-text);
+  font: 600 14.5px/1.3 var(--sans);
+}
+
+/* Where two columns would break the names into three lines, the figures are
+   listed instead, each beside its name, as the app lists them. */
+@container (max-width: 275px) {
+  .damp-air dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+  .damp-air dl > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .damp-air dt { margin: 0; }
+  .damp-air dd { font-size: 24px; }
+}
+
+/* The humidity at the room's temperature, drawn: the same figure on both
+   sides, so the shorter bar is the drier air. */
+.damp-meter {
+  height: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--lcd-text);
+  border-radius: 3px;
+}
+
+.damp-meter i {
+  display: block;
+  height: 100%;
+  background: var(--damp-ink);
+  transition: width 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damp-meter i { transition: none; }
 }
 
 /* A unit that never changes is printed, not offered as a menu. */
@@ -113,57 +212,147 @@
 }
 
 .damp-hint {
-  margin: -2px 0 0;
+  margin: 10px 0 20px;
   color: var(--muted);
   font-size: 14px;
 }
 
+.damp-results {
+  display: grid;
+  gap: 14px;
+}
+
+.damp-call,
 .damp-wall {
-  margin: 0 0 26px;
-}
-
-.damp-wall .phys-control select {
-  max-width: 100%;
-}
-
-.damp-readouts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 18px;
-}
-
-.damp-reading {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 12px;
   min-width: 0;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--body);
 }
 
-.damp-lcd {
-  padding: 16px 20px 18px;
+/* The app's answer panel: Deep Dew when it asks you to do something, plain
+   when it doesn't. */
+.damp-call { transition: background-color 140ms ease; }
+
+.damp-call[data-verdict="open"] {
+  border-color: color-mix(in srgb, var(--damp) 55%, transparent);
+  background: var(--damp-ink);
 }
 
-/* A verdict is words, so it reads from the left, and the panel reserves two
-   lines whatever it says: a register that changes height as you type moves
-   everything under it. */
-.damp-lcd .tool-lcd-main {
+.damp-call h2 {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 2.3em;
-  margin-top: 8px;
-  font-size: clamp(25px, 3.6vw, 31px);
-  letter-spacing: -0.01em;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 1.7rem);
+  letter-spacing: -0.02em;
   line-height: 1.15;
-  text-align: left;
-  white-space: normal;
 }
 
-.damp-shape {
+.damp-glyph {
   flex: 0 0 auto;
-  width: 0.95em;
-  height: 0.95em;
+  width: 1.1em;
+  height: 1.1em;
   fill: currentColor;
+}
+
+.damp-glyph.is-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The app's risk colours, which mean risk and nothing else. Each band also
+   has its word and its own shape, and Condensing, the level above High in
+   the same red, is drawn solid. */
+.damp-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 36px;
+}
+
+.damp-wall h2 {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.damp-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 3px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.damp-band .damp-glyph { width: 0.85em; height: 0.85em; }
+.damp-band[data-band="low"] { color: #86c08a; }
+.damp-band[data-band="watch"] { color: #e8b54d; }
+.damp-band[data-band="high"] { color: #e8705f; }
+.damp-band[data-band="condensation"] {
+  padding: 3px 14px 3px 10px;
+  border-radius: 99px;
+  background: #e8705f;
+  color: var(--desk);
+}
+
+.damp-figures { margin: 0; }
+.damp-figures > div:first-child { border-top: 0; }
+
+.damp-figures > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.damp-figures dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.damp-figures dd {
+  min-width: 7ch;                       /* −12.5°C, so no name rewraps */
+  margin: 0;
+  text-align: right;
+  font: 600 17px var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.damp-walls { margin-top: 16px; }
+
+.damp-walls label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.damp-walls .phys-control { display: flex; }
+
+.damp-walls .phys-control select {
+  width: 100%;
+  background: var(--desk);
+}
+
+.damp-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* A second line that wraps on a phone wraps evenly, not with one word
@@ -172,6 +361,8 @@
 .damp-page .tool-lcd-sub {
   text-wrap: balance;
 }
+
+.damp-call p { text-wrap: pretty; }
 
 /* Here the second line is the answer's reason and the right-hand label
    names what the display shows, so both are read, not glanced at. The
@@ -182,13 +373,6 @@
   color: rgba(46, 52, 64, 0.8);
 }
 
-.damp-lcd .tool-lcd-sub {
-  min-height: 1.4em;
-  margin-top: 6px;
-  font-size: 15px;
-  text-align: left;
-}
-
 .damp-why {
   margin: 0;
   color: var(--white);
@@ -197,13 +381,11 @@
 }
 
 .damp-details p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
+  margin: 10px 0 0;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.55;
 }
-
-.damp-readouts.is-blank .damp-shape { visibility: hidden; }
 
 /* A cell that never changes height: the live text and a hidden ruler with
    the widest thing the cell can say share one grid area, so the cell is the
@@ -225,18 +407,22 @@
 
 /* An answer held while the readings are incomplete: dimmed, never blanked,
    with what is needed in place of its reason. */
-.damp-readouts .tool-lcd-main,
-.damp-readouts .tool-lcd-sub,
-.damp-readouts .damp-details,
-.damp-readouts .damp-why,
+.damp-check dd,
+.damp-check .damp-meter,
+.damp-call h2,
+.damp-band,
+.damp-check .damp-details,
+.damp-check .damp-why,
 .damp-page .phys-results dd {
   transition: opacity 140ms ease;
 }
 
-.damp-readouts.is-stale .tool-lcd-main,
-.damp-readouts.is-stale .tool-lcd-sub,
-.damp-readouts.is-stale .damp-details,
-.damp-readouts.is-stale .damp-why:not(.is-message),
+.damp-check.is-stale dd,
+.damp-check.is-stale .damp-meter,
+.damp-check.is-stale .damp-call h2,
+.damp-check.is-stale .damp-band,
+.damp-check.is-stale .damp-details,
+.damp-check.is-stale .damp-why:not(.is-message),
 .damp-page .phys-results.is-stale dd,
 .damp-page .tool-lcd.is-stale .tool-lcd-main {
   opacity: 0.38;
@@ -369,12 +555,17 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .damp-inputs,
-  .damp-readouts {
+  .damp-wall {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .damp-wall { row-gap: 8px; }
+  .damp-figures > div:first-child { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 640px) {
   .damp-app {
     grid-template-columns: 70px minmax(0, 1fr);
     gap: 14px;
@@ -384,6 +575,9 @@
 /* On a phone the note stacks, mark above words: beside them, the mark's
    column left the paragraph a word or two a line. */
 @media (max-width: 480px) {
+  /* The longest answer takes two lines here, so every answer has two. */
+  .damp-call h2 { min-height: 2.3em; }
+
   .damp-app {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
@@ -395,13 +589,17 @@
 }
 
 @media (max-width: 420px) {
-  .damp-group .phys-field,
+  .damp-group { padding-inline: 14px; }
+  .damp-pair { gap: 10px; }
+  .damp-air { padding-inline: 12px; }
+  .damp-entry .phys-control { gap: 6px; }
+  .damp-entry .phys-control input { padding-inline: 9px; }
+
   .damp-fields .phys-field,
   .damp-surface .phys-field {
     grid-template-columns: 1fr auto;
   }
 
-  .damp-group .phys-control input,
   .damp-fields .phys-control input,
   .damp-surface .phys-control input {
     width: 84px;
